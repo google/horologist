@@ -119,7 +119,23 @@ fun UampMediaPlayerScreen(
       if (settingsState.podcastControls) {
         PlayerScreenPodcastControlButtons(playerUiController, playerUiState)
       } else {
-        UampMediaControlButtons(playerUiController, playerUiState, settingsState.animated)
+        if (settingsState.animated) {
+          AnimatedMediaControlButtons(
+            onPlayButtonClick = { playerUiController.play() },
+            onPauseButtonClick = { playerUiController.pause() },
+            playPauseButtonEnabled = playerUiState.playPauseEnabled,
+            playing = playerUiState.playing,
+            onSeekToPreviousButtonClick = { playerUiController.skipToPreviousMedia() },
+            onSeekToPreviousRepeatableClick = { playerUiController.seekBack() },
+            seekToPreviousButtonEnabled = playerUiState.seekToPreviousEnabled,
+            onSeekToNextButtonClick = { playerUiController.skipToNextMedia() },
+            onSeekToNextRepeatableClick = { playerUiController.seekForward() },
+            seekToNextButtonEnabled = playerUiState.seekToNextEnabled,
+            trackPositionUiModel = playerUiState.trackPositionUiModel,
+          )
+        } else {
+          DefaultPlayerScreenControlButtons(playerUiController, playerUiState)
+        }
       }
     },
   )

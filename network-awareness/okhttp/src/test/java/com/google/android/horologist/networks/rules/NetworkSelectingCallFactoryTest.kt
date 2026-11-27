@@ -27,8 +27,11 @@ import com.google.android.horologist.networks.data.RequestType.MediaRequest.Comp
 import com.google.android.horologist.networks.data.RequestType.MediaRequest.MediaRequestType.Download
 import com.google.android.horologist.networks.highbandwidth.StandardHighBandwidthNetworkMediator
 import com.google.android.horologist.networks.okhttp.NetworkSelectingCallFactory
+import com.google.android.horologist.networks.okhttp.highBandwidthConnectionLease
+import com.google.android.horologist.networks.okhttp.impl.FailedCall
 import com.google.android.horologist.networks.okhttp.impl.RequestTypeHolder.Companion.requestType
 import com.google.android.horologist.networks.okhttp.networkInfo
+import com.google.android.horologist.networks.request.HighBandwidthRequest
 import com.google.android.horologist.networks.rules.helpers.ConfigurableNetworkingRules
 import com.google.android.horologist.networks.rules.helpers.DeadEndInterceptor
 import com.google.android.horologist.networks.rules.helpers.TestLogger
@@ -38,10 +41,15 @@ import com.google.common.truth.Truth.assertThat
 import java.io.IOException
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
+import okhttp3.Call
+import okhttp3.Callback
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.Response
 import okhttp3.coroutines.executeAsync
 import org.junit.Assert.assertThrows
 import org.junit.Test
@@ -174,6 +182,39 @@ class NetworkSelectingCallFactoryTest {
     assertThat(throwable).isInstanceOf(IOException::class.java)
     assertThat(throwable).hasMessageThat().isEqualTo("Unable to use BT for media-download")
 
-    //        assertThat(highBandwidthRequester.pinned.value).isNull()
+    testScope.advanceUntilIdle()
+    assertThat(highBandwidthRequester.pinned.first()).isEmpty()
+  }
+
+  @Test
+  fun failedCallClosesHighBandwidthLease(): Unit = runTest {
+    val lease = highBandwidthRequester.requestHighBandwidthNetwork(HighBandwidthRequest.Wifi)
+    testScope.advanceUntilIdle()
+    assertThat(highBandwidthRequester.pinned.first()).containsExactly(NetworkType.Wifi)
+
+    val request =
+      Request.Builder()
+        .url("https://example.org/music.mp3")
+        .requestType(DownloadRequest)
+        .build()
+        .apply { highBandwidthConnectionLease = lease }
+
+    var failure: IOException? = null
+    FailedCall(callFactory, request, "No suitable network")
+      .enqueue(
+        object : Callback {
+          override fun onFailure(call: Call, e: IOException) {
+            failure = e
+          }
+
+          override fun onResponse(call: Call, response: Response) {
+            error("Unexpected response")
+          }
+        }
+      )
+
+    assertThat(failure).hasMessageThat().isEqualTo("No suitable network")
+    testScope.advanceUntilIdle()
+    assertThat(highBandwidthRequester.pinned.first()).isEmpty()
   }
 }

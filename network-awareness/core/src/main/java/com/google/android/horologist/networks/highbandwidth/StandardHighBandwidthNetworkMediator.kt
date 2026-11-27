@@ -27,6 +27,7 @@ import com.google.android.horologist.networks.request.NetworkRequester
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.time.Duration
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -37,7 +38,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -57,7 +57,8 @@ public class StandardHighBandwidthNetworkMediator(
 ) : HighBandwidthNetworkMediator {
   private val requests: MutableStateFlow<Requests> = MutableStateFlow(Requests())
 
-  private var pendingCancel: Job? = null
+  private val lock = Any()
+  private val pendingCancels = mutableMapOf<HighBandwidthRequest.Type, Job>()
 
   override val pinned: Flow<Set<NetworkType>> = requests.flatMapLatest {
     val grantedNetworks =
@@ -100,25 +101,22 @@ public class StandardHighBandwidthNetworkMediator(
   override fun requestHighBandwidthNetwork(
     request: HighBandwidthRequest
   ): HighBandwidthConnectionLease {
-    requests.update { processRequest(it, request) }
+    val lease =
+      synchronized(lock) {
+        pendingCancels.remove(request.type)?.cancel()
 
-    val lease = requests.value.types[request.type]?.lease!!
+        val updated =
+          requests.value.update(request.type) { countAndLease ->
+            val newLease = countAndLease.lease ?: makeHighBandwidthNetwork(request)
+
+            countAndLease.updateCount(delta = 1, newLease = newLease)
+          }
+        requests.value = updated
+        updated.types[request.type]?.lease!!
+      }
 
     return CoalescedHighBandwidthConnectionLease(request, lease)
   }
-
-  // Guarded by [requests.update]
-  private fun processRequest(requests: Requests, request: HighBandwidthRequest): Requests =
-    requests.update(request.type) { countAndLease ->
-      pendingCancel?.let {
-        it.cancel()
-        pendingCancel = null
-      }
-
-      val newLease = countAndLease.lease ?: makeHighBandwidthNetwork(request)
-
-      countAndLease.updateCount(delta = 1, newLease = newLease)
-    }
 
   private fun makeHighBandwidthNetwork(request: HighBandwidthRequest): NetworkLease {
     logger.logNetworkEvent("Requesting High Bandwidth Network for ${request.type}")
@@ -126,38 +124,35 @@ public class StandardHighBandwidthNetworkMediator(
   }
 
   private fun releaseHighBandwidthNetwork(request: HighBandwidthRequest) {
-    requests.update { processRelease(it, request) }
-  }
-
-  // Guarded by [requests.update]
-  private fun processRelease(requests: Requests, request: HighBandwidthRequest): Requests =
-    requests.update(request.type) { countAndLease ->
-      val shouldCancelLease = countAndLease.count == 1
+    synchronized(lock) {
+      var shouldCancelLease = false
+      requests.value =
+        requests.value.update(request.type) { countAndLease ->
+          shouldCancelLease = countAndLease.count == 1
+          countAndLease.updateCount(delta = -1)
+        }
       if (shouldCancelLease) {
-        check(pendingCancel == null)
-        pendingCancel = coroutineScope.launch { processCancel(request) }
+        check(pendingCancels[request.type] == null)
+        val job = coroutineScope.launch(start = CoroutineStart.LAZY) { processCancel(request) }
+        pendingCancels[request.type] = job
+        job.start()
       }
-
-      countAndLease.updateCount(delta = -1)
     }
+  }
 
   private suspend fun processCancel(request: HighBandwidthRequest) {
     delay(delayToRelease)
 
-    requests.update { actuallyRelease(it, request) }
-  }
-
-  // Guarded by [requests.update]
-  private fun actuallyRelease(requests: Requests, request: HighBandwidthRequest): Requests =
-    requests.update(request.type) { countAndLease ->
-      // Should only be here if count hasn't changed since scheduled
-      check(countAndLease.count == 0) { "actuallyRelease called with count ${countAndLease.count}" }
-      check(countAndLease.lease != null) { "actuallyRelease called with no lease" }
-
-      releaseHighBandwidthNetwork(request, countAndLease.lease)
-
-      countAndLease.updateCount(newLease = null, delta = 0)
+    synchronized(lock) {
+      val countAndLease = requests.value.types[request.type]!!
+      if (countAndLease.count == 0 && countAndLease.lease != null) {
+        pendingCancels.remove(request.type)
+        releaseHighBandwidthNetwork(request, countAndLease.lease)
+        requests.value =
+          requests.value.update(request.type) { it.updateCount(newLease = null, delta = 0) }
+      }
     }
+  }
 
   private fun releaseHighBandwidthNetwork(request: HighBandwidthRequest, lease: NetworkLease) {
     logger.logNetworkEvent("Releasing High Bandwidth Network for ${request.type}")

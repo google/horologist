@@ -26,6 +26,8 @@ import com.google.android.horologist.networks.data.networkType
 import java.time.Instant
 import kotlinx.coroutines.flow.MutableStateFlow
 
+internal const val DEFAULT_NETWORK_REQUEST_TIMEOUT_MS: Int = 15_000
+
 @ExperimentalHorologistApi
 public class NetworkRequesterImpl(private val connectivityManager: ConnectivityManager) :
   NetworkRequester {
@@ -33,7 +35,11 @@ public class NetworkRequesterImpl(private val connectivityManager: ConnectivityM
     val lease = NetworkLeaseImpl()
 
     try {
-      connectivityManager.requestNetwork(request.toNetworkRequest(), lease)
+      connectivityManager.requestNetwork(
+        request.toNetworkRequest(),
+        lease,
+        DEFAULT_NETWORK_REQUEST_TIMEOUT_MS,
+      )
     } catch (e: Exception) {
       // Likely ConnectivityManager$TooManyRequestsException
       lease.onUnavailable()
@@ -57,7 +63,11 @@ public class NetworkRequesterImpl(private val connectivityManager: ConnectivityM
     }
 
     override fun close() {
-      connectivityManager.unregisterNetworkCallback(this)
+      try {
+        connectivityManager.unregisterNetworkCallback(this)
+      } catch (_: IllegalArgumentException) {
+        // Already unregistered, timed out, or failed to register
+      }
       grantedNetwork.value = null
     }
   }

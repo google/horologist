@@ -121,14 +121,6 @@ public class NetworkRepositoryImpl(
   }
 
   init {
-    @Suppress("DEPRECATION")
-    for (network in connectivityManager.allNetworks) {
-      getOrBuild(network).apply {
-        connectivityManager.getNetworkCapabilities(network)?.let { this.networkCapabilities = it }
-        connectivityManager.getLinkProperties(network)?.let { this.linkProperties = it }
-      }
-    }
-
     val networkRequest =
       NetworkRequest.Builder()
         .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
@@ -136,7 +128,11 @@ public class NetworkRepositoryImpl(
         .addTransportType(NetworkCapabilities.TRANSPORT_BLUETOOTH)
         .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
         .build()
-    connectivityManager.registerNetworkCallback(networkRequest, networkCallback)
+    try {
+      connectivityManager.registerNetworkCallback(networkRequest, networkCallback)
+    } catch (_: Exception) {
+      // Likely ConnectivityManager$TooManyRequestsException or SecurityException
+    }
 
     _networkStatus = MutableStateFlow(buildStatus())
     initialised = true
@@ -159,7 +155,11 @@ public class NetworkRepositoryImpl(
   }
 
   public fun close() {
-    connectivityManager.unregisterNetworkCallback(networkCallback)
+    try {
+      connectivityManager.unregisterNetworkCallback(networkCallback)
+    } catch (_: IllegalArgumentException) {
+      // Already unregistered or failed to register
+    }
   }
 
   private fun buildStatus(): Networks {

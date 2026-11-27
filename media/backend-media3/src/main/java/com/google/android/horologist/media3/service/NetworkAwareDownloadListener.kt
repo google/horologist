@@ -54,6 +54,7 @@ public class NetworkAwareDownloadListener(
     downloadsPaused: Boolean,
   ) {
     appEventLogger.logMessage("paused $downloadsPaused", category = Downloads)
+    updateNetworkState(downloadManager)
   }
 
   override fun onDownloadChanged(
@@ -72,6 +73,7 @@ public class NetworkAwareDownloadListener(
 
   override fun onDownloadRemoved(downloadManager: DownloadManager, download: Download) {
     appEventLogger.logMessage("removed ${download.name}", category = Downloads)
+    updateNetworkState(downloadManager)
   }
 
   override fun onIdle(downloadManager: DownloadManager) {
@@ -102,7 +104,9 @@ public class NetworkAwareDownloadListener(
 
   private fun updateNetworkState(downloadManager: DownloadManager) {
     val hasReadyDownloads =
-      downloadManager.currentDownloads.isNotEmpty() && !downloadManager.isWaitingForRequirements
+      downloadManager.currentDownloads.isNotEmpty() &&
+        !downloadManager.isWaitingForRequirements &&
+        !downloadManager.downloadsPaused
 
     if (hasReadyDownloads) {
       if (networkRequest == null) {

@@ -94,11 +94,30 @@ class NetworkRequesterTest {
     val lease = networkRequester.requestHighBandwidthNetwork(request)
 
     assertThat(lease.grantedNetwork.value).isNull()
+    lease.close()
+  }
+
+  @Test
+  fun closeTwiceIsSafe() {
+    val lease = networkRequester.requestHighBandwidthNetwork(request)
+
+    lease.close()
+    lease.close()
+
+    assertThat(lease.grantedNetwork.value).isNull()
   }
 }
 
 @Implements(ConnectivityManager::class)
 public class FailingConnectivityManager : ShadowConnectivityManager() {
+  override fun requestNetwork(
+    request: NetworkRequest,
+    networkCallback: ConnectivityManager.NetworkCallback,
+    timeoutMs: Int,
+  ) {
+    throw RuntimeException("TooManyRequestsException")
+  }
+
   override fun registerNetworkCallback(
     request: NetworkRequest,
     networkCallback: ConnectivityManager.NetworkCallback,

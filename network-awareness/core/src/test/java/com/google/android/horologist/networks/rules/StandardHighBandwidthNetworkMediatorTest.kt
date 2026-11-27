@@ -94,4 +94,39 @@ class StandardHighBandwidthNetworkMediatorTest {
 
     assertThat(highBandwidthRequester.pinned.first()).isEqualTo(setOf<NetworkType>())
   }
+
+  @Test
+  fun concurrentReleasesForDifferentTypesDoNotCrash() = testScope.runTest {
+    val wifiLease = highBandwidthRequester.requestHighBandwidthNetwork(wifiRequest)
+    val cellLease =
+      highBandwidthRequester.requestHighBandwidthNetwork(
+        HighBandwidthRequest(HighBandwidthRequest.Type.CellOnly)
+      )
+
+    advanceUntilIdle()
+    assertThat(highBandwidthRequester.pinned.first()).containsExactly(Wifi, NetworkType.Cell)
+
+    wifiLease.close()
+    cellLease.close()
+    advanceUntilIdle()
+
+    assertThat(highBandwidthRequester.pinned.first()).isEmpty()
+  }
+
+  @Test
+  fun requestReleaseAndRequestAgainDoesNotCrash() = testScope.runTest {
+    val lease1 = highBandwidthRequester.requestHighBandwidthNetwork(wifiRequest)
+    advanceUntilIdle()
+    lease1.close()
+    advanceUntilIdle()
+    assertThat(highBandwidthRequester.pinned.first()).isEmpty()
+
+    val lease2 = highBandwidthRequester.requestHighBandwidthNetwork(wifiRequest)
+    advanceUntilIdle()
+    assertThat(highBandwidthRequester.pinned.first()).containsExactly(Wifi)
+
+    lease2.close()
+    advanceUntilIdle()
+    assertThat(highBandwidthRequester.pinned.first()).isEmpty()
+  }
 }

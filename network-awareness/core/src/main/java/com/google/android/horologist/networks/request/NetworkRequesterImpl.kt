@@ -23,7 +23,9 @@ import com.google.android.horologist.annotations.ExperimentalHorologistApi
 import com.google.android.horologist.networks.data.NetworkType.Unknown
 import com.google.android.horologist.networks.data.id
 import com.google.android.horologist.networks.data.networkType
+import com.google.android.horologist.networks.logging.NetworkStatusLogger
 import java.time.Instant
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.flow.MutableStateFlow
 
 internal const val DEFAULT_NETWORK_REQUEST_TIMEOUT_MS: Int = 15_000
@@ -40,8 +42,13 @@ public class NetworkRequesterImpl(private val connectivityManager: ConnectivityM
         lease,
         DEFAULT_NETWORK_REQUEST_TIMEOUT_MS,
       )
-    } catch (e: Exception) {
-      // Likely ConnectivityManager$TooManyRequestsException
+      lease.markRegistered()
+    } catch (e: RuntimeException) {
+      // Likely ConnectivityManager$TooManyRequestsException or SecurityException
+      NetworkStatusLogger.Logging.logNetworkEvent(
+        "Failed to request network for ${request.type}: $e",
+        error = true,
+      )
       lease.onUnavailable()
     }
 
@@ -49,9 +56,15 @@ public class NetworkRequesterImpl(private val connectivityManager: ConnectivityM
   }
 
   private inner class NetworkLeaseImpl : NetworkCallback(), NetworkLease {
+    private val registered = AtomicBoolean(false)
+
     override val acquiredAt: Instant = Instant.now()
 
     override val grantedNetwork: MutableStateFlow<NetworkReference?> = MutableStateFlow(null)
+
+    fun markRegistered() {
+      registered.set(true)
+    }
 
     override fun onAvailable(network: Network) {
       grantedNetwork.value =
@@ -63,10 +76,12 @@ public class NetworkRequesterImpl(private val connectivityManager: ConnectivityM
     }
 
     override fun close() {
-      try {
-        connectivityManager.unregisterNetworkCallback(this)
-      } catch (_: IllegalArgumentException) {
-        // Already unregistered, timed out, or failed to register
+      if (registered.compareAndSet(true, false)) {
+        try {
+          connectivityManager.unregisterNetworkCallback(this)
+        } catch (e: IllegalArgumentException) {
+          NetworkStatusLogger.Logging.debugNetworkEvent("Failed to unregister network callback: $e")
+        }
       }
       grantedNetwork.value = null
     }

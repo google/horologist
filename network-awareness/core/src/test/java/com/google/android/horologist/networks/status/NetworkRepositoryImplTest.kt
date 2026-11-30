@@ -25,6 +25,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.android.horologist.networks.data.NetworkType
 import com.google.android.horologist.networks.data.id
 import com.google.android.horologist.networks.request.FailingConnectivityManager
+import com.google.android.horologist.networks.request.UnregisterFailingConnectivityManager
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.TestScope
 import org.junit.Test
@@ -72,6 +73,14 @@ class NetworkRepositoryImplTest {
     val repository = NetworkRepositoryImpl(connectivityManager, testScope)
 
     assertThat(repository.networkStatus.value.networks).isEmpty()
+
+    repository.close()
+  }
+
+  @Test
+  @Config(shadows = [UnregisterFailingConnectivityManager::class])
+  fun closeCatchesIllegalArgumentExceptionFromUnregister() {
+    val repository = NetworkRepositoryImpl(connectivityManager, testScope)
 
     repository.close()
   }

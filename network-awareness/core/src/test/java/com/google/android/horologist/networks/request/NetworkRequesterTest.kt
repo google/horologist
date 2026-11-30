@@ -106,6 +106,16 @@ class NetworkRequesterTest {
 
     assertThat(lease.grantedNetwork.value).isNull()
   }
+
+  @Test
+  @Config(shadows = [UnregisterFailingConnectivityManager::class])
+  fun closeCatchesIllegalArgumentExceptionFromUnregister() {
+    val lease = networkRequester.requestHighBandwidthNetwork(request)
+
+    lease.close()
+
+    assertThat(lease.grantedNetwork.value).isNull()
+  }
 }
 
 @Implements(ConnectivityManager::class)
@@ -124,5 +134,12 @@ public class FailingConnectivityManager : ShadowConnectivityManager() {
     handler: Handler,
   ) {
     throw RuntimeException("TooManyRequestsException")
+  }
+}
+
+@Implements(ConnectivityManager::class)
+public class UnregisterFailingConnectivityManager : ShadowConnectivityManager() {
+  override fun unregisterNetworkCallback(networkCallback: ConnectivityManager.NetworkCallback) {
+    throw IllegalArgumentException("NetworkCallback was not registered")
   }
 }

@@ -143,14 +143,21 @@ public class StandardHighBandwidthNetworkMediator(
   private suspend fun processCancel(request: HighBandwidthRequest) {
     delay(delayToRelease)
 
-    synchronized(lock) {
-      val countAndLease = requests.value.types[request.type]!!
-      if (countAndLease.count == 0 && countAndLease.lease != null) {
-        pendingCancels.remove(request.type)
-        releaseHighBandwidthNetwork(request, countAndLease.lease)
-        requests.value =
-          requests.value.update(request.type) { it.updateCount(newLease = null, delta = 0) }
+    val leaseToRelease =
+      synchronized(lock) {
+        val countAndLease = requests.value.types[request.type]!!
+        if (countAndLease.count == 0 && countAndLease.lease != null) {
+          pendingCancels.remove(request.type)
+          requests.value =
+            requests.value.update(request.type) { it.updateCount(newLease = null, delta = 0) }
+          countAndLease.lease
+        } else {
+          null
+        }
       }
+
+    if (leaseToRelease != null) {
+      releaseHighBandwidthNetwork(request, leaseToRelease)
     }
   }
 

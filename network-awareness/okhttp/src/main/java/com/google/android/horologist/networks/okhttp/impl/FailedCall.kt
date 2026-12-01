@@ -17,6 +17,7 @@
 package com.google.android.horologist.networks.okhttp.impl
 
 import com.google.android.horologist.annotations.ExperimentalHorologistApi
+import com.google.android.horologist.networks.okhttp.highBandwidthConnectionLease
 import com.google.android.horologist.networks.okhttp.impl.RequestTypeHolder.Companion.requestType
 import com.google.android.horologist.networks.okhttp.requestType
 import kotlin.reflect.KClass
@@ -45,6 +46,7 @@ public class FailedCall(
 
   override fun cancel() {
     cancelled = true
+    request.highBandwidthConnectionLease?.close()
   }
 
   override fun clone(): Call {
@@ -59,10 +61,12 @@ public class FailedCall(
   }
 
   override fun enqueue(responseCallback: Callback) {
+    request.highBandwidthConnectionLease?.close()
     responseCallback.onFailure(this, IOException(message))
   }
 
   override fun execute(): Response {
+    request.highBandwidthConnectionLease?.close()
     throw IOException(message)
   }
 

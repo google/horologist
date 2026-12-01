@@ -71,7 +71,7 @@ jobs:
 
     steps:
       # `main`'s code, never the PR's. The handoff is read as data only.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -101,7 +101,7 @@ jobs:
         # nothing to download and this workflow has no work to do. After a
         # successful render a missing artifact is a real bug, so it stays loud.
         continue-on-error: ${{ github.event.workflow_run.conclusion == 'failure' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: compose-preview-handoff
           path: _compose_preview_handoff
@@ -117,7 +117,7 @@ jobs:
         if: steps.handoff.outcome == 'success'
         run: echo "number=$(cat _compose_preview_handoff/_pr_number)" >> "$GITHUB_OUTPUT"
 
-      - uses: yschimke/compose-ai-tools/.github/actions/apply@54d000c1f31b1dbf67d175450bfd441e5a875f48 # v2.74.0
+      - uses: yschimke/compose-ai-tools/.github/actions/apply@e48b025f54203f9d9f7de57661d60d8223c21151 # v2.107.2
         if: steps.pr.outputs.number != ''
         with:
           phase: publish

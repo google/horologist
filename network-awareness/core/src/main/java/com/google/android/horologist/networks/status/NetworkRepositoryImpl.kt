@@ -29,9 +29,11 @@ import com.google.android.horologist.networks.data.NetworkStatus
 import com.google.android.horologist.networks.data.Networks
 import com.google.android.horologist.networks.data.Status
 import com.google.android.horologist.networks.data.id
+import com.google.android.horologist.networks.logging.NetworkStatusLogger
 import java.net.InetAddress
 import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,6 +52,7 @@ public class NetworkRepositoryImpl(
 
   private var priorityNetwork: Network? = null
   private var initialised = false
+  private val registered = AtomicBoolean(false)
 
   private val _networkStatus: MutableStateFlow<Networks>
   override val networkStatus: StateFlow<Networks>
@@ -136,7 +139,16 @@ public class NetworkRepositoryImpl(
         .addTransportType(NetworkCapabilities.TRANSPORT_BLUETOOTH)
         .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
         .build()
-    connectivityManager.registerNetworkCallback(networkRequest, networkCallback)
+    try {
+      connectivityManager.registerNetworkCallback(networkRequest, networkCallback)
+      registered.set(true)
+    } catch (e: RuntimeException) {
+      // Likely ConnectivityManager$TooManyRequestsException or SecurityException
+      NetworkStatusLogger.Logging.logNetworkEvent(
+        "Failed to register network callback: $e",
+        error = true,
+      )
+    }
 
     _networkStatus = MutableStateFlow(buildStatus())
     initialised = true
@@ -159,7 +171,13 @@ public class NetworkRepositoryImpl(
   }
 
   public fun close() {
-    connectivityManager.unregisterNetworkCallback(networkCallback)
+    if (registered.compareAndSet(true, false)) {
+      try {
+        connectivityManager.unregisterNetworkCallback(networkCallback)
+      } catch (e: IllegalArgumentException) {
+        NetworkStatusLogger.Logging.debugNetworkEvent("Failed to unregister network callback: $e")
+      }
+    }
   }
 
   private fun buildStatus(): Networks {

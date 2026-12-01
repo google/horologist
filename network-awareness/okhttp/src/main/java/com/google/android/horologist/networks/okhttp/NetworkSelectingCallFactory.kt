@@ -49,7 +49,7 @@ public class NetworkSelectingCallFactory(
   dataRequestRepository: DataRequestRepository?,
   rootClient: OkHttpClient,
   internal val coroutineScope: CoroutineScope,
-  internal val timeout: Duration = 3.seconds,
+  internal val timeout: Duration = 15.seconds,
   logger: NetworkStatusLogger,
 ) : Call.Factory {
   private val defaultClient =

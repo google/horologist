@@ -78,9 +78,9 @@ truth = "1.4.5"
 wearInput = "1.2.0"
 wearToolingPreview = "1.0.0"
 wearcompose = "1.7.1"
-glanceWear = "1.0.0-alpha22"
+glanceWear = "1.0.0-alpha23"
 composeRemote = "1.0.0-alpha24"
-wearComposeRemote = "1.0.0-alpha15"
+wearComposeRemote = "1.0.0-alpha16"
 agp = "9.4.1"
 
 [libraries]

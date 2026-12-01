@@ -85,29 +85,34 @@ internal class HighBandwidthCall(
     callFactory.coroutineScope.launch(Dispatchers.Default) {
       val token = requestNetwork()
 
-      token.awaitGranted(callFactory.timeout)
+      try {
+        token.awaitGranted(callFactory.timeout)
 
-      synchronized(this@HighBandwidthCall) {
-        if (cancelled) {
-          request.highBandwidthConnectionLease?.close()
-        } else {
-          val directCall = callFactory.newDirectCall(request)
-          call = directCall
-          for (listener in eventListeners) {
-            directCall.addEventListener(listener)
-          }
-          directCall.enqueue(
-            object : Callback {
-              override fun onFailure(call: Call, e: IOException) {
-                responseCallback.onFailure(this@HighBandwidthCall, e)
-              }
-
-              override fun onResponse(call: Call, response: Response) {
-                responseCallback.onResponse(this@HighBandwidthCall, response)
-              }
+        synchronized(this@HighBandwidthCall) {
+          if (cancelled) {
+            request.highBandwidthConnectionLease?.close()
+          } else {
+            val directCall = callFactory.newDirectCall(request)
+            call = directCall
+            for (listener in eventListeners) {
+              directCall.addEventListener(listener)
             }
-          )
+            directCall.enqueue(
+              object : Callback {
+                override fun onFailure(call: Call, e: IOException) {
+                  responseCallback.onFailure(this@HighBandwidthCall, e)
+                }
+
+                override fun onResponse(call: Call, response: Response) {
+                  responseCallback.onResponse(this@HighBandwidthCall, response)
+                }
+              }
+            )
+          }
         }
+      } catch (t: Throwable) {
+        request.highBandwidthConnectionLease?.close()
+        throw t
       }
     }
   }

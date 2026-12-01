@@ -213,7 +213,7 @@ fun MenuScreen(modifier: Modifier = Modifier, navigateToRoute: (String) -> Unit)
       }
       item {
         Chip(
-          label = stringResource(R.string.pager_screen_chip_label),
+          label = stringResource(R.string.vertical_pager_screen_chip_label),
           onClick = { navigateToRoute(Screen.VerticalPagerScreen.route) },
         )
       }

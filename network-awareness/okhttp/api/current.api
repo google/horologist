@@ -21,9 +21,9 @@ package com.google.android.horologist.networks.okhttp {
     method public okhttp3.Call newCall(okhttp3.Request request);
   }
 
-  @com.google.android.horologist.annotations.ExperimentalHorologistApi public final class NetworkSelectingCallFactory implements okhttp3.Call.Factory {
-    ctor @KotlinOnly public NetworkSelectingCallFactory(com.google.android.horologist.networks.rules.NetworkingRulesEngine networkingRulesEngine, com.google.android.horologist.networks.highbandwidth.HighBandwidthNetworkMediator highBandwidthNetworkMediator, com.google.android.horologist.networks.status.NetworkRepository networkRepository, com.google.android.horologist.networks.data.DataRequestRepository? dataRequestRepository, okhttp3.OkHttpClient rootClient, kotlinx.coroutines.CoroutineScope coroutineScope, optional kotlin.time.Duration timeout, com.google.android.horologist.networks.logging.NetworkStatusLogger logger);
-    method public okhttp3.Call newCall(okhttp3.Request request);
+  @Deprecated @com.google.android.horologist.annotations.ExperimentalHorologistApi public final class NetworkSelectingCallFactory implements okhttp3.Call.Factory {
+    ctor @KotlinOnly @Deprecated public NetworkSelectingCallFactory(com.google.android.horologist.networks.rules.NetworkingRulesEngine networkingRulesEngine, com.google.android.horologist.networks.highbandwidth.HighBandwidthNetworkMediator highBandwidthNetworkMediator, com.google.android.horologist.networks.status.NetworkRepository networkRepository, com.google.android.horologist.networks.data.DataRequestRepository? dataRequestRepository, okhttp3.OkHttpClient rootClient, kotlinx.coroutines.CoroutineScope coroutineScope, optional kotlin.time.Duration timeout, com.google.android.horologist.networks.logging.NetworkStatusLogger logger);
+    method @Deprecated public okhttp3.Call newCall(okhttp3.Request request);
   }
 
   @com.google.android.horologist.annotations.ExperimentalHorologistApi public final class NetworkSelectingInterceptor implements okhttp3.Interceptor {

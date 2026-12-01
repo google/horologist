@@ -33,6 +33,11 @@ import okhttp3.Call
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
+@Deprecated(
+  message =
+    "Configure OkHttpClient.Builder directly with NetworkSelectingInterceptor " +
+      "(RequestVerifyingInterceptor and NetworkLoggingEventListenerFactory are optional)."
+)
 @ExperimentalHorologistApi
 public class NetworkSelectingCallFactory(
   internal val networkingRulesEngine: NetworkingRulesEngine,

@@ -82,6 +82,7 @@ internal data class NetworkStatusBuilder(
       capabilities = networkCapabilities,
       linkProperties = linkProperties,
       bindSocket = { socket -> network.bindSocket(socket) },
+      network = network,
     )
   }
 }

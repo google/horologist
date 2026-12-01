@@ -2580,7 +2580,7 @@
     "functionName": "MediaControlButtonsDisabledPreview",
     "module": "media:ui-material3",
     "renderBasename": "MediaControlButtonsDisabledPreview-263016ea.png",
-    "sha256": "0b55226efa9ccbfbdcadf91d473d7f5897c0683c317dc4a92c7e77ff72578d25",
+    "sha256": "304d30d1da85067c4401c23940b4e23f0ccb7a3281b78685a39d1c9394e87c07",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/MediaControlButtonsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.MediaControlButtonsPreviewKt.MediaControlButtonsPausedPreview": {
@@ -2588,7 +2588,7 @@
     "functionName": "MediaControlButtonsPausedPreview",
     "module": "media:ui-material3",
     "renderBasename": "MediaControlButtonsPausedPreview-fc5e9460.png",
-    "sha256": "9399bc76d626fd1fdba95bc8bf6d5c0119a1ed2454d2a084157cc9bc0f8aed0e",
+    "sha256": "9fb2da0806c15bca99a3c7b7f4b8fa5de456148c9f4c6ffb8fb4fc37f2ef8ab2",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/MediaControlButtonsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.MediaControlButtonsPreviewKt.MediaControlButtonsPlayingPreview": {
@@ -2596,7 +2596,7 @@
     "functionName": "MediaControlButtonsPlayingPreview",
     "module": "media:ui-material3",
     "renderBasename": "MediaControlButtonsPlayingPreview-9faef776.png",
-    "sha256": "98b5b24b0eaad55c6d2b1b699c31c15cc41526ea4b5f6c2ed84b382e48d92b25",
+    "sha256": "ce93efdb713a078b07804d18df74ff847a2fa3002a480b89b75422f1db0cc93c",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/MediaControlButtonsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.MediaDetailsButtonPreviewKt.MediaDetailsButtonPreview": {
@@ -2636,7 +2636,7 @@
     "functionName": "AnimatedPlayPauseMorphPreview",
     "module": "media:ui-material3",
     "renderBasename": "AnimatedPlayPauseMorphPreview_Animated_Play_Pause_Morph-1220b619.gif",
-    "sha256": "8574f3e8582f53ba8c614fab36d736f20d9b7b5e87c3bec27257765f9fd592e4",
+    "sha256": "59053a1a26e434b4407c53d512e2d70c0264656c57618556c505ccca49ac923e",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/PlayPauseProgressButtonPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.PlayPauseProgressButtonPreviewKt.AnimatedPlayPauseProgressButtonLoadingPreview_Animated Play Pause Progress Loading": {
@@ -2660,7 +2660,7 @@
     "functionName": "PodcastControlButtonsPausedPreview",
     "module": "media:ui-material3",
     "renderBasename": "PodcastControlButtonsPausedPreview-adb535f6.png",
-    "sha256": "6233dbebf5a5259effcd0a8b88d2e14ac67a84a273dc37ddbf63e41ab2b6ccc6",
+    "sha256": "ee97458eb116e9f719c12840c6c20517a65ada5c6be4d54fbfaf95fee7c5850d",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/PodcastControlButtonsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.PodcastControlButtonsPreviewKt.PodcastControlButtonsPlayingPreview": {
@@ -2668,7 +2668,7 @@
     "functionName": "PodcastControlButtonsPlayingPreview",
     "module": "media:ui-material3",
     "renderBasename": "PodcastControlButtonsPlayingPreview-223c4240.png",
-    "sha256": "257f56dfd0c4fc52d7f042210fba7359b783a01fd3544ecd8663a4c1e4ca9f8b",
+    "sha256": "b9a19d5fa858b6483b0f26cd0db55e3be1fc1512da886a46132ef7de6049dc87",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/PodcastControlButtonsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.actions.ShowPlaylistButtonPreviewKt.ShowPlaylistButtonPreview": {
@@ -2780,7 +2780,7 @@
     "functionName": "AnimatedMediaControlButtonsBufferingPreview",
     "module": "media:ui-material3",
     "renderBasename": "AnimatedMediaControlButtonsBufferingPreview-01098971.png",
-    "sha256": "2175f2add4b5089fe92bce8ed5b1043cd985d4a45e560e3308af2a43e5c0579c",
+    "sha256": "fffa4057c7cf7e9a9b93b59e3e39755c53f65f57029ea76d206fc017ece54f81",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/animated/AnimatedMediaControlButtonsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedMediaControlButtonsPreviewKt.AnimatedMediaControlButtonsDisabledPreview": {
@@ -2788,7 +2788,7 @@
     "functionName": "AnimatedMediaControlButtonsDisabledPreview",
     "module": "media:ui-material3",
     "renderBasename": "AnimatedMediaControlButtonsDisabledPreview-48d8573e.png",
-    "sha256": "fad143824bc05b8bbd1b67d4153ce38d6d2cd263dbb1aebbf3b7aa1a551f7750",
+    "sha256": "9691452876da963b733cf5d03add903e5705661e87b9edefe6607f5d1fa57594",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/animated/AnimatedMediaControlButtonsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedMediaControlButtonsPreviewKt.AnimatedMediaControlButtonsPausedPreview": {
@@ -2796,7 +2796,7 @@
     "functionName": "AnimatedMediaControlButtonsPausedPreview",
     "module": "media:ui-material3",
     "renderBasename": "AnimatedMediaControlButtonsPausedPreview-6c9225c1.png",
-    "sha256": "b0ba4cbfc723c0e04f62a4e4d2dabfe7dafb0023fbcdfd279b5cdd372563a132",
+    "sha256": "315d74db8556da1d0314ae68c330619dc945009c36a8834e65e00668876e2743",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/animated/AnimatedMediaControlButtonsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedMediaControlButtonsPreviewKt.AnimatedMediaControlButtonsPlayingPreview": {
@@ -2804,7 +2804,7 @@
     "functionName": "AnimatedMediaControlButtonsPlayingPreview",
     "module": "media:ui-material3",
     "renderBasename": "AnimatedMediaControlButtonsPlayingPreview-5a7a168a.png",
-    "sha256": "b2ade3271cffabd29da231f191769f150a7ea2512f03867ea26c48d5ae19a340",
+    "sha256": "ce1157a1f9aae02834303b5505103672d3fbbd2819556bbfcf3d8e0a3bd5d0c0",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/animated/AnimatedMediaControlButtonsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedPlayPauseButtonPreviewKt.AnimatedPlayPauseButtonPreview": {
@@ -2812,7 +2812,7 @@
     "functionName": "AnimatedPlayPauseButtonPreview",
     "module": "media:ui-material3",
     "renderBasename": "AnimatedPlayPauseButtonPreview-5e282508.png",
-    "sha256": "897b453f1795096b0e3106fdb341b04cb80006bb97b0ec88d17cba8ee339543b",
+    "sha256": "d3734a6961ab749f8f81e5616f2c2e3b3630688c9e704427a5c81602c0f990c6",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/animated/AnimatedPlayPauseButtonPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedPlayPauseButtonPreviewKt.AnimatedPlayPauseProgressButtonPausedPreview": {
@@ -2820,7 +2820,7 @@
     "functionName": "AnimatedPlayPauseProgressButtonPausedPreview",
     "module": "media:ui-material3",
     "renderBasename": "AnimatedPlayPauseProgressButtonPausedPreview-b9be40bb.png",
-    "sha256": "41752a050d09a71ee09fda75a45b4b5d9665bb3e1aaa61a19c4c35d98100a1e5",
+    "sha256": "d94821890ec838c2020049a88e2eabffe65e3fc3721971570c5d3257954f0a68",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/animated/AnimatedPlayPauseButtonPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedPlayPauseButtonPreviewKt.AnimatedPlayPauseProgressButtonPlayingPreview": {
@@ -2828,7 +2828,7 @@
     "functionName": "AnimatedPlayPauseProgressButtonPlayingPreview",
     "module": "media:ui-material3",
     "renderBasename": "AnimatedPlayPauseProgressButtonPlayingPreview-c4c854ea.png",
-    "sha256": "aef593d138df46e48bf9811a2da6c2ad84338f156d57e121438f6c98c34e33b2",
+    "sha256": "91b5c6a4a17ac6605d3463582944049265a7322fc3564620c3e28d76019043b0",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/animated/AnimatedPlayPauseButtonPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedSeekButtonsPreviewKt.AnimatedSeekToNextButtonPreview": {
@@ -2836,7 +2836,7 @@
     "functionName": "AnimatedSeekToNextButtonPreview",
     "module": "media:ui-material3",
     "renderBasename": "AnimatedSeekToNextButtonPreview-4bc4aaa1.png",
-    "sha256": "fb67a78ab233cae6493ddecaa9eb8e7c77455deadbc258d66671a388241968cd",
+    "sha256": "acb61cbed23557f88befb00c662dddde4a623364c5f2feb0a1d17250d70a43ae",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/animated/AnimatedSeekButtonsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedSeekButtonsPreviewKt.AnimatedSeekToPreviousButtonPreview": {
@@ -2844,7 +2844,7 @@
     "functionName": "AnimatedSeekToPreviousButtonPreview",
     "module": "media:ui-material3",
     "renderBasename": "AnimatedSeekToPreviousButtonPreview-e7a46900.png",
-    "sha256": "34ab198683a5fca298cd0ae3024283f8b2e681a9974bb80e394193424452f196",
+    "sha256": "8bf48f6e5183198d050afefa0bfcac283736e1972ca732bcad0a9d1230501ff3",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/animated/AnimatedSeekButtonsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.MarqueeTextMediaDisplayPreviewKt.MarqueeTextMediaDisplayPreview": {
@@ -2884,7 +2884,7 @@
     "functionName": "MediaButtonPreview",
     "module": "media:ui-material3",
     "renderBasename": "MediaButtonPreview-916cda7d.png",
-    "sha256": "105d06c786c7f702ae0e5fb612823be884e7c423b9a067b403b136c6daf83fbb",
+    "sha256": "cd1bf96460598f335edaff81f3d84b4253927e9a6f5d8cbb57185115481031c0",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/controls/ControlsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.controls.ControlsPreviewKt.MediaTitleIconPreview": {
@@ -2900,7 +2900,7 @@
     "functionName": "SeekButtonsPreview",
     "module": "media:ui-material3",
     "renderBasename": "SeekButtonsPreview-8f578ffa.png",
-    "sha256": "77c9bee97a863abf094ba90f04c891307b68f76998957b962431d941599eb0f0",
+    "sha256": "b8904919cb4f14983feade7f238dcb2d7cfc8f8e99da05f324b10171f65304e9",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/components/controls/ControlsPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.components.display.DisplayPreviewKt.LoadingMediaDisplayPreview": {
@@ -3044,7 +3044,7 @@
     "functionName": "PlayerScreenCustomBackgroundPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenCustomBackgroundPreview_Devices_Large_Round-d31d8336.png",
-    "sha256": "12ddc678ac3226122011a8a37ae6102c3be7f3a68ee353394f078b987bc27e86",
+    "sha256": "a59af2c08f2188d71118f10061f2eac70b969a33792aeda25de6af8bf2880259",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenCustomBackgroundPreview_Devices - Small Round": {
@@ -3052,7 +3052,7 @@
     "functionName": "PlayerScreenCustomBackgroundPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenCustomBackgroundPreview_Devices_Small_Round-ca6698e2.png",
-    "sha256": "1a83c5bd3cb267089c914d2d641b401bf578a33347c16264a598f4c09620c875",
+    "sha256": "f17af5725925b63d52fecf08398e2abf148e2e501c3091f0898928eb3d647322",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Devices - Large Round": {
@@ -3060,7 +3060,7 @@
     "functionName": "PlayerScreenLongTextPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenLongTextPreview_Devices_Large_Round-381d17a4.png",
-    "sha256": "b0afd5efb8f6ef5be55070b7f1640bd3e7b5638a0090c663c8d2ea74a2345703",
+    "sha256": "704a97440d24bae5f2801ff150eae573cb8561b2c2f16ca2cbfe656ea9f4c93d",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Devices - Small Round": {
@@ -3068,7 +3068,7 @@
     "functionName": "PlayerScreenLongTextPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenLongTextPreview_Devices_Small_Round-47f21be8.png",
-    "sha256": "8046de2cc92c0767952aec6f88ab1094f5a674550f2899f1f19ef3d410161043",
+    "sha256": "71742e9d48b36a85d2418774357a7b7fc6ce3b990e13bd572f9293092b3bbe56",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Large": {
@@ -3076,7 +3076,7 @@
     "functionName": "PlayerScreenLongTextPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenLongTextPreview_Fonts_Large-3702a50e.png",
-    "sha256": "87c61b3cd15f0861c3502877b6fb1890f7be6ccf0c90fac7a5e9546f03a79a1e",
+    "sha256": "fbb7407f36122ca5c86f217484cebe77b61e429a513f2faae0b5f936da9820c3",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Larger": {
@@ -3084,7 +3084,7 @@
     "functionName": "PlayerScreenLongTextPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenLongTextPreview_Fonts_Larger-504cec99.png",
-    "sha256": "b358d318bb7e845dc48c99ee5163a1ff67f98a3c020d4c4896bdbdd39d5f40c5",
+    "sha256": "b01861d73e024b851f41d34fd76b31f153c98e244c34ef6f7031cf4a8cdd3858",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Largest": {
@@ -3092,7 +3092,7 @@
     "functionName": "PlayerScreenLongTextPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenLongTextPreview_Fonts_Largest-67b310d7.png",
-    "sha256": "8eda25bbc0a5cf9cabfd097d3ebe0efd8c49da950423a24740374fb5193fb052",
+    "sha256": "938dfa23954be40cbf9ee059fb5c66dc0a6e62d8858f53bd3b6020f1e8af4a7c",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Medium": {
@@ -3100,7 +3100,7 @@
     "functionName": "PlayerScreenLongTextPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenLongTextPreview_Fonts_Medium-024b5a45.png",
-    "sha256": "64557d472f951fe927a81766c5989d82b80944196a1e4ef7347da72f1b97a9af",
+    "sha256": "a714ac6c20ed1b4b86a5190535e973393e9644eec97c5a82e4f02920eb5feb9b",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Normal": {
@@ -3108,7 +3108,7 @@
     "functionName": "PlayerScreenLongTextPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenLongTextPreview_Fonts_Normal-989eddaa.png",
-    "sha256": "8046de2cc92c0767952aec6f88ab1094f5a674550f2899f1f19ef3d410161043",
+    "sha256": "71742e9d48b36a85d2418774357a7b7fc6ce3b990e13bd572f9293092b3bbe56",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Small": {
@@ -3116,7 +3116,7 @@
     "functionName": "PlayerScreenLongTextPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenLongTextPreview_Fonts_Small-3316e8e2.png",
-    "sha256": "13e7d04ae0eb8b3bdf2dd08fa1e78847c1c8e5fa91f2e37b958ae29108e31de5",
+    "sha256": "e7478d6ac6c5ce515ca51ba525f6545787410a376af26a8678d491961935deba",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenNothingPlayingPreview_Devices - Large Round": {
@@ -3124,7 +3124,7 @@
     "functionName": "PlayerScreenNothingPlayingPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenNothingPlayingPreview_Devices_Large_Round-6bbe8c35.png",
-    "sha256": "0ed70e29c1ca34e39c443ccaa716bf80b9be2f47f14699d033ca7c81a41071ea",
+    "sha256": "6dac2c7c95fea63301a838d34a9dff16f984d9bcceb62275f8683da78023735b",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenNothingPlayingPreview_Devices - Small Round": {
@@ -3132,7 +3132,7 @@
     "functionName": "PlayerScreenNothingPlayingPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenNothingPlayingPreview_Devices_Small_Round-2520fa9a.png",
-    "sha256": "20dea3e4d7df60e599571ea26eab114e027f7aa81cd4e0572724473d076efd00",
+    "sha256": "fc2fd5a1c3bc3734bab6b195ec5a131e6d9ec7543a15c3c6af58326e16c977f0",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenPausedPreview_Devices - Large Round": {
@@ -3140,7 +3140,7 @@
     "functionName": "PlayerScreenPausedPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenPausedPreview_Devices_Large_Round-da5e4268.png",
-    "sha256": "d533384ac838eccafb428e495203019e74d3a50b5e9983dc7b4f4365f41d7791",
+    "sha256": "ef8cda34510978cd9ddcae8452b1d3d5a8c425e1784037c7ff09873a873dbd44",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenPausedPreview_Devices - Small Round": {
@@ -3148,7 +3148,7 @@
     "functionName": "PlayerScreenPausedPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenPausedPreview_Devices_Small_Round-5749bf01.png",
-    "sha256": "03689375f8acf711424b71990f84dcb36c950ffa6beedb9f257b8bd54a6c65cb",
+    "sha256": "980acb41cdc61ca5bf34815f5070df394ce2a7515b0c47b8b33093859acb6c2d",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenPreview_Devices - Large Round": {
@@ -3156,7 +3156,7 @@
     "functionName": "PlayerScreenPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenPreview_Devices_Large_Round-c9c9b9d1.png",
-    "sha256": "6ca337b5428304e867c14fc4d943434ed41a968848c1abc7fda12f7ea04e9b63",
+    "sha256": "9714973701940e242a39d0c2fefbb6357e37fd68e7abe92f0a175c2c5214d249",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenPreview_Devices - Small Round": {
@@ -3164,7 +3164,7 @@
     "functionName": "PlayerScreenPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerScreenPreview_Devices_Small_Round-554de918.png",
-    "sha256": "2867e45439c72c15edecaade0eb17205da02812d2e8e9a93aed3045006cd1a7f",
+    "sha256": "faee60680fbe2af4c2a0279696e4b21b1c826c16d2bb371362ac129eed545317",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/PlayerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.browse.BrowseScreenPreviewKt.BrowseScreenPreviewEmpty_Devices - Large Round": {
@@ -3332,7 +3332,7 @@
     "functionName": "PlayerLibraryPagerScreenPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerLibraryPagerScreenPreview_Devices_Large_Round-0042e696.png",
-    "sha256": "a30726d12eebe41168039bdd744a6e07789c0b9b2bce69d28e7a1710262512e4",
+    "sha256": "20025b5f2f6a905c1d6c84ce65923d3a63c1d9acada84e3cbfde6dbad7472599",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/playerlibrarypager/PlayerLibraryPagerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.playerlibrarypager.PlayerLibraryPagerScreenPreviewKt.PlayerLibraryPagerScreenPreview_Devices - Small Round": {
@@ -3340,7 +3340,7 @@
     "functionName": "PlayerLibraryPagerScreenPreview",
     "module": "media:ui-material3",
     "renderBasename": "PlayerLibraryPagerScreenPreview_Devices_Small_Round-a3927ac1.png",
-    "sha256": "8df6ab148e28c30e32a06d9a82355dd76ca1a278e3aac351e03bd058c32a5d8a",
+    "sha256": "a3569a20b11ce55d59940cee66c1efda6a2d34e5532187967341e16fb6c5cbeb",
     "sourceFile": "src/debug/java/com/google/android/horologist/media/ui/material3/screens/playerlibrarypager/PlayerLibraryPagerScreenPreview.kt"
   },
   "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.playlists.PlaylistsScreenPreviewKt.PlaylistsScreenPreviewLoaded_Devices - Large Round": {

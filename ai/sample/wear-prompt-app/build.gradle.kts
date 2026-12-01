@@ -65,6 +65,7 @@ android {
           "/META-INF/LGPL2.1",
           "/META-INF/INDEX.LIST",
           "/META-INF/DEPENDENCIES",
+          "/META-INF/NOTICE.md",
         )
     }
   }

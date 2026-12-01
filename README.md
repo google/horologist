@@ -3,7 +3,7 @@
 Auto-generated from `main`. Browse inline or compare against PR branches.
 
 > [!WARNING]
-> 7 preview(s) failed to render in the latest update (6 retained from the prior baseline; 1 with no prior baseline to retain). See **Render Failures** below.
+> 1 preview(s) failed to render in the latest update (1 with no prior baseline to retain). See **Render Failures** below.
 
 ## Render Failures
 
@@ -11,12 +11,6 @@ The render task completed but no PNG was produced for these previews. Entries wi
 
 | Preview | Module | Function | Source | Baseline |
 |---------|--------|----------|--------|----------|
-| `media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetRectangularPreview_Empty Widget Picker Preview` | media:sample | `EmptyMediaCollectionWidgetRectangularPreview` | `src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt` | retained |
-| `media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetRoundPreview_Empty Round Preview` | media:sample | `EmptyMediaCollectionWidgetRoundPreview` | `src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt` | retained |
-| `media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetSquirclePreview_Empty Squircle Preview` | media:sample | `EmptyMediaCollectionWidgetSquirclePreview` | `src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt` | retained |
-| `media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.MediaCollectionWidgetRectangularPreview_Widget Picker Preview` | media:sample | `MediaCollectionWidgetRectangularPreview` | `src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt` | retained |
-| `media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.MediaCollectionWidgetRoundPreview_Round Preview` | media:sample | `MediaCollectionWidgetRoundPreview` | `src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt` | retained |
-| `media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.MediaCollectionWidgetSquirclePreview_Squircle Preview` | media:sample | `MediaCollectionWidgetSquirclePreview` | `src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt` | retained |
 | `sample/com.google.android.horologist.ambient.AmbientAwareActivityKt.WearAppPreview_Devices - Large Round` | sample | `WearAppPreview` | `src/main/java/com/google/android/horologist/ambient/AmbientAwareActivity.kt` | none |
 
 ## ai:sample:wear-gemini
@@ -421,6 +415,21 @@ The render task completed but no PNG was produced for these previews. Entries wi
 | Preview | Image |
 |---------|-------|
 | `WearableOssLicensesActivity` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/activity__WearableOssLicensesActivity.png" width="150" /> |
+| `EmptyMediaCollectionWidgetRectangularPreview · parameter 0` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/EmptyMediaCollectionWidgetRectangularPreview_Empty_Widget_Picker_Preview-da14c593_PARAM_0.png" width="150" /> |
+| `EmptyMediaCollectionWidgetRectangularPreview · parameter 1` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/EmptyMediaCollectionWidgetRectangularPreview_Empty_Widget_Picker_Preview-da14c593_PARAM_1.png" width="150" /> |
+| `EmptyMediaCollectionWidgetRoundPreview · parameter 0` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_0.png" width="150" /> |
+| `EmptyMediaCollectionWidgetRoundPreview · parameter 1` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_1.png" width="150" /> |
+| `EmptyMediaCollectionWidgetRoundPreview · parameter 2` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_2.png" width="150" /> |
+| `EmptyMediaCollectionWidgetRoundPreview · parameter 3` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_3.png" width="150" /> |
+| `EmptyMediaCollectionWidgetSquirclePreview · parameter 0` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_0.png" width="150" /> |
+| `EmptyMediaCollectionWidgetSquirclePreview · parameter 1` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_1.png" width="150" /> |
+| `EmptyMediaCollectionWidgetSquirclePreview · parameter 2` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_2.png" width="150" /> |
+| `EmptyMediaCollectionWidgetSquirclePreview · parameter 3` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_3.png" width="150" /> |
+| `MediaCollectionWidgetRectangularPreview · parameter 0` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/MediaCollectionWidgetRectangularPreview_Widget_Picker_Preview-67b23eef_PARAM_0.png" width="150" /> |
+| `MediaCollectionWidgetRoundPreview · parameter 0` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/MediaCollectionWidgetRoundPreview_Round_Preview-2ad68523_PARAM_0.png" width="150" /> |
+| `MediaCollectionWidgetRoundPreview · parameter 1` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/MediaCollectionWidgetRoundPreview_Round_Preview-2ad68523_PARAM_1.png" width="150" /> |
+| `MediaCollectionWidgetSquirclePreview · parameter 0` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/MediaCollectionWidgetSquirclePreview_Squircle_Preview-b7462eb4_PARAM_0.png" width="150" /> |
+| `MediaCollectionWidgetSquirclePreview · parameter 1` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/MediaCollectionWidgetSquirclePreview_Squircle_Preview-b7462eb4_PARAM_1.png" width="150" /> |
 | `SampleTilePreview` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/SampleTilePreview_wearos_large_round-b5830a8d.png" width="150" /> |
 | `SampleTilePreview` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/media:sample/SampleTilePreview_wearos_small_round-0d15cf54.png" width="150" /> |
 

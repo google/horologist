@@ -19,6 +19,7 @@ package com.google.android.horologist.networks.okhttp
 import android.net.Network
 import android.os.Build
 import com.google.android.horologist.annotations.ExperimentalHorologistApi
+import com.google.android.horologist.networks.data.NetworkStatus
 import com.google.android.horologist.networks.data.RequestType
 import com.google.android.horologist.networks.highbandwidth.HighBandwidthConnectionLease
 import com.google.android.horologist.networks.highbandwidth.HighBandwidthNetworkMediator
@@ -30,6 +31,7 @@ import com.google.android.horologist.networks.rules.NetworkingRulesEngine
 import com.google.android.horologist.networks.status.NetworkRepository
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
+import javax.net.SocketFactory
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
@@ -59,8 +61,13 @@ public class NetworkSelectingInterceptor(
   private val networkRepository: NetworkRepository,
   private val timeout: Duration = 15.seconds,
 ) : Interceptor {
-  private val connectionPools: ConcurrentHashMap<String, ConnectionPool> = ConcurrentHashMap()
-  private val dnsResolvers: ConcurrentHashMap<String, Dns> = ConcurrentHashMap()
+  private val networkResources: ConcurrentHashMap<String, NetworkResources> = ConcurrentHashMap()
+
+  private class NetworkResources(
+    val connectionPool: ConnectionPool,
+    val socketFactory: SocketFactory,
+    val dns: Dns?,
+  )
 
   override fun intercept(chain: Interceptor.Chain): Response {
     val request = chain.request().withDefaultRequestType(RequestType.UnknownRequest)
@@ -131,15 +138,13 @@ public class NetworkSelectingInterceptor(
     // guess
     request.networkInfo = networkStatus.networkInfo
 
-    val connectionPool = connectionPools.computeIfAbsent(networkStatus.id) { ConnectionPool() }
-    val network = networkStatus.network
-    val socketFactory =
-      network?.socketFactory ?: NetworkSpecificSocketFactory(networkStatus = networkStatus)
+    val resources =
+      networkResources.computeIfAbsent(networkStatus.id) { createNetworkResources(networkStatus) }
 
-    var effectiveChain = chain.withConnectionPool(connectionPool).withSocketFactory(socketFactory)
-    if (network != null) {
-      val dns = dnsResolvers.computeIfAbsent(networkStatus.id) { dnsForNetwork(network) }
-      effectiveChain = effectiveChain.withDns(dns)
+    var effectiveChain =
+      chain.withConnectionPool(resources.connectionPool).withSocketFactory(resources.socketFactory)
+    if (resources.dns != null) {
+      effectiveChain = effectiveChain.withDns(resources.dns)
     }
 
     return try {
@@ -148,6 +153,16 @@ public class NetworkSelectingInterceptor(
       lease?.close()
       throw t
     }
+  }
+
+  private fun createNetworkResources(networkStatus: NetworkStatus): NetworkResources {
+    val network = networkStatus.network
+    return NetworkResources(
+      connectionPool = ConnectionPool(),
+      socketFactory =
+        network?.socketFactory ?: NetworkSpecificSocketFactory(networkStatus = networkStatus),
+      dns = network?.let(::dnsForNetwork),
+    )
   }
 
   private fun dnsForNetwork(network: Network): Dns {

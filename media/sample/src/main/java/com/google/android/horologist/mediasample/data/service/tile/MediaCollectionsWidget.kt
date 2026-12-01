@@ -48,6 +48,8 @@ import androidx.compose.remote.creation.compose.state.rdp
 import androidx.compose.remote.creation.compose.state.rf
 import androidx.compose.remote.creation.compose.state.rs
 import androidx.compose.remote.creation.compose.state.rsp
+import androidx.compose.remote.creation.compose.text.RemoteFontWeight
+import androidx.compose.remote.creation.compose.text.RemoteTextOverflow
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -55,8 +57,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.glance.wear.GlanceWearWidget
@@ -82,7 +82,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.first
 
 /** Figma uses Google Sans Flex at weight 550 for the playlist label. */
-private val LabelFontWeight = FontWeight(550)
+private val LabelFontWeight = RemoteFontWeight(550)
 
 /** Artwork shown on a large-widget tile. */
 data class PlaylistItemInfo(val name: String, val artwork: ImageBitmap?, val action: RemoteAction)
@@ -192,7 +192,7 @@ class MediaCollectionsWidget(
             style = RemoteMaterialTheme.typography.titleMedium,
             color = remoteColorScheme.onSurfaceVariant,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            overflow = RemoteTextOverflow.Ellipsis,
           )
         }
         RemoteRow(
@@ -213,7 +213,7 @@ class MediaCollectionsWidget(
             fontSize = 14.rsp,
             fontWeight = LabelFontWeight,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            overflow = RemoteTextOverflow.Ellipsis,
           )
         }
       }
@@ -301,7 +301,7 @@ fun SmallMediaCollectionContent(
       fontSize = 14.rsp,
       fontWeight = LabelFontWeight,
       maxLines = 2,
-      overflow = TextOverflow.Ellipsis,
+      overflow = RemoteTextOverflow.Ellipsis,
     )
   }
 }
@@ -346,7 +346,7 @@ fun LargeMediaCollectionContent(
         fontSize = 14.rsp,
         fontWeight = LabelFontWeight,
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+        overflow = RemoteTextOverflow.Ellipsis,
       )
     }
   }

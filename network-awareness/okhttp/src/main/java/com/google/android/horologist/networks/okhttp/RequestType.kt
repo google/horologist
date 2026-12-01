@@ -33,7 +33,7 @@ public var Request.networkInfo: NetworkInfo?
     return this.tag(RequestTypeHolder::class.java)?.networkInfo
   }
   set(value) {
-    this.tag(RequestTypeHolder::class.java)!!.networkInfo = value
+    this.tag(RequestTypeHolder::class.java)?.networkInfo = value
   }
 
 public var Request.highBandwidthConnectionLease: HighBandwidthConnectionLease?
@@ -41,5 +41,5 @@ public var Request.highBandwidthConnectionLease: HighBandwidthConnectionLease?
     return this.tag(RequestTypeHolder::class.java)?.highBandwidthConnectionLease
   }
   set(value) {
-    this.tag(RequestTypeHolder::class.java)!!.highBandwidthConnectionLease = value
+    this.tag(RequestTypeHolder::class.java)?.highBandwidthConnectionLease = value
   }

@@ -25,6 +25,7 @@ import com.google.android.horologist.networks.request.HighBandwidthRequest
 import com.google.android.horologist.networks.request.NetworkLease
 import com.google.android.horologist.networks.request.NetworkRequester
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.coroutines.coroutineContext
 import kotlin.time.Duration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -142,9 +143,13 @@ public class StandardHighBandwidthNetworkMediator(
 
   private suspend fun processCancel(request: HighBandwidthRequest) {
     delay(delayToRelease)
+    val currentJob = coroutineContext[Job]
 
     val leaseToRelease =
       synchronized(lock) {
+        if (currentJob?.isActive != true || pendingCancels[request.type] !== currentJob) {
+          return@synchronized null
+        }
         val countAndLease = requests.value.types[request.type]!!
         if (countAndLease.count == 0 && countAndLease.lease != null) {
           pendingCancels.remove(request.type)

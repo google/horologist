@@ -124,6 +124,14 @@ public class NetworkRepositoryImpl(
   }
 
   init {
+    @Suppress("DEPRECATION")
+    for (network in connectivityManager.allNetworks) {
+      getOrBuild(network).apply {
+        connectivityManager.getNetworkCapabilities(network)?.let { this.networkCapabilities = it }
+        connectivityManager.getLinkProperties(network)?.let { this.linkProperties = it }
+      }
+    }
+
     val networkRequest =
       NetworkRequest.Builder()
         .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)

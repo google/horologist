@@ -20,6 +20,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.NetworkInfo
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.android.horologist.networks.data.NetworkType
@@ -34,6 +35,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowNetwork
 import org.robolectric.shadows.ShadowNetworkCapabilities
+import org.robolectric.shadows.ShadowNetworkInfo
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35])
@@ -43,6 +45,31 @@ class NetworkRepositoryImplTest {
       .getSystemService(ConnectivityManager::class.java)
   private val shadowConnectivityManager = shadowOf(connectivityManager)
   private val testScope = TestScope()
+
+  @Test
+  fun seedsExistingNetworksSynchronouslyOnInit() {
+    shadowConnectivityManager.clearAllNetworks()
+    val wifiNetwork: Network = ShadowNetwork.newInstance(99)
+    @Suppress("DEPRECATION")
+    val wifiNetworkInfo: NetworkInfo =
+      ShadowNetworkInfo.newInstance(
+        NetworkInfo.DetailedState.CONNECTED,
+        ConnectivityManager.TYPE_WIFI,
+        0,
+        true,
+        NetworkInfo.State.CONNECTED,
+      )
+    val capabilities = ShadowNetworkCapabilities.newInstance()
+    shadowOf(capabilities).addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+    shadowConnectivityManager.addNetwork(wifiNetwork, wifiNetworkInfo)
+    shadowConnectivityManager.setNetworkCapabilities(wifiNetwork, capabilities)
+
+    val repository = NetworkRepositoryImpl(connectivityManager, testScope)
+
+    assertThat(repository.networkStatus.value.networks.map { it.id }).contains(wifiNetwork.id)
+
+    repository.close()
+  }
 
   @Test
   fun tracksCallbackNetworksAndClosesSafely() {
@@ -70,6 +97,7 @@ class NetworkRepositoryImplTest {
   @Test
   @Config(shadows = [FailingConnectivityManager::class])
   fun catchesRegistrationFailureAndCloseIsSafe() {
+    shadowConnectivityManager.clearAllNetworks()
     val repository = NetworkRepositoryImpl(connectivityManager, testScope)
 
     assertThat(repository.networkStatus.value.networks).isEmpty()

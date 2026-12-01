@@ -129,4 +129,22 @@ class StandardHighBandwidthNetworkMediatorTest {
     advanceUntilIdle()
     assertThat(highBandwidthRequester.pinned.first()).isEmpty()
   }
+
+  @Test
+  fun reRequestResetsReleaseDelay() = testScope.runTest {
+    val lease1 = highBandwidthRequester.requestHighBandwidthNetwork(wifiRequest)
+    advanceUntilIdle()
+    lease1.close()
+
+    advanceTimeBy((delayToRelease / 2.0).inWholeMilliseconds)
+
+    val lease2 = highBandwidthRequester.requestHighBandwidthNetwork(wifiRequest)
+    lease2.close()
+
+    advanceTimeBy((delayToRelease / 2.0).inWholeMilliseconds + 1)
+    assertThat(highBandwidthRequester.pinned.first()).containsExactly(Wifi)
+
+    advanceTimeBy((delayToRelease / 2.0).inWholeMilliseconds)
+    assertThat(highBandwidthRequester.pinned.first()).isEmpty()
+  }
 }

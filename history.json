@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "40dcf520b4fe978580533deed69e0a899320d6ef",
+    "generatedFrom": "a5433997051d65f3e44b277f319c48e4af452f3d",
     "previews": {
         "ai:sample:wear-gemini/com.google.android.horologist.ai.sample.wear.gemini.activity.WearAppKt.DefaultPreview_Devices - Small Round": {
             "path": "renders/ai:sample:wear-gemini/DefaultPreview_Devices_Small_Round-1732729b.png",
@@ -9137,6 +9137,13 @@
             "path": "renders/media:ui-material3/MediaControlButtonsDisabledPreview-263016ea.png",
             "versions": [
                 {
+                    "blob": "dd85e20ccb1b4e00be534dd1fc3263d612387a4a",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
+                {
                     "blob": "6230ed73580a1a69773376ebf71cb0812f6ed049",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
                     "date": "2026-11-20T10:40:19Z",
@@ -9158,13 +9165,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.components.MediaControlButtonsPreviewKt.MediaControlButtonsPausedPreview": {
             "path": "renders/media:ui-material3/MediaControlButtonsPausedPreview-fc5e9460.png",
             "versions": [
+                {
+                    "blob": "d313af30f5187325951fbcfc2e6bc5090f363549",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "c3466348b9523a02a6a158a0d97325a2d2d7e093",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -9187,13 +9201,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.components.MediaControlButtonsPreviewKt.MediaControlButtonsPlayingPreview": {
             "path": "renders/media:ui-material3/MediaControlButtonsPlayingPreview-9faef776.png",
             "versions": [
+                {
+                    "blob": "a395d866245db8e9d3ff6ddd4604c0dd681d968a",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "343977f0205556504daf3f0e31f1db604a0bb70e",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -9216,7 +9237,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
@@ -9361,6 +9382,13 @@
             "path": "renders/media:ui-material3/AnimatedPlayPauseMorphPreview_Animated_Play_Pause_Morph-1220b619.gif",
             "versions": [
                 {
+                    "blob": "839452b295b9cad18d040ad366484cdea6335ce6",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
+                {
                     "blob": "aed823187110c0c630ecf81e7b058d7a832a494d",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
                     "date": "2026-11-20T10:40:19Z",
@@ -9382,7 +9410,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
@@ -9441,6 +9469,13 @@
             "path": "renders/media:ui-material3/PodcastControlButtonsPausedPreview-adb535f6.png",
             "versions": [
                 {
+                    "blob": "b694f563f76efb18e628e4b81fc0de349c3c65d1",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
+                {
                     "blob": "9f00b56a84d8658f22eb77927e44afde3424e96a",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
                     "date": "2026-11-20T10:40:19Z",
@@ -9462,13 +9497,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.components.PodcastControlButtonsPreviewKt.PodcastControlButtonsPlayingPreview": {
             "path": "renders/media:ui-material3/PodcastControlButtonsPlayingPreview-223c4240.png",
             "versions": [
+                {
+                    "blob": "ebac50b7abd7d095ef7c185e742a064f6ec63cf4",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "2ceeec045562d97ca6138171ff3036178e72d50e",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -9491,7 +9533,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
@@ -9946,6 +9988,13 @@
             "path": "renders/media:ui-material3/AnimatedMediaControlButtonsBufferingPreview-01098971.png",
             "versions": [
                 {
+                    "blob": "14c720610def538e9d2f602cef8b0449bbb9d43d",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
+                {
                     "blob": "b2840b1b0ef9c31e2f6cab5400db2577c830a0d6",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
                     "date": "2026-11-20T10:40:19Z",
@@ -9967,13 +10016,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedMediaControlButtonsPreviewKt.AnimatedMediaControlButtonsDisabledPreview": {
             "path": "renders/media:ui-material3/AnimatedMediaControlButtonsDisabledPreview-48d8573e.png",
             "versions": [
+                {
+                    "blob": "f3abd962e0b34d43d43220eaadce1a53571d6370",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "4745d11dbb319de4cea72f73690aa7e758a360d8",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -9996,13 +10052,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedMediaControlButtonsPreviewKt.AnimatedMediaControlButtonsPausedPreview": {
             "path": "renders/media:ui-material3/AnimatedMediaControlButtonsPausedPreview-6c9225c1.png",
             "versions": [
+                {
+                    "blob": "b72d162b89db103029b9024504f843b02a70c2f0",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "d4ecf6fa2f26a2923b25929eb6d4259597f6f9e9",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -10025,13 +10088,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedMediaControlButtonsPreviewKt.AnimatedMediaControlButtonsPlayingPreview": {
             "path": "renders/media:ui-material3/AnimatedMediaControlButtonsPlayingPreview-5a7a168a.png",
             "versions": [
+                {
+                    "blob": "850576b8907a09ba07e808f0b4446b44fff00043",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "ed79f6f63710266101865318722be25696927757",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -10054,13 +10124,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedPlayPauseButtonPreviewKt.AnimatedPlayPauseButtonPreview": {
             "path": "renders/media:ui-material3/AnimatedPlayPauseButtonPreview-5e282508.png",
             "versions": [
+                {
+                    "blob": "73b6ed783de942f5897390291f9aa0bddc8337c6",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "d88012f854e86ad7fe4c756c5bb5864503c17ccf",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -10083,13 +10160,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedPlayPauseButtonPreviewKt.AnimatedPlayPauseProgressButtonPausedPreview": {
             "path": "renders/media:ui-material3/AnimatedPlayPauseProgressButtonPausedPreview-b9be40bb.png",
             "versions": [
+                {
+                    "blob": "6beb1d69eb66ed2d0b3fe06119a19f6252ce7fbf",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "1c208d3e6282c8058918238a541e2e358391ab4b",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -10112,13 +10196,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedPlayPauseButtonPreviewKt.AnimatedPlayPauseProgressButtonPlayingPreview": {
             "path": "renders/media:ui-material3/AnimatedPlayPauseProgressButtonPlayingPreview-c4c854ea.png",
             "versions": [
+                {
+                    "blob": "443728503dba9df3e6000fe0de0adc9c3fd0f068",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "29ab6573692fd06219654e92a45ff95d3a788c1f",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -10141,13 +10232,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedSeekButtonsPreviewKt.AnimatedSeekToNextButtonPreview": {
             "path": "renders/media:ui-material3/AnimatedSeekToNextButtonPreview-4bc4aaa1.png",
             "versions": [
+                {
+                    "blob": "78ad07e91cb9d6e26790244c2e8d97af637c4a94",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "061d6a4ca0d1d49f9ed1a75dd2acb2f3c6f898ac",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -10170,13 +10268,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.components.animated.AnimatedSeekButtonsPreviewKt.AnimatedSeekToPreviousButtonPreview": {
             "path": "renders/media:ui-material3/AnimatedSeekToPreviousButtonPreview-e7a46900.png",
             "versions": [
+                {
+                    "blob": "60afbb0d8d0e1f5940d7c8983e94702bcddc1402",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "168f4034b020beba36c6a39652da672a4126d42e",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -10199,7 +10304,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
@@ -10337,6 +10442,13 @@
             "path": "renders/media:ui-material3/MediaButtonPreview-916cda7d.png",
             "versions": [
                 {
+                    "blob": "187a0ec8b3306f00945775416ab3aa5da51bec01",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
+                {
                     "blob": "28cd81eb472ec890877497bc46ec33bcdb843c5d",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
                     "date": "2026-11-20T10:40:19Z",
@@ -10358,7 +10470,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
@@ -10395,6 +10507,13 @@
             "path": "renders/media:ui-material3/SeekButtonsPreview-8f578ffa.png",
             "versions": [
                 {
+                    "blob": "df4cd0f553e6092aa6d4c769451d8cd30f6db12c",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
+                {
                     "blob": "18bc4ddf4c0d8d5e3ee92c5a68c65a879b1f53f4",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
                     "date": "2026-11-20T10:40:19Z",
@@ -10416,7 +10535,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 0
         },
@@ -10997,6 +11116,13 @@
             "path": "renders/media:ui-material3/PlayerScreenCustomBackgroundPreview_Devices_Large_Round-d31d8336.png",
             "versions": [
                 {
+                    "blob": "c14599bc4b146fc1d8f381c5282356bf42b7621b",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
+                {
                     "blob": "72201de21d7713375d7f57700a071543f2c5f1c9",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
                     "date": "2026-11-20T10:40:19Z",
@@ -11020,13 +11146,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenCustomBackgroundPreview_Devices - Small Round": {
             "path": "renders/media:ui-material3/PlayerScreenCustomBackgroundPreview_Devices_Small_Round-ca6698e2.png",
             "versions": [
+                {
+                    "blob": "511799f1492a7855b2f0896e79f30378b963b773",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "f3e1e162601a1af2296489f7dc2a678d909104a4",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11051,13 +11184,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Devices - Large Round": {
             "path": "renders/media:ui-material3/PlayerScreenLongTextPreview_Devices_Large_Round-381d17a4.png",
             "versions": [
+                {
+                    "blob": "d590e83ad0d7b2d003d3704d2fdd3f1732a5343a",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "6ea05740b4d676743a85e2b25d48ed7a240bbb45",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11082,13 +11222,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Devices - Small Round": {
             "path": "renders/media:ui-material3/PlayerScreenLongTextPreview_Devices_Small_Round-47f21be8.png",
             "versions": [
+                {
+                    "blob": "5e3c4c9c1adeb4dadb6fce5ea8f37a89d9be795d",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "0869c4e2a101215d8eb7b1097c2c132b16402277",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11113,13 +11260,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Large": {
             "path": "renders/media:ui-material3/PlayerScreenLongTextPreview_Fonts_Large-3702a50e.png",
             "versions": [
+                {
+                    "blob": "1481dc931258c40d0d28e6aa9910142a4f90da4b",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "83e7f925fddad2888c46a1486aa0d1346288626d",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11144,13 +11298,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Larger": {
             "path": "renders/media:ui-material3/PlayerScreenLongTextPreview_Fonts_Larger-504cec99.png",
             "versions": [
+                {
+                    "blob": "4de7e91a3e883849c9e41b6a719323f4d2584952",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "5a6cce8f2ea6c9730740e019baae80ef16ed8d35",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11175,13 +11336,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Largest": {
             "path": "renders/media:ui-material3/PlayerScreenLongTextPreview_Fonts_Largest-67b310d7.png",
             "versions": [
+                {
+                    "blob": "8bdf31ed764141eadfc84c042a7975ac85a31c87",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "55dddba89b08636223116d5fa5b17ca9a810bc3c",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11206,13 +11374,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Medium": {
             "path": "renders/media:ui-material3/PlayerScreenLongTextPreview_Fonts_Medium-024b5a45.png",
             "versions": [
+                {
+                    "blob": "41f6b365b2798728b0060e24d652d6334775ae8d",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "b0feb5ceca723e282ec7cb3debd3ab517ef337b8",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11237,13 +11412,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Normal": {
             "path": "renders/media:ui-material3/PlayerScreenLongTextPreview_Fonts_Normal-989eddaa.png",
             "versions": [
+                {
+                    "blob": "5e3c4c9c1adeb4dadb6fce5ea8f37a89d9be795d",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "0869c4e2a101215d8eb7b1097c2c132b16402277",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11268,13 +11450,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenLongTextPreview_Fonts - Small": {
             "path": "renders/media:ui-material3/PlayerScreenLongTextPreview_Fonts_Small-3316e8e2.png",
             "versions": [
+                {
+                    "blob": "b557afb4020c4ff36e6509c71781c8f6cd16df79",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "34021cc453b0f081b2ea5c9d5eb109eaa6db24b8",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11299,13 +11488,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenNothingPlayingPreview_Devices - Large Round": {
             "path": "renders/media:ui-material3/PlayerScreenNothingPlayingPreview_Devices_Large_Round-6bbe8c35.png",
             "versions": [
+                {
+                    "blob": "5b847df119dff5e0d524fe7fb5733c10453b9660",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "ac8916cb20fc3e7ec8fe2d0c3503ac5836232712",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11330,13 +11526,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenNothingPlayingPreview_Devices - Small Round": {
             "path": "renders/media:ui-material3/PlayerScreenNothingPlayingPreview_Devices_Small_Round-2520fa9a.png",
             "versions": [
+                {
+                    "blob": "7c37e850cb5b50b47ad1cd2782e050ff52a5487d",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "62f9857f348c5f12dd3e1f96e6677700d4f2b573",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11361,13 +11564,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenPausedPreview_Devices - Large Round": {
             "path": "renders/media:ui-material3/PlayerScreenPausedPreview_Devices_Large_Round-da5e4268.png",
             "versions": [
+                {
+                    "blob": "4fda59737e703cc3f5d0e5dd82ea9706a4e6556e",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "f72716719f727f852983eeb2def91f2b7644e36d",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11392,13 +11602,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenPausedPreview_Devices - Small Round": {
             "path": "renders/media:ui-material3/PlayerScreenPausedPreview_Devices_Small_Round-5749bf01.png",
             "versions": [
+                {
+                    "blob": "933e99d7bba13f2d22f6a088bccf9c39f57202a2",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "dd95ac494fb025fe9eba760cc2c4093c636114f5",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11423,13 +11640,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenPreview_Devices - Large Round": {
             "path": "renders/media:ui-material3/PlayerScreenPreview_Devices_Large_Round-c9c9b9d1.png",
             "versions": [
+                {
+                    "blob": "6f4cdb82c5fa35d539edf6fb96205d58da58a643",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "4be9bd38579cce6227391ecd6c0efbb067ff94dc",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11454,13 +11678,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.PlayerScreenPreviewKt.PlayerScreenPreview_Devices - Small Round": {
             "path": "renders/media:ui-material3/PlayerScreenPreview_Devices_Small_Round-554de918.png",
             "versions": [
+                {
+                    "blob": "c7c8ea5cf7a4fea60082f2fbff78c92270b0b880",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "d4bbd1cb2aa689a28b31029720751ba99ba81839",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -11485,7 +11716,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
@@ -12113,6 +12344,13 @@
             "path": "renders/media:ui-material3/PlayerLibraryPagerScreenPreview_Devices_Large_Round-0042e696.png",
             "versions": [
                 {
+                    "blob": "cf64a4929a63f0b379a4da8b3fb789e6bdd918e3",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
+                {
                     "blob": "fb3d9b2967d4ff0f951cdaf28c9985f399334e6c",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
                     "date": "2026-11-20T10:40:19Z",
@@ -12136,13 +12374,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },
         "media:ui-material3/com.google.android.horologist.media.ui.material3.screens.playerlibrarypager.PlayerLibraryPagerScreenPreviewKt.PlayerLibraryPagerScreenPreview_Devices - Small Round": {
             "path": "renders/media:ui-material3/PlayerLibraryPagerScreenPreview_Devices_Small_Round-a3927ac1.png",
             "versions": [
+                {
+                    "blob": "09d037494c07c4803cc0d93c07f52f0b1fd97dcd",
+                    "commit": "a5433997051d65f3e44b277f319c48e4af452f3d",
+                    "date": "2026-12-01T12:46:12Z",
+                    "sourceSha": "d4147f6f",
+                    "commits": 1
+                },
                 {
                     "blob": "656f76db6baff1c21268acb5de7acbeefb03504a",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -12167,7 +12412,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": true,
             "flapCount": 2
         },

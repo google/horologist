@@ -16,11 +16,12 @@
 
 package com.google.android.horologist.networks.okhttp
 
+import android.net.Network
+import android.os.Build
 import com.google.android.horologist.annotations.ExperimentalHorologistApi
 import com.google.android.horologist.networks.data.RequestType
 import com.google.android.horologist.networks.highbandwidth.HighBandwidthConnectionLease
 import com.google.android.horologist.networks.highbandwidth.HighBandwidthNetworkMediator
-import com.google.android.horologist.networks.okhttp.impl.NetworkSpecificDns
 import com.google.android.horologist.networks.okhttp.impl.NetworkSpecificSocketFactory
 import com.google.android.horologist.networks.okhttp.impl.RequestTypeHolder.Companion.withDefaultRequestType
 import com.google.android.horologist.networks.request.HighBandwidthRequest
@@ -36,9 +37,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.runBlocking
 import okhttp3.Call
 import okhttp3.ConnectionPool
+import okhttp3.Dns
 import okhttp3.EventListener
 import okhttp3.Interceptor
 import okhttp3.Response
+import okhttp3.android.AndroidDns
 
 /**
  * Application [Interceptor] that applies [NetworkingRulesEngine] using OkHttp 5's
@@ -57,6 +60,7 @@ public class NetworkSelectingInterceptor(
   private val timeout: Duration = 15.seconds,
 ) : Interceptor {
   private val connectionPools: ConcurrentHashMap<String, ConnectionPool> = ConcurrentHashMap()
+  private val dnsResolvers: ConcurrentHashMap<String, Dns> = ConcurrentHashMap()
 
   override fun intercept(chain: Interceptor.Chain): Response {
     val request = chain.request().withDefaultRequestType(RequestType.UnknownRequest)
@@ -134,7 +138,8 @@ public class NetworkSelectingInterceptor(
 
     var effectiveChain = chain.withConnectionPool(connectionPool).withSocketFactory(socketFactory)
     if (network != null) {
-      effectiveChain = effectiveChain.withDns(NetworkSpecificDns(network))
+      val dns = dnsResolvers.computeIfAbsent(networkStatus.id) { dnsForNetwork(network) }
+      effectiveChain = effectiveChain.withDns(dns)
     }
 
     return try {
@@ -142,6 +147,14 @@ public class NetworkSelectingInterceptor(
     } catch (t: Throwable) {
       lease?.close()
       throw t
+    }
+  }
+
+  private fun dnsForNetwork(network: Network): Dns {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+      AndroidDns(network = network)
+    } else {
+      Dns { hostname -> network.getAllByName(hostname).toList() }
     }
   }
 

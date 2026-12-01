@@ -47,18 +47,14 @@ public class NetworkSelectingCallFactory(
   private val client: OkHttpClient =
     rootClient
       .newBuilder()
-      .apply {
-        interceptors()
-          .add(
-            0,
-            NetworkSelectingInterceptor(
-              networkingRulesEngine = networkingRulesEngine,
-              highBandwidthNetworkMediator = highBandwidthNetworkMediator,
-              networkRepository = networkRepository,
-              timeout = timeout,
-            ),
-          )
-      }
+      .addInterceptor(
+        NetworkSelectingInterceptor(
+          networkingRulesEngine = networkingRulesEngine,
+          highBandwidthNetworkMediator = highBandwidthNetworkMediator,
+          networkRepository = networkRepository,
+          timeout = timeout,
+        )
+      )
       .addNetworkInterceptor(
         RequestVerifyingInterceptor(networkingRulesEngine = networkingRulesEngine)
       )

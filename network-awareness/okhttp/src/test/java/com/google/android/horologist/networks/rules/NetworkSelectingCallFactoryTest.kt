@@ -34,7 +34,6 @@ import com.google.android.horologist.networks.okhttp.NetworkSelectingCallFactory
 import com.google.android.horologist.networks.okhttp.NetworkSelectingInterceptor
 import com.google.android.horologist.networks.okhttp.highBandwidthConnectionLease
 import com.google.android.horologist.networks.okhttp.impl.FailedCall
-import com.google.android.horologist.networks.okhttp.impl.NetworkSpecificDns
 import com.google.android.horologist.networks.okhttp.impl.RequestTypeHolder.Companion.requestType
 import com.google.android.horologist.networks.okhttp.networkInfo
 import com.google.android.horologist.networks.request.HighBandwidthRequest
@@ -61,7 +60,12 @@ import okhttp3.Dns
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
+import okhttp3.android.AndroidDns
 import okhttp3.coroutines.executeAsync
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import org.junit.After
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -88,9 +92,9 @@ class NetworkSelectingCallFactoryTest {
       networkingRules = networkingRules,
     )
 
-  private val deadEndInterceptor = DeadEndInterceptor
+  private val server = MockWebServer()
 
-  private val rootClient = OkHttpClient.Builder().addInterceptor(deadEndInterceptor).build()
+  private val rootClient = OkHttpClient.Builder().build()
 
   private val callFactory =
     NetworkSelectingCallFactory(
@@ -104,15 +108,24 @@ class NetworkSelectingCallFactoryTest {
       logger = logger,
     )
 
+  @Before
+  fun setUp() {
+    server.start()
+  }
+
+  @After
+  fun tearDown() {
+    server.shutdown()
+  }
+
   @Test
   fun normalConnectionForImages() {
-    val request =
-      Request.Builder()
-        .url("https://example.org/image.png")
-        .requestType(RequestType.ImageRequest)
-        .build()
+    server.enqueue(MockResponse().setResponseCode(200))
 
-    callFactory.newCall(request).execute()
+    val request =
+      Request.Builder().url(server.url("/image.png")).requestType(RequestType.ImageRequest).build()
+
+    callFactory.newCall(request).execute().close()
 
     val networkType = request.networkInfo
 
@@ -121,13 +134,14 @@ class NetworkSelectingCallFactoryTest {
 
   @Test
   fun executeSucceedsOnHighBandwidthCalls() = runTest {
+    server.enqueue(MockResponse().setResponseCode(200))
     networkingRules.preferredNetworks[RequestType.MediaRequest(Download)] = NetworkType.Wifi
     networkingRules.highBandwidthTypes[RequestType.MediaRequest(Download)] = true
     networkRequester.supportedNetworks = listOf(NetworkType.Wifi)
 
     val request =
       Request.Builder()
-        .url("https://example.org/music.mp3")
+        .url(server.url("/music.mp3"))
         .requestType(RequestType.MediaRequest(Download))
         .build()
 
@@ -142,13 +156,12 @@ class NetworkSelectingCallFactoryTest {
 
   @Test
   fun enqueueNormalConnectionForImages() = runTest {
-    val request =
-      Request.Builder()
-        .url("https://example.org/image.png")
-        .requestType(RequestType.ImageRequest)
-        .build()
+    server.enqueue(MockResponse().setResponseCode(200))
 
-    callFactory.newCall(request).executeAsync()
+    val request =
+      Request.Builder().url(server.url("/image.png")).requestType(RequestType.ImageRequest).build()
+
+    callFactory.newCall(request).executeAsync().close()
 
     val networkType = request.networkInfo
 
@@ -157,13 +170,14 @@ class NetworkSelectingCallFactoryTest {
 
   @Test
   fun enqueueRequestHighBandwidthForDownloads() = runTest {
+    server.enqueue(MockResponse().setResponseCode(200))
     networkingRules.preferredNetworks[RequestType.MediaRequest(Download)] = NetworkType.Wifi
     networkingRules.highBandwidthTypes[RequestType.MediaRequest(Download)] = true
     networkRequester.supportedNetworks = listOf(NetworkType.Wifi)
 
     val request =
       Request.Builder()
-        .url("https://example.org/music.mp3")
+        .url(server.url("/music.mp3"))
         .requestType(RequestType.MediaRequest(Download))
         .build()
 
@@ -292,7 +306,7 @@ class NetworkSelectingCallFactoryTest {
     client.newCall(wifiRequest).execute().close()
 
     assertThat(observedSocketFactory).isSameInstanceAs(wifiAndroidNetwork.socketFactory)
-    assertThat(observedDns).isInstanceOf(NetworkSpecificDns::class.java)
+    assertThat(observedDns).isInstanceOf(AndroidDns::class.java)
 
     val btRequest =
       Request.Builder()

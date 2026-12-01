@@ -26,6 +26,11 @@ package com.google.android.horologist.networks.okhttp {
     method public okhttp3.Call newCall(okhttp3.Request request);
   }
 
+  @com.google.android.horologist.annotations.ExperimentalHorologistApi public final class NetworkSelectingInterceptor implements okhttp3.Interceptor {
+    ctor @KotlinOnly public NetworkSelectingInterceptor(com.google.android.horologist.networks.rules.NetworkingRulesEngine networkingRulesEngine, com.google.android.horologist.networks.highbandwidth.HighBandwidthNetworkMediator highBandwidthNetworkMediator, com.google.android.horologist.networks.status.NetworkRepository networkRepository, optional kotlin.time.Duration timeout);
+    method public okhttp3.Response intercept(okhttp3.Interceptor.Chain chain);
+  }
+
   public final class RequestTypeKt {
     method @InaccessibleFromKotlin public static com.google.android.horologist.networks.highbandwidth.HighBandwidthConnectionLease? getHighBandwidthConnectionLease(okhttp3.Request);
     method @InaccessibleFromKotlin public static com.google.android.horologist.networks.data.NetworkInfo? getNetworkInfo(okhttp3.Request);

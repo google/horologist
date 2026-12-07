@@ -28,6 +28,7 @@ import androidx.compose.remote.creation.compose.layout.RemoteCanvas
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.runtime.Composable
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.floatId
 
 /** Declare named playback inputs before an effect's private draw-content stream references them. */
 @Composable
@@ -37,7 +38,7 @@ internal fun DeclarePlaybackState(frame: RemoteFloat) {
     val canvas = remoteCanvas
     canvas.recordRenderingOp {
       document.beginGlobal()
-      frame.getFloatIdForCreationState(remoteComposeCreationState)
+      frame.floatId(remoteComposeCreationState)
       document.endGlobal()
     }
   }

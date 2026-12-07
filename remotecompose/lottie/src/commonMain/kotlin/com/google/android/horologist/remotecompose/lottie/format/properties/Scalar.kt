@@ -22,6 +22,8 @@ import androidx.compose.remote.creation.compose.state.rf
 import com.google.android.horologist.remotecompose.lottie.format.values.KeyframeEasing
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableRemoteBoolean
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableRemoteFloat
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -78,7 +80,10 @@ internal sealed class BaseScalarProperty {
 @Serializable
 internal data class StaticScalarProperty(
   @SerialName("sid") override val slotId: String? = null,
-  @SerialName("a") override val animated: SerializableRemoteBoolean = false.rb,
+  @OptIn(ExperimentalSerializationApi::class)
+  @EncodeDefault
+  @SerialName("a")
+  override val animated: SerializableRemoteBoolean = false.rb,
   @SerialName("k") val value: SerializableRemoteFloat,
 ) : BaseScalarProperty()
 
@@ -96,7 +101,10 @@ internal data class StaticScalarProperty(
 @Serializable
 internal data class AnimatedScalarProperty(
   @SerialName("sid") override val slotId: String? = null,
-  @SerialName("a") override val animated: SerializableRemoteBoolean = true.rb,
+  @OptIn(ExperimentalSerializationApi::class)
+  @EncodeDefault
+  @SerialName("a")
+  override val animated: SerializableRemoteBoolean = true.rb,
   @SerialName("k")
   @Serializable(with = ScalarKeyframeListSerializer::class)
   val keyframes: List<ScalarPropertyKeyframe>,

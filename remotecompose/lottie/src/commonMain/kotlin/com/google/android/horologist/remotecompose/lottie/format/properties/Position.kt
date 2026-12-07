@@ -22,6 +22,8 @@ import com.google.android.horologist.remotecompose.lottie.format.values.Point
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableRemoteBoolean
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableRemoteFloat
 import kotlinx.serialization.DeserializationStrategy
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
@@ -68,7 +70,10 @@ internal sealed class BasePositionProperty {
 @Serializable
 internal data class StaticPositionProperty(
   @SerialName("sid") override val slotId: String? = null,
-  @SerialName("a") override val animated: SerializableRemoteBoolean = false.rb,
+  @OptIn(ExperimentalSerializationApi::class)
+  @EncodeDefault
+  @SerialName("a")
+  override val animated: SerializableRemoteBoolean = false.rb,
   @SerialName("k") val value: Point,
 ) : BasePositionProperty()
 
@@ -87,7 +92,10 @@ internal data class StaticPositionProperty(
 @Serializable
 internal data class AnimatedPositionProperty(
   @SerialName("sid") override val slotId: String? = null,
-  @SerialName("a") override val animated: SerializableRemoteBoolean = true.rb,
+  @OptIn(ExperimentalSerializationApi::class)
+  @EncodeDefault
+  @SerialName("a")
+  override val animated: SerializableRemoteBoolean = true.rb,
   @SerialName("k")
   @Serializable(with = PositionKeyframeListSerializer::class)
   val keyframes: List<PositionPropertyKeyframe>,

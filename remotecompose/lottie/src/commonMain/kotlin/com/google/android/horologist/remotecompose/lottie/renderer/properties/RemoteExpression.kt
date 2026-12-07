@@ -25,8 +25,18 @@ package com.google.android.horologist.remotecompose.lottie.renderer.properties
 
 import androidx.compose.remote.core.Limits
 import androidx.compose.remote.core.operations.Utils
+import androidx.compose.remote.creation.RemoteComposeWriter
+import androidx.compose.remote.creation.compose.capture.RemoteComposeCreationState
+import androidx.compose.remote.creation.compose.capture.RemoteComposeWriterAdapter
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.remote.creation.compose.state.RemoteOperationCacheKey
+import androidx.compose.remote.creation.compose.state.arrayForCreationState
+import androidx.compose.remote.document.RemoteDocumentWriter
+
+internal val RemoteDocumentWriter.writer: RemoteComposeWriter
+  get() = (this as RemoteComposeWriterAdapter).delegate
+
+internal fun RemoteFloat.floatId(state: RemoteComposeCreationState): Float = state.getFloatId(this)
 
 private enum class LottieExpressionOperation {
   RawReference
@@ -45,7 +55,7 @@ internal fun RemoteFloat.rawReference(): RemoteFloat {
     val array = arrayForCreationState(this)
     if (array.size == 1) this@rawReference
     else {
-      val reference = document.floatExpression(*array)
+      val reference = document.writer.floatExpression(*array)
       check(Utils.idFromNan(reference) < Limits.MAX_STATE_DATA) {
         "Lottie geometry exceeds RC's ${Limits.MAX_STATE_DATA}-entry float-state limit"
       }

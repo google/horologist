@@ -23,6 +23,8 @@ import com.google.android.horologist.remotecompose.lottie.format.values.Keyframe
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableRemoteBoolean
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableRemoteFloat
 import kotlinx.serialization.DeserializationStrategy
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
@@ -66,7 +68,10 @@ internal sealed class BaseBezierProperty {
 @Serializable
 internal data class StaticBezierProperty(
   @SerialName("sid") override val slotId: String? = null,
-  @SerialName("a") override val animated: SerializableRemoteBoolean = false.rb,
+  @OptIn(ExperimentalSerializationApi::class)
+  @EncodeDefault
+  @SerialName("a")
+  override val animated: SerializableRemoteBoolean = false.rb,
   @SerialName("k") val value: BezierValue,
 ) : BaseBezierProperty()
 
@@ -84,7 +89,10 @@ internal data class StaticBezierProperty(
 @Serializable
 internal data class AnimatedBezierProperty(
   @SerialName("sid") override val slotId: String? = null,
-  @SerialName("a") override val animated: SerializableRemoteBoolean = true.rb,
+  @OptIn(ExperimentalSerializationApi::class)
+  @EncodeDefault
+  @SerialName("a")
+  override val animated: SerializableRemoteBoolean = true.rb,
   @SerialName("k")
   @Serializable(with = BezierKeyframeListSerializer::class)
   val keyframes: List<BezierKeyframe>,

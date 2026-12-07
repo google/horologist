@@ -26,7 +26,7 @@ import androidx.compose.remote.creation.compose.modifier.RemoteModifier
 import androidx.compose.remote.creation.compose.modifier.fillMaxSize
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.remote.creation.compose.state.RemotePaint
-import androidx.compose.remote.creation.compose.state.RemoteState
+import androidx.compose.remote.creation.compose.state.RemoteValue
 import androidx.compose.remote.creation.compose.state.rc
 import androidx.compose.remote.creation.compose.state.rememberNamedRemoteFloat
 import androidx.compose.remote.creation.compose.state.rf
@@ -113,7 +113,7 @@ class LogicalBezierPlaybackTest : MotionPixelHarness() {
               RemoteFloat.createNamedRemoteFloat(
                 "$kind-$i-$j",
                 value,
-                RemoteState.Domain.User,
+                RemoteValue.Domain.User,
               )
             }
           }
@@ -159,7 +159,7 @@ class LogicalBezierPlaybackTest : MotionPixelHarness() {
           // the complete path; this check specifically verifies its live dependencies.
           if ("$kind-$i-$j" !in liveCoordinates) continue
           val actual =
-            checkNotNull(player).getNamedFloat(RemoteState.Domain.User.prefixed("$kind-$i-$j"))
+            checkNotNull(player).getNamedFloat(RemoteValue.Domain.User.prefixed("$kind-$i-$j"))
           if (kotlin.math.abs(actual - value.constantValue) > 0.0002f)
             errors.add("$frame/$kind/$i/$j: expected=${value.constantValue}, actual=$actual")
         }

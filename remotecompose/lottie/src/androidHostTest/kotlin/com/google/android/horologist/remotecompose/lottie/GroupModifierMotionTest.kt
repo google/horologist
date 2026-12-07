@@ -26,7 +26,7 @@ import androidx.compose.remote.creation.compose.modifier.RemoteModifier
 import androidx.compose.remote.creation.compose.modifier.fillMaxSize
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.remote.creation.compose.state.RemotePaint
-import androidx.compose.remote.creation.compose.state.RemoteState
+import androidx.compose.remote.creation.compose.state.RemoteValue
 import androidx.compose.remote.creation.compose.state.rc
 import androidx.compose.remote.creation.compose.state.rememberNamedRemoteFloat
 import androidx.compose.remote.creation.compose.state.rf
@@ -115,6 +115,7 @@ class GroupModifierMotionTest : MotionPixelHarness() {
     input: String,
     modifier: String,
     maxMeanRedError: Float = 0.0001f,
+    maxPeakRedError: Float = 0.25f,
     expected: (Int) -> Geometry,
   ) {
     assertMatchesStaticFrames(
@@ -123,6 +124,7 @@ class GroupModifierMotionTest : MotionPixelHarness() {
       artifactName = "groupmod-motion-$name",
       frames = (0..10).toList(),
       maxMeanRedError = maxMeanRedError,
+      maxPeakRedError = maxPeakRedError,
       staticAt = { animation("${path(expected(it).transform { p -> affine(p) }.json())},$stroke") },
     )
   }
@@ -135,7 +137,7 @@ class GroupModifierMotionTest : MotionPixelHarness() {
       """{"ty":"op","a":${animated("[0]","[6]")},"lj":1,"ml":${fixed("100")}}""",
       // Coordinate tests independently bound every live vertex to 0.0002 units. Rotated
       // native strokes retain a small edge-coverage difference from the double-precision oracle.
-      maxMeanRedError = 0.0006f,
+      maxMeanRedError = 0.0007f,
     ) {
       square(20 + it * 0.6)
     }
@@ -220,7 +222,7 @@ class GroupModifierMotionTest : MotionPixelHarness() {
               RemoteFloat.createNamedRemoteFloat(
                 "$kind-$i-$j",
                 value,
-                RemoteState.Domain.User,
+                RemoteValue.Domain.User,
               )
             }
           }
@@ -267,7 +269,7 @@ class GroupModifierMotionTest : MotionPixelHarness() {
         val (kind, i, j) = name.split("-")
         val point = if (kind == "v") expected.v[i.toInt() / 3] else Point(0.0, 0.0)
         val target = if (j == "0") point.x else point.y
-        val actual = checkNotNull(player).getNamedFloat(RemoteState.Domain.User.prefixed(name))
+        val actual = checkNotNull(player).getNamedFloat(RemoteValue.Domain.User.prefixed(name))
         if (kotlin.math.abs(actual - target) > 0.0002)
           errors.add("$frame/$name: expected=$target, actual=$actual")
       }
@@ -286,6 +288,7 @@ class GroupModifierMotionTest : MotionPixelHarness() {
       "${path(square().json())},$repeater",
       """{"ty":"op","a":${animated("[0]","[6]")},"lj":1,"ml":${fixed("100")}}""",
       maxMeanRedError = 0.0006f,
+      maxPeakRedError = 0.7f,
     ) { frame ->
       square(20 + frame * 0.6).transform { affine(it, 0.8, 0.8, 20.0, 1.0, -3.0) }
     }

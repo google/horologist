@@ -24,7 +24,7 @@ import androidx.compose.remote.creation.compose.modifier.RemoteModifier
 import androidx.compose.remote.creation.compose.modifier.fillMaxSize
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.remote.creation.compose.state.RemotePaint
-import androidx.compose.remote.creation.compose.state.RemoteState
+import androidx.compose.remote.creation.compose.state.RemoteValue
 import androidx.compose.remote.creation.compose.state.rc
 import androidx.compose.remote.creation.compose.state.rememberNamedRemoteFloat
 import androidx.compose.remote.creation.compose.state.rf
@@ -201,7 +201,7 @@ class CurvedOffsetRegressionTest : MotionPixelHarness() {
               RemoteFloat.createNamedRemoteFloat(
                 "$kind-$i-$j",
                 value,
-                RemoteState.Domain.User,
+                RemoteValue.Domain.User,
               )
             }
           }
@@ -239,7 +239,7 @@ class CurvedOffsetRegressionTest : MotionPixelHarness() {
       for ((i, p) in points.withIndex()) for ((j, value) in p.withIndex()) {
         if ((kind == "i" && i == 0) || (kind == "o" && i == points.lastIndex)) continue
         val actual =
-          checkNotNull(player).getNamedFloat(RemoteState.Domain.User.prefixed("$kind-$i-$j"))
+          checkNotNull(player).getNamedFloat(RemoteValue.Domain.User.prefixed("$kind-$i-$j"))
         if (kotlin.math.abs(actual - value.constantValue) > 0.0002f)
           differences.add("$kind-$i-$j expected=${value.constantValue} actual=$actual")
       }
@@ -270,7 +270,7 @@ class CurvedOffsetRegressionTest : MotionPixelHarness() {
               RemoteFloat.createNamedRemoteFloat(
                 "$kind-$i-$j",
                 value,
-                RemoteState.Domain.User,
+                RemoteValue.Domain.User,
               )
             }
           }
@@ -336,7 +336,7 @@ class CurvedOffsetRegressionTest : MotionPixelHarness() {
         )
       for ((name, point) in expected) for ((axis, value) in point.withIndex()) {
         val actual =
-          checkNotNull(player).getNamedFloat(RemoteState.Domain.User.prefixed("$name-$axis"))
+          checkNotNull(player).getNamedFloat(RemoteValue.Domain.User.prefixed("$name-$axis"))
         if (!actual.isFinite() || kotlin.math.abs(actual - value) > .00002)
           errors.add("width=$width amount=$amount $name-$axis: $actual != $value")
       }

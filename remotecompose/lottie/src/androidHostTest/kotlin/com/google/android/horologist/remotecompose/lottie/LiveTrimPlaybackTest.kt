@@ -26,7 +26,7 @@ import androidx.compose.remote.creation.compose.modifier.RemoteModifier
 import androidx.compose.remote.creation.compose.modifier.fillMaxSize
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.remote.creation.compose.state.RemotePaint
-import androidx.compose.remote.creation.compose.state.RemoteState
+import androidx.compose.remote.creation.compose.state.RemoteValue
 import androidx.compose.remote.creation.compose.state.rc
 import androidx.compose.remote.creation.compose.state.rememberNamedRemoteFloat
 import androidx.compose.remote.creation.compose.state.rf
@@ -70,7 +70,7 @@ class LiveTrimPlaybackTest : MotionPixelHarness() {
             p.mapIndexed { j, value ->
               val name = "$kind-$i-$j"
               if (value.constantValueOrNull == null) names.add(name)
-              RemoteFloat.createNamedRemoteFloat(name, value, RemoteState.Domain.User)
+              RemoteFloat.createNamedRemoteFloat(name, value, RemoteValue.Domain.User)
             }
           }
           val output =
@@ -120,7 +120,7 @@ class LiveTrimPlaybackTest : MotionPixelHarness() {
         point.withIndex()) {
         val name = "$kind-$i-$j"
         if (name !in names) continue
-        val actual = checkNotNull(player).getNamedFloat(RemoteState.Domain.User.prefixed(name))
+        val actual = checkNotNull(player).getNamedFloat(RemoteValue.Domain.User.prefixed(name))
         if (!actual.isFinite() || kotlin.math.abs(actual - value) > .0002f)
           errors.add("$f/$name: expected=$value actual=$actual")
       }

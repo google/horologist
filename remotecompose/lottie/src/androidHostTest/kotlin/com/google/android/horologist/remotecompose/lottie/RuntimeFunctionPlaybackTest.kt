@@ -31,7 +31,7 @@ import androidx.compose.remote.creation.compose.capture.rememberRemoteDocument
 import androidx.compose.remote.creation.compose.layout.RemoteCanvas
 import androidx.compose.remote.creation.compose.modifier.RemoteModifier
 import androidx.compose.remote.creation.compose.modifier.fillMaxSize
-import androidx.compose.remote.creation.compose.state.RemoteState
+import androidx.compose.remote.creation.compose.state.RemoteValue
 import androidx.compose.remote.creation.compose.state.rememberNamedRemoteFloat
 import androidx.compose.remote.creation.compose.state.rf
 import androidx.compose.remote.player.compose.RemoteDocumentPlayer
@@ -40,6 +40,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.google.android.horologist.remotecompose.lottie.renderer.properties.RemoteFloatFunction
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.floatId
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.writer
 import com.google.common.truth.Truth.assertWithMessage
 import org.junit.Test
 
@@ -65,7 +67,7 @@ class RuntimeFunctionPlaybackTest : MotionPixelHarness() {
           floatArrayOf(first, floatExpression(first, 2f, AnimatedFloatExpression.ADD))
         }
       }
-    fun name(suffix: String) = RemoteState.Domain.User.prefixed("function-$suffix")
+    fun name(suffix: String) = RemoteValue.Domain.User.prefixed("function-$suffix")
     composeRule.setContent {
       val doc =
         rememberRemoteDocument(profile = LottieProfiles.NoRuntimeShaders) {
@@ -74,26 +76,26 @@ class RuntimeFunctionPlaybackTest : MotionPixelHarness() {
             val canvas = remoteCanvas
             val op = canvas.recordRenderingOp {
               recordings++
-              val writer = document
+              val writer = document.writer
               if (wrapped) {
                 val results = wrappedFunction(listOf(input))
                 val composed = wrappedFunction(listOf(results[0]))[0]
                 for ((suffix, value) in
                   listOf("first" to results[0], "second" to results[1], "composed" to composed)) {
                   writer.setFloatName(
-                    value.getIdForCreationState(remoteComposeCreationState),
+                    remoteComposeCreationState.getId(value),
                     name(suffix),
                   )
                 }
                 writer.drawRect(
                   0f,
                   0f,
-                  results[0].getFloatIdForCreationState(remoteComposeCreationState),
+                  results[0].floatId(remoteComposeCreationState),
                   8f,
                 )
                 return@recordRenderingOp
               }
-              val x = input.getFloatIdForCreationState(remoteComposeCreationState)
+              val x = input.floatId(remoteComposeCreationState)
               val args = FloatArray(1)
               val function = writer.createFloatFunction(args)
               val result =

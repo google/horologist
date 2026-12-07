@@ -147,8 +147,7 @@ class ComplexExpressionGraphTest : WearScreenshotTest() {
   // 1. Cubic Bezier S-Curve Easing (plus constant vs non-constant diagonal & non-diagonal paths)
   @Test
   fun cubicEasingSCurveMatchesExpectedAndCoversConstantAndLivePaths() {
-    val animTime = RemoteFloat(Rc.Time.ANIMATION_TIME)
-    val liveZero = animTime - animTime
+    val liveZero = RemoteFloat.createNamedRemoteFloat("liveZero", 0f)
 
     // Diagonal fast-path (a == b && c == d) with constant handles
     val constDiag = lookupValueInBezier(0.25f.rf, 0.25f.rf, 0.75f.rf, 0.75f.rf, 10f, 4f.rf)
@@ -316,8 +315,7 @@ class ComplexExpressionGraphTest : WearScreenshotTest() {
       .of(ComplexExpressionSpecs.expectedSliceCubicEndY(0.5f))
 
     // Live RemoteFloat sub-segment path (exercises cubicSliceFunction)
-    val animTime = RemoteFloat(Rc.Time.ANIMATION_TIME)
-    val liveEnd = 0.5f.rf + (animTime - animTime)
+    val liveEnd = 0.5f.rf + RemoteFloat.createNamedRemoteFloat("liveZero", 0f)
     val liveSlice = sliceCubic(points, 0f.rf, liveEnd)
     assertThat(liveSlice[7].constantValueOrNull).isNull()
 

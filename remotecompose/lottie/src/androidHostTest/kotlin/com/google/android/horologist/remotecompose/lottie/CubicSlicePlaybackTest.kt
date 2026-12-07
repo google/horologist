@@ -28,7 +28,7 @@ import androidx.compose.remote.creation.compose.capture.rememberRemoteDocument
 import androidx.compose.remote.creation.compose.layout.RemoteCanvas
 import androidx.compose.remote.creation.compose.modifier.RemoteModifier
 import androidx.compose.remote.creation.compose.modifier.fillMaxSize
-import androidx.compose.remote.creation.compose.state.RemoteState
+import androidx.compose.remote.creation.compose.state.RemoteValue
 import androidx.compose.remote.creation.compose.state.rememberNamedRemoteFloat
 import androidx.compose.remote.creation.compose.state.rf
 import androidx.compose.remote.player.compose.RemoteDocumentPlayer
@@ -36,6 +36,7 @@ import androidx.compose.remote.player.view.RemoteComposePlayer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.writer
 import com.google.android.horologist.remotecompose.lottie.renderer.shapes.cubicSliceFunction
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
@@ -48,7 +49,7 @@ class CubicSlicePlaybackTest : MotionPixelHarness() {
     var player: RemoteComposePlayer? = null
     var recordings = 0
     fun name(call: Int, coordinate: Int) =
-      RemoteState.Domain.User.prefixed("slice-$call-$coordinate")
+      RemoteValue.Domain.User.prefixed("slice-$call-$coordinate")
     composeRule.setContent {
       val document =
         rememberRemoteDocument(profile = LottieProfiles.NoRuntimeShaders) {
@@ -58,13 +59,13 @@ class CubicSlicePlaybackTest : MotionPixelHarness() {
             val canvas = remoteCanvas
             val operation = canvas.recordRenderingOp {
               recordings++
-              val writer = document
+              val writer = document.writer
               val full = cubicSliceFunction(curve.map { it.rf } + listOf(start, end))
               val half = cubicSliceFunction(full + listOf(0f.rf, .5f.rf))
               for ((call, values) in listOf(full, half).withIndex()) {
                 for ((coordinate, value) in values.withIndex()) {
                   writer.setFloatName(
-                    value.getIdForCreationState(remoteComposeCreationState),
+                    remoteComposeCreationState.getId(value),
                     name(call, coordinate),
                   )
                 }

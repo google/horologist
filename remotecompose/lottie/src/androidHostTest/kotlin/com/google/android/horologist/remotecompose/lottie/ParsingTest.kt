@@ -18,8 +18,8 @@ package com.google.android.horologist.remotecompose.lottie
 
 import android.content.Context
 import androidx.compose.remote.creation.compose.state.RemoteBoolean
+import androidx.compose.remote.creation.compose.state.RemoteColor
 import androidx.compose.remote.creation.compose.state.RemoteFloat
-import androidx.compose.remote.creation.compose.state.asConstantColorOrNull
 import androidx.compose.remote.creation.compose.state.rc
 import androidx.compose.remote.creation.compose.state.rf
 import androidx.compose.ui.graphics.Color
@@ -57,6 +57,7 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class ParsingTest {
+  private fun RemoteColor.asConstantColorOrNull(): Color? = constantValueOrNull?.let(::Color)
 
   private fun loadGeometry(): Animation {
     val context = ApplicationProvider.getApplicationContext<Context>()

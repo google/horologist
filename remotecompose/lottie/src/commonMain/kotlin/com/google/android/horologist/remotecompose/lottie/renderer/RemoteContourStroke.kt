@@ -29,6 +29,8 @@ import androidx.compose.remote.creation.compose.layout.RemoteCanvas
 import androidx.compose.remote.creation.compose.layout.RemoteDrawScope
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.remote.creation.compose.state.rf
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.floatId
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.writer
 
 /**
  * Assemble only present contours, then stroke once. Separate draw calls would apply translucent
@@ -74,34 +76,25 @@ internal class RemoteContourStroke(private val source: RemoteLottiePath) : Remot
           )
         }
     val op = canvas.recordRenderingOp {
-      val id = canvas.document.pathCreate(0f, 0f)
+      val writer = canvas.document.writer
+      val id = writer.pathCreate(0f, 0f)
       // Resolve every expression before entering a conditional recording block.
-      val encoded = inputs.associateWith {
-        it.getFloatIdForCreationState(drawScope.remoteComposeCreationState)
-      }
+      val encoded = inputs.associateWith { it.floatId(drawScope.remoteComposeCreationState) }
       fun value(input: RemoteFloat): Float = encoded.getValue(input)
-      canvas.document.pathAppendReset(id)
+      writer.pathAppendReset(id)
       for (contour in contours) {
-        canvas.document.conditionalOperations(
-          ConditionalOperations.TYPE_GT,
-          value(contour.visible),
-          0f,
-        )
-        canvas.document.pathAppendMoveTo(id, value(contour.start[0]), value(contour.start[1]))
+        writer.conditionalOperations(ConditionalOperations.TYPE_GT, value(contour.visible), 0f)
+        writer.pathAppendMoveTo(id, value(contour.start[0]), value(contour.start[1]))
         for (edge in contour.edges) {
-          canvas.document.conditionalOperations(
-            ConditionalOperations.TYPE_GT,
-            value(edge.visible),
-            0f,
-          )
+          writer.conditionalOperations(ConditionalOperations.TYPE_GT, value(edge.visible), 0f)
           val c = edge.coordinates.map(::value)
-          canvas.document.pathAppendCubicTo(id, c[0], c[1], c[2], c[3], c[4], c[5])
-          canvas.document.endConditionalOperations()
+          writer.pathAppendCubicTo(id, c[0], c[1], c[2], c[3], c[4], c[5])
+          writer.endConditionalOperations()
         }
-        if (contour.closed) canvas.document.pathAppendClose(id)
-        canvas.document.endConditionalOperations()
+        if (contour.closed) writer.pathAppendClose(id)
+        writer.endConditionalOperations()
       }
-      canvas.document.drawPath(id)
+      writer.drawPath(id)
     }
     canvas.buffer.addRoots(op, *inputs.toTypedArray())
   }

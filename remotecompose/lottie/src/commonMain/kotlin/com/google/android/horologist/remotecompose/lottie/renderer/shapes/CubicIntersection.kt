@@ -31,8 +31,11 @@ import androidx.compose.remote.core.operations.utilities.AnimatedFloatExpression
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.remote.creation.compose.state.RemoteOperationCacheKey
 import androidx.compose.remote.creation.compose.state.RemoteStateInstanceKey
+import androidx.compose.remote.creation.compose.state.arrayForCreationState
 import androidx.compose.remote.creation.compose.state.rf
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.floatId
 import com.google.android.horologist.remotecompose.lottie.renderer.properties.rawReference
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.writer
 import kotlin.math.abs
 
 private enum class IntersectionOperation {
@@ -119,7 +122,7 @@ private fun constantIntersection(points: FloatArray): FloatArray {
  */
 private val intersectionProgram =
   RemoteFloat(null, RemoteStateInstanceKey()) { state ->
-    with(state.document) {
+    with(state.document.writer) {
       fun expression(vararg values: Float) = floatExpression(*values)
 
       val setupArgs = FloatArray(17)
@@ -366,10 +369,9 @@ private fun liveIntersection(inputs: List<RemoteFloat>): List<RemoteFloat> {
         *inputs.toTypedArray(),
       ),
     ) { state ->
-      val callArgs =
-        inputs.map { it.rawReference().getFloatIdForCreationState(state) }.toFloatArray()
+      val callArgs = inputs.map { it.rawReference().floatId(state) }.toFloatArray()
       val program = intersectionProgram.arrayForCreationState(state)
-      val writer = state.document
+      val writer = state.document.writer
       val setupFn = Utils.idFromNan(program[0])
       val writeCoeffsFn = Utils.idFromNan(program[1])
       val seedStepFn = Utils.idFromNan(program[2])

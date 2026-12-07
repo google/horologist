@@ -52,7 +52,7 @@ class RemoteExpressionCacheTest {
       }
     val failure =
       assertThrows(IllegalStateException::class.java) {
-        expression.rawReference().getIdForCreationState(state)
+        state.getId(expression.rawReference())
       }
     assertThat(failure).hasMessageThat().contains("float-state limit")
   }
@@ -73,7 +73,7 @@ class RemoteExpressionCacheTest {
     assertThat(a.contentEquals(b)).isTrue() // Kotlin loses NaN payload identity here.
     val first = RemoteFloat(null, RemoteStateInstanceKey()) { a }
     val second = RemoteFloat(null, RemoteStateInstanceKey()) { b }
-    assertThat(first.rawReference().getIdForCreationState(state))
-      .isNotEqualTo(second.rawReference().getIdForCreationState(state))
+    assertThat(state.getId(first.rawReference()))
+      .isNotEqualTo(state.getId(second.rawReference()))
   }
 }

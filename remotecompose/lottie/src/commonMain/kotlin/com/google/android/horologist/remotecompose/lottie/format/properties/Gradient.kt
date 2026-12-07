@@ -24,6 +24,8 @@ import com.google.android.horologist.remotecompose.lottie.format.values.ScalarKe
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableBoolean
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableRemoteBoolean
 import kotlinx.serialization.DeserializationStrategy
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -68,7 +70,10 @@ internal sealed class BaseGradientProperty {
 internal data class StaticGradientProperty(
   @SerialName("sid") override val slotId: String? = null,
   @SerialName("p") val numberOfColors: Int? = null,
-  @SerialName("a") override val animated: SerializableRemoteBoolean = false.rb,
+  @OptIn(ExperimentalSerializationApi::class)
+  @EncodeDefault
+  @SerialName("a")
+  override val animated: SerializableRemoteBoolean = false.rb,
   @SerialName("k") val value: GradientValue,
 ) : BaseGradientProperty()
 
@@ -77,7 +82,10 @@ internal data class StaticGradientProperty(
 internal data class AnimatedGradientProperty(
   @SerialName("sid") override val slotId: String? = null,
   @SerialName("p") val numberOfColors: Int? = null,
-  @SerialName("a") override val animated: SerializableRemoteBoolean = true.rb,
+  @OptIn(ExperimentalSerializationApi::class)
+  @EncodeDefault
+  @SerialName("a")
+  override val animated: SerializableRemoteBoolean = true.rb,
   @SerialName("k") val keyframes: List<GradientKeyframe> = emptyList(),
 ) : BaseGradientProperty()
 

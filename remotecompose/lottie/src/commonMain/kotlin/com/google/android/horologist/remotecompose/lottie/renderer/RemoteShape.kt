@@ -33,6 +33,7 @@ import com.google.android.horologist.remotecompose.lottie.format.graphicelement.
 import com.google.android.horologist.remotecompose.lottie.format.graphicelement.styles.FillRule
 import com.google.android.horologist.remotecompose.lottie.renderer.properties.RemoteBezierValue
 import com.google.android.horologist.remotecompose.lottie.renderer.properties.animateScalar
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.writer
 import com.google.android.horologist.remotecompose.lottie.renderer.shapes.DeferredPathTransform
 import com.google.android.horologist.remotecompose.lottie.renderer.shapes.materializeTrim
 
@@ -56,8 +57,9 @@ internal fun RemoteCanvas.drawPathWithFillRule(
   val winding = if (fillRule == FillRule.EvenOdd) 1 else 0
   val op =
     recordRenderingOp(paint) {
-      val pathId = document.addPathData(path, winding)
-      document.drawPath(pathId)
+      val writer = document.writer
+      val pathId = writer.addPathData(path, winding)
+      writer.drawPath(pathId)
     }
   buffer.addRoots(op, path)
 }

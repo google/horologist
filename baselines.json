@@ -836,7 +836,7 @@
     "functionName": "SegmentedProgressIndicatorSquarePreview",
     "module": "composables",
     "renderBasename": "SegmentedProgressIndicatorSquarePreview_Devices_Small_Square-cc171597.png",
-    "sha256": "5a6115115926a51cea117363414695cce9bddcc7dd2aebb857b566b10bf6b0d4",
+    "sha256": "773b9094204a14a5b2ad50e461e2c0256b764e57bbcbcee999fcb51fa247384e",
     "sourceFile": "src/debug/java/com/google/android/horologist/composables/SegmentedProgressIndicatorPreview.kt"
   },
   "composables/com.google.android.horologist.composables.SquareSegmentedProgressIndicatorPreviewKt.PreviewHighCornerRadius_Devices - Small Square": {
@@ -844,7 +844,7 @@
     "functionName": "PreviewHighCornerRadius",
     "module": "composables",
     "renderBasename": "PreviewHighCornerRadius_Devices_Small_Square-feb73525.png",
-    "sha256": "f0b23234c82cfdcd3815aea87f66949f1603e5c36a33ced4b8287726ed41ca6a",
+    "sha256": "999f46eea10e502fe4279e0e4cfb2d1ae6f568a464aa197156863235ef620aef",
     "sourceFile": "src/debug/java/com/google/android/horologist/composables/SquareSegmentedProgressIndicatorPreview.kt"
   },
   "composables/com.google.android.horologist.composables.SquareSegmentedProgressIndicatorPreviewKt.PreviewProgressAnimation_Devices - Small Square": {
@@ -852,7 +852,7 @@
     "functionName": "PreviewProgressAnimation",
     "module": "composables",
     "renderBasename": "PreviewProgressAnimation_Devices_Small_Square-ab892c3d.png",
-    "sha256": "fea39a6f33032c7b8a9e677a29ba905e486d42e2a0efee753dd3cd3b98c58fdb",
+    "sha256": "c7c8648054b57eb3530d8050a212cd7f2d26d1963ffcfdeed08c1d5f7d5271bd",
     "sourceFile": "src/debug/java/com/google/android/horologist/composables/SquareSegmentedProgressIndicatorPreview.kt"
   },
   "composables/com.google.android.horologist.composables.SquareSegmentedProgressIndicatorPreviewKt.PreviewSquareWithBrushAndColorsCombined_Devices - Small Square": {
@@ -860,7 +860,7 @@
     "functionName": "PreviewSquareWithBrushAndColorsCombined",
     "module": "composables",
     "renderBasename": "PreviewSquareWithBrushAndColorsCombined_Devices_Small_Square-d4b0175f.png",
-    "sha256": "36ef34da38a63b39c747c2b8fe6459d4f0c137a617f67fdafd58f8528d038090",
+    "sha256": "d6ade5ed4ab1fd5bb88d9f9a1d729d0694c56b5767d8fa5d680ca67515885b10",
     "sourceFile": "src/debug/java/com/google/android/horologist/composables/SquareSegmentedProgressIndicatorPreview.kt"
   },
   "composables/com.google.android.horologist.composables.SquareSegmentedProgressIndicatorPreviewKt.PreviewSquareWithBrushColors_Devices - Small Square": {
@@ -868,7 +868,7 @@
     "functionName": "PreviewSquareWithBrushColors",
     "module": "composables",
     "renderBasename": "PreviewSquareWithBrushColors_Devices_Small_Square-1da6c847.png",
-    "sha256": "5cd67c99c283bfda791bb9de5d5e08e2dec1c1776fcc4f61d967ac3ed1c82d40",
+    "sha256": "abd8bcdd4b85e8a04bf3e4a23a040fa6080aca9e888a4cc84136e2e067315864",
     "sourceFile": "src/debug/java/com/google/android/horologist/composables/SquareSegmentedProgressIndicatorPreview.kt"
   },
   "composables/com.google.android.horologist.composables.SquareSegmentedProgressIndicatorPreviewKt.PreviewSquare_Devices - Small Square": {
@@ -876,7 +876,7 @@
     "functionName": "PreviewSquare",
     "module": "composables",
     "renderBasename": "PreviewSquare_Devices_Small_Square-df001db5.png",
-    "sha256": "7202f00f29ad1dc65e45358267b61ea643c865de5ac708a858136bfb9fbe04f3",
+    "sha256": "dcbb78acb50ac0ebfd839f978e60b29a5b908d65376238c9d3c42bf1eea11d90",
     "sourceFile": "src/debug/java/com/google/android/horologist/composables/SquareSegmentedProgressIndicatorPreview.kt"
   },
   "composables/com.google.android.horologist.composables.TimePicker12hPreviewKt.TimePicker12hPreviewLargeDeviceSmallFont_Fonts - Small": {
@@ -2132,7 +2132,7 @@
     "functionName": "ActiveDurationTextCustomSeparatorPreview",
     "module": "health:composables",
     "renderBasename": "ActiveDurationTextCustomSeparatorPreview-aa73e1a7.png",
-    "sha256": "8c0578261666a568b62ed2a469e8992a0a7dc421ea04ad157db6a596adb5a7b4",
+    "sha256": "d7d780f32f6f170174bb17bb2ee59727d56eaa3e15abd50aaf527e121e7fe222",
     "sourceFile": "src/main/java/com/google/android/horologist/health/composables/ActiveDurationText.kt"
   },
   "health:composables/com.google.android.horologist.health.composables.ActiveDurationTextKt.ActiveDurationTextPreview": {
@@ -2140,7 +2140,7 @@
     "functionName": "ActiveDurationTextPreview",
     "module": "health:composables",
     "renderBasename": "ActiveDurationTextPreview-60a6e2dd.gif",
-    "sha256": "1c452f459b231e55e12d9b94329c8e13710c284bb64dd11b9919a28925629d13",
+    "sha256": "d0d873fae41550ee526566f5aff174fc1a3cfea59aa45e56a67a4f100f82704c",
     "sourceFile": "src/main/java/com/google/android/horologist/health/composables/ActiveDurationText.kt"
   },
   "health:composables/com.google.android.horologist.health.composables.components.MetricDisplayPreviewKt.MetricDisplayPreview": {
@@ -4372,7 +4372,7 @@
     "functionName": "PagingItemCardPreviewWithDelayedContent",
     "module": "sample",
     "renderBasename": "PagingItemCardPreviewWithDelayedContent_Devices_Small_Square-3311d54f.png",
-    "sha256": "cd78d6bdb2ac8f866af96140ff01ffa647cb74d9d8692f360ecca3a402319b80",
+    "sha256": "1e6a0b3c2ac5bb0037c47d248c8839e58e23bbb1d791d16a0bb87534520bf46c",
     "sourceFile": "src/main/java/com/google/android/horologist/paging/PagingScreen.kt"
   },
   "sample/com.google.android.horologist.paging.PagingScreenKt.PagingItemCardPreviewWithInitialContent": {
@@ -4382,6 +4382,462 @@
     "renderBasename": "PagingItemCardPreviewWithInitialContent-0cef674e.png",
     "sha256": "005f9551059e6b7ade18833938ac1f9b26938d7155feee2ce06adf34be9d3e88",
     "sourceFile": "src/main/java/com/google/android/horologist/paging/PagingScreen.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.AnimatedAllStylesComparisonPreview_All 4 Animation Styles Comparison": {
+    "captureLabel": "",
+    "functionName": "AnimatedAllStylesComparisonPreview",
+    "module": "sample",
+    "renderBasename": "AnimatedAllStylesComparisonPreview_All_4_Animation_Styles_Comparison-6e297f54.gif",
+    "sha256": "e01aea07dc551f24352c7695a767bdc88b5bcc2b92dac9bd5f3f16be09691d70",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.AnimatedRandomizeCounterCascadePreview_Randomize Button + Counter (Staggered Cascade)": {
+    "captureLabel": "",
+    "functionName": "AnimatedRandomizeCounterCascadePreview",
+    "module": "sample",
+    "renderBasename": "AnimatedRandomizeCounterCascadePreview_Randomize_Button_Counter_Staggered_Cascad-f28f32b8.gif",
+    "sha256": "0b299a4d2cb9007a4f946506688a5b59a5ca85adb00e343cc18daec6df7df522",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.AnimatedRandomizeCounterDirectionalPreview_Randomize Button + Counter (Directional Sync)": {
+    "captureLabel": "",
+    "functionName": "AnimatedRandomizeCounterDirectionalPreview",
+    "module": "sample",
+    "renderBasename": "AnimatedRandomizeCounterDirectionalPreview_Randomize_Button_Counter_Directional-c4cf06c0.gif",
+    "sha256": "2a64f45235a30723f10988477f02a716e8942d0a79ffbfcaa9ce68d80ae3e19d",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.AnimatedRandomizeCounterShortestPathPreview_Randomize Button + Counter (Shortest Path)": {
+    "captureLabel": "",
+    "functionName": "AnimatedRandomizeCounterShortestPathPreview",
+    "module": "sample",
+    "renderBasename": "AnimatedRandomizeCounterShortestPathPreview_Randomize_Button_Counter_Shortest_Pa-f4325bdc.gif",
+    "sha256": "6ceae013a2b1f5ac2f8b82723fc630218698e2d27fe5710119246dbfbe15adbb",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.AnimatedStyle1DirectionalSyncPreview_Animated Style 1 - Directional Sync": {
+    "captureLabel": "",
+    "functionName": "AnimatedStyle1DirectionalSyncPreview",
+    "module": "sample",
+    "renderBasename": "AnimatedStyle1DirectionalSyncPreview_Animated_Style_1_Directional_Sync-12870e3a.gif",
+    "sha256": "a243b01b8bbd0c5d1c7aa3821a8ba9ffe695b1c2b50ca02da8e00a7a9a479016",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.AnimatedStyle2ShortestPathPreview_Animated Style 2 - Quickest Per-Digit": {
+    "captureLabel": "",
+    "functionName": "AnimatedStyle2ShortestPathPreview",
+    "module": "sample",
+    "renderBasename": "AnimatedStyle2ShortestPathPreview_Animated_Style_2_Quickest_Per_Digit-9bd1bb09.gif",
+    "sha256": "46e1572d965b5489c7e74eaa13d6bc570c891f30f982eac01730e1b7640ad549",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.AnimatedStyle3StaggeredCascadePreview_Animated Style 3 - Staggered Cascade": {
+    "captureLabel": "",
+    "functionName": "AnimatedStyle3StaggeredCascadePreview",
+    "module": "sample",
+    "renderBasename": "AnimatedStyle3StaggeredCascadePreview_Animated_Style_3_Staggered_Cascade-13a76b41.gif",
+    "sha256": "78f0f2dea0351a0faca85cee688b37fa22ef97ed15ff2e365eb330551f7ee84e",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.AnimatedStyle4CarryOdometerPreview_Animated Style 4 - Carry Odometer": {
+    "captureLabel": "",
+    "functionName": "AnimatedStyle4CarryOdometerPreview",
+    "module": "sample",
+    "renderBasename": "AnimatedStyle4CarryOdometerPreview_Animated_Style_4_Carry_Odometer-b9c4a8a4.gif",
+    "sha256": "8a1522062517d9518d3b4d33ba38b349fffc01680d4e400b10046c23ca8b6cb1",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.StepsCounter4238Preview_Step 2 - After +1000 (4,238)": {
+    "captureLabel": "",
+    "functionName": "StepsCounter4238Preview",
+    "module": "sample",
+    "renderBasename": "StepsCounter4238Preview_Step_2_After_1000_4_238-9a9b0f1d.png",
+    "sha256": "5fb117a590a8dd14e2f9a7b94c291a1fc5bfd04838d0df76f7c0c68d2c0b6bd1",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.StepsCounterInitial3238Preview_Step 1 - Initial 3,238": {
+    "captureLabel": "",
+    "functionName": "StepsCounterInitial3238Preview",
+    "module": "sample",
+    "renderBasename": "StepsCounterInitial3238Preview_Step_1_Initial_3_238-31b8d5c6.png",
+    "sha256": "3d41874037e11be5a4ae51efdffc38587dbb292952848ca3eac5760a99c92d21",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.StepsCounterMidRollWavePreview_Step 3 - Mid-Roll Wave (4,238 to 6,450)": {
+    "captureLabel": "",
+    "functionName": "StepsCounterMidRollWavePreview",
+    "module": "sample",
+    "renderBasename": "StepsCounterMidRollWavePreview_Step_3_Mid_Roll_Wave_4_238_to_6_450-367039c6.png",
+    "sha256": "897ada9856eb907ce480fcdb45b7116cfa74d8789c2e2915411e98904cf322ac",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.StepsCounterSettled6450Preview_Step 4 - Settled (6,450)": {
+    "captureLabel": "",
+    "functionName": "StepsCounterSettled6450Preview",
+    "module": "sample",
+    "renderBasename": "StepsCounterSettled6450Preview_Step_4_Settled_6_450-cd7d3be4.png",
+    "sha256": "9c885f6e581f6b0303ef506970289068ba023929e513f6fb03c34724d4289a34",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0ColorEaseAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0ColorEaseAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0ColorEaseAnimatedPreview-9acfad69.gif",
+    "sha256": "5978ce25a325f28201cface374f3c7c78b21829242c9be58840a0dd3292fc59e",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0ColorEasePreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0ColorEasePreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0ColorEasePreview-6948aef7.png",
+    "sha256": "6e626f7bf18ab915c957a1f1c22f6c4d61d7ea5085875edd91b5f5b524fb889c",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0GradientAlphaAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0GradientAlphaAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0GradientAlphaAnimatedPreview-ce36a8c4.gif",
+    "sha256": "03aaf4cc4d8ed8c52bb20a547b3ebe9b024f35279a2686eb4d6a6ee68f0fb0dd",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0GradientAlphaPreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0GradientAlphaPreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0GradientAlphaPreview-a1e7cbfc.png",
+    "sha256": "784071310f49c7076f15ed146c49720f8aa8ad5b65a7c489b6872ee81087149d",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0MultidimensionalAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0MultidimensionalAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0MultidimensionalAnimatedPreview-6715a008.gif",
+    "sha256": "200ba11e66fc959de76044ac6bb215dddfa15e432563712537a91dcacd912cc7",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0MultidimensionalPreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0MultidimensionalPreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0MultidimensionalPreview-a9318ab4.png",
+    "sha256": "e3e8087cb3a80856d795366de155857a017fd98615edae96c4dc03b7f9896d74",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0PositionHoldAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0PositionHoldAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0PositionHoldAnimatedPreview-26eb0a47.gif",
+    "sha256": "1d0ddbbc5b1411f89bc27b964879c271e0a56ecfaacbd7644354b2dd7ab131f5",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0PositionHoldPreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0PositionHoldPreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0PositionHoldPreview-63439696.png",
+    "sha256": "0bdb38edb6b959d42eff083fd3f054eb454d52d746467c75566cecc48688c589",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0PositionPathAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0PositionPathAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0PositionPathAnimatedPreview-a4934051.gif",
+    "sha256": "eab310791ccbf4dcb26856264520f6bc93a94213b349952ea1eff5282e9efa08",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0PositionPathPreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0PositionPathPreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0PositionPathPreview-5e3538e7.png",
+    "sha256": "60f252d61ca7e4922b37f5ba72823190e389f078f746593e0a18e7a95b432f50",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0PrecompStretchAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0PrecompStretchAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0PrecompStretchAnimatedPreview-9fc341a3.gif",
+    "sha256": "b16fada3bcf2aec76c0de94aeb20d20a91087b61df99f8be5ac6539a27687084",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.Cc0LottiePreviewsKt.LottieCc0PrecompStretchPreview": {
+    "captureLabel": "",
+    "functionName": "LottieCc0PrecompStretchPreview",
+    "module": "sample",
+    "renderBasename": "LottieCc0PrecompStretchPreview-10bf2b1d.png",
+    "sha256": "39ade932cd359de97baa8f112b45868a7d989583b1b02312733f41ee02b27bba",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/Cc0LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieGeometryAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieGeometryAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieGeometryAnimatedPreview-a99e92a9.gif",
+    "sha256": "d9f80989805d92a7fa0069e112139744cad2fc068dbc986848d3f1f6aaa460d2",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieGeometryPreview": {
+    "captureLabel": "",
+    "functionName": "LottieGeometryPreview",
+    "module": "sample",
+    "renderBasename": "LottieGeometryPreview-b6cf2052.png",
+    "sha256": "c549c7c0eb230c9701f27be005bd1489f65403dab5aefc80c47e9573bb50aa8e",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieGrandparentAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieGrandparentAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieGrandparentAnimatedPreview-14a55401.gif",
+    "sha256": "0c4f20ff4f1642477b5f851331ee2d9f5fef38c914a700d2f4bb9bc012a8b3bf",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieGrandparentPreview": {
+    "captureLabel": "",
+    "functionName": "LottieGrandparentPreview",
+    "module": "sample",
+    "renderBasename": "LottieGrandparentPreview-7fb97293.png",
+    "sha256": "3e65e9c35b5e1dbd5d07e0f79a5e6c902ce8d054d6e5925b9e7a3f1583477cb9",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieM3NextAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieM3NextAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieM3NextAnimatedPreview-55640718.gif",
+    "sha256": "ff4445caa0b27dd193c03f2849cbb7fd9356b5d65d0b23a9048d5dc1b18fc8c3",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieM3NextPreview": {
+    "captureLabel": "",
+    "functionName": "LottieM3NextPreview",
+    "module": "sample",
+    "renderBasename": "LottieM3NextPreview-5cef39a9.png",
+    "sha256": "39eff6638a2a3a548184b138023a4a8a0e37b2d23eeb7af685e29891052de3f5",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieM3PlayPauseAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieM3PlayPauseAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieM3PlayPauseAnimatedPreview-43b709eb.gif",
+    "sha256": "ff4445caa0b27dd193c03f2849cbb7fd9356b5d65d0b23a9048d5dc1b18fc8c3",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieM3PlayPausePreview": {
+    "captureLabel": "",
+    "functionName": "LottieM3PlayPausePreview",
+    "module": "sample",
+    "renderBasename": "LottieM3PlayPausePreview-280bc179.png",
+    "sha256": "39eff6638a2a3a548184b138023a4a8a0e37b2d23eeb7af685e29891052de3f5",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieMuteToUnmuteAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieMuteToUnmuteAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieMuteToUnmuteAnimatedPreview-590072ac.gif",
+    "sha256": "4f6c57be8f08980f042ee6cac0793cf0708f8bd34b98b68591e96a438c1d34d9",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieMuteToUnmutePreview": {
+    "captureLabel": "",
+    "functionName": "LottieMuteToUnmutePreview",
+    "module": "sample",
+    "renderBasename": "LottieMuteToUnmutePreview-d96e6778.png",
+    "sha256": "b5e696e550c23c72578bfdac286355c1eafa92881eafbd27b2dc1836aafec6b7",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieNextAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieNextAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieNextAnimatedPreview-f47c6040.gif",
+    "sha256": "cbc04a574f5075d9863fdf9c816bdba34082f564fde67a9a0248b55a088634ea",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieNextPreview": {
+    "captureLabel": "",
+    "functionName": "LottieNextPreview",
+    "module": "sample",
+    "renderBasename": "LottieNextPreview-c20fd448.png",
+    "sha256": "0eedfe3d6b5eabd51e5fcdbd79b5cbc5a8e4bc521f5bde0d295bf339c699ae8c",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieParentChainAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieParentChainAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieParentChainAnimatedPreview-df3e872e.gif",
+    "sha256": "0ce11019cf02a65f11102b40f7f64c7817e9599b2d05401b95f1ca1c5778833b",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieParentChainPreview": {
+    "captureLabel": "",
+    "functionName": "LottieParentChainPreview",
+    "module": "sample",
+    "renderBasename": "LottieParentChainPreview-c8b984b8.png",
+    "sha256": "e9151af1e965e542bfa170c12c123452e8436486a38ef5c2c86b8b36e13d1ae9",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottiePlayPauseAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottiePlayPauseAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottiePlayPauseAnimatedPreview-920f5dec.gif",
+    "sha256": "dfbb8cef313944c6dab49c6e7cbaec60eaac2f39f22adc12d02bda40130857e4",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottiePlayPausePauseStatePreview": {
+    "captureLabel": "",
+    "functionName": "LottiePlayPausePauseStatePreview",
+    "module": "sample",
+    "renderBasename": "LottiePlayPausePauseStatePreview-7a564b73.png",
+    "sha256": "0ffba8bf86dda3624cde8f0cf3ca662f68e6395102b76f7665acdc3209439de0",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottiePlayPausePreview": {
+    "captureLabel": "",
+    "functionName": "LottiePlayPausePreview",
+    "module": "sample",
+    "renderBasename": "LottiePlayPausePreview-9f422435.png",
+    "sha256": "8ee1b06614b342df10a7ef23c688360765cd0e349e880a54a5ba9ad8fd86b9cb",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottiePolyStarAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottiePolyStarAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottiePolyStarAnimatedPreview-904b1f62.gif",
+    "sha256": "5bfda1bd94c41a43e24cb31140b6fc4491665f76fe358f241e39f7f8c599f042",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottiePolyStarPreview": {
+    "captureLabel": "",
+    "functionName": "LottiePolyStarPreview",
+    "module": "sample",
+    "renderBasename": "LottiePolyStarPreview-03c9c027.png",
+    "sha256": "519ed1acb02b1e79180c0c2509a1f4ffdc7894f9861d63e963ecbbba54680e4a",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottiePositionAnimatedLivePreview": {
+    "captureLabel": "",
+    "functionName": "LottiePositionAnimatedLivePreview",
+    "module": "sample",
+    "renderBasename": "LottiePositionAnimatedLivePreview-0c19a25d.gif",
+    "sha256": "d04dff4cbdc71f7ab2d0674bf1848bb41cae3284c880511bdbd7f1c58ab5d85a",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottiePositionAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottiePositionAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottiePositionAnimatedPreview-01238106.png",
+    "sha256": "89e9bdbb580d456bebb361f65d9e02754711b56503fd4f70dd898bfb7a2ed2bf",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottiePositionStaticAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottiePositionStaticAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottiePositionStaticAnimatedPreview-c571016f.gif",
+    "sha256": "d66a0b218ea09518a2f5c6d5987d5f339e662df06d485716654665e533f043ab",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottiePositionStaticPreview": {
+    "captureLabel": "",
+    "functionName": "LottiePositionStaticPreview",
+    "module": "sample",
+    "renderBasename": "LottiePositionStaticPreview-41912297.png",
+    "sha256": "15101f4c1dd0c85e8be353e242d3169b16f9e00eb472092887bf8ee4df6ff755",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieRectangleEllipseAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieRectangleEllipseAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieRectangleEllipseAnimatedPreview-c11e3af2.gif",
+    "sha256": "0af1d0edf6282f44b6dd18b5681b72935b38016abe462c20a15107a089c11c8b",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieRectangleEllipsePreview": {
+    "captureLabel": "",
+    "functionName": "LottieRectangleEllipsePreview",
+    "module": "sample",
+    "renderBasename": "LottieRectangleEllipsePreview-ea1304ac.png",
+    "sha256": "a8b532d317ddd2cd2cf04b9a76ee837d823e7b3eeed867227642cd1f025d711d",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieTintGeometryAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieTintGeometryAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieTintGeometryAnimatedPreview-e8ea6f39.gif",
+    "sha256": "a283a23b657edb03b164373b9b6d7ca5911890212d81f462ae1e77fd0e9dd031",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieTintGeometryPreview": {
+    "captureLabel": "",
+    "functionName": "LottieTintGeometryPreview",
+    "module": "sample",
+    "renderBasename": "LottieTintGeometryPreview-0ec05924.png",
+    "sha256": "377b8d0e99b2ef1a52b61ea4e3ec453fb995a06c9c768895be672bfb864d6136",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieUnmuteToMuteAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieUnmuteToMuteAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieUnmuteToMuteAnimatedPreview-c6d49823.gif",
+    "sha256": "0b17057d1155304a2371a0235da2275e35546cd4420146a84e0cd479c35d1b27",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieUnmuteToMutePreview": {
+    "captureLabel": "",
+    "functionName": "LottieUnmuteToMutePreview",
+    "module": "sample",
+    "renderBasename": "LottieUnmuteToMutePreview-3f415fb5.png",
+    "sha256": "dedd5fe156641c5a993e621f868749ccf39f875b5473037c3097c6334e25a1cb",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieVolumeDownAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieVolumeDownAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieVolumeDownAnimatedPreview-35139f59.gif",
+    "sha256": "750aab2089fed1c18b7ca2c056ce418f1e05449f5bc3635d9514e3a83e36a2dc",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieVolumeDownPreview": {
+    "captureLabel": "",
+    "functionName": "LottieVolumeDownPreview",
+    "module": "sample",
+    "renderBasename": "LottieVolumeDownPreview-f0c2fee3.png",
+    "sha256": "dedd5fe156641c5a993e621f868749ccf39f875b5473037c3097c6334e25a1cb",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieVolumeUpAnimatedPreview": {
+    "captureLabel": "",
+    "functionName": "LottieVolumeUpAnimatedPreview",
+    "module": "sample",
+    "renderBasename": "LottieVolumeUpAnimatedPreview-d04f5573.gif",
+    "sha256": "862113f76f037025b3c741d7973dd001bf617278484a3febbf569c313ef06e2f",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
+  },
+  "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieVolumeUpPreview": {
+    "captureLabel": "",
+    "functionName": "LottieVolumeUpPreview",
+    "module": "sample",
+    "renderBasename": "LottieVolumeUpPreview-8ec79456.png",
+    "sha256": "a7e86f7f3439e5245dafde605ab9e10d5a99ad836c251158cf4f33583843d68e",
+    "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
   },
   "sample/com.google.android.horologist.sample.FillMaxRectangleScreenKt.FillMaxRectanglePreview_Devices - Large Round": {
     "captureLabel": "",

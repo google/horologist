@@ -14,9 +14,27 @@
  * limitations under the License.
  */
 
+@file:Suppress("RestrictedApi")
+
 package com.google.android.horologist.remotecompose.composables
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.remote.creation.compose.capture.rememberRemoteDocument
+import androidx.compose.remote.creation.compose.layout.RemoteAlignment
+import androidx.compose.remote.creation.compose.layout.RemoteBox
+import androidx.compose.remote.creation.compose.layout.RemoteComposable
+import androidx.compose.remote.creation.compose.modifier.RemoteModifier
+import androidx.compose.remote.creation.compose.modifier.background
+import androidx.compose.remote.creation.compose.modifier.fillMaxSize
+import androidx.compose.remote.creation.compose.state.RemoteColor
+import androidx.compose.remote.creation.compose.state.rf
+import androidx.compose.remote.player.compose.RemoteComposePlayerFlags
+import androidx.compose.remote.player.compose.embedded.RcPlayer
+import androidx.compose.remote.player.compose.embedded.rememberRcPlayerState
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -30,21 +48,55 @@ import org.robolectric.annotation.GraphicsMode
 class RemoteAnimatedCounterPlaybackTest {
   @get:Rule val composeRule = createComposeRule()
 
+  @Composable
+  private fun RenderHost(
+    widthDp: Int,
+    heightDp: Int,
+    content: @RemoteComposable @Composable () -> Unit,
+  ) {
+    RemoteComposePlayerFlags.isEmbeddedPlayerEnabled = true
+    val doc = rememberRemoteDocument { content() }
+    doc.value?.let { document ->
+      val playerState = rememberRcPlayerState(document)
+      RcPlayer(state = playerState, modifier = Modifier.size(widthDp.dp, heightDp.dp))
+    }
+  }
+
   @Test
-  fun stepsCounterKeyframePreviewsRender() {
-    composeRule.setContent { StepsCounterMidRollWavePreview() }
+  fun stepsCounterMidRollRenders() {
+    composeRule.setContent {
+      RenderHost(widthDp = 232, heightDp = 96) {
+        RemoteBox(
+          modifier = RemoteModifier.fillMaxSize().background(RemoteColor.Black),
+          contentAlignment = RemoteAlignment.Center,
+        ) {
+          RemoteStepsPillCard(
+            fromSteps = 4238f.rf,
+            toSteps = 6450f.rf,
+            progress = 0.44f.rf,
+            style = CounterAnimationStyle.STAGGERED_CASCADE,
+          )
+        }
+      }
+    }
     composeRule.waitForIdle()
   }
 
   @Test
-  fun comparisonDemoPreviewRenders() {
-    composeRule.setContent { AnimatedAllStylesComparisonPreview() }
+  fun comparisonDemoRenders() {
+    composeRule.setContent {
+      RenderHost(widthDp = 260, heightDp = 236) { RemoteAnimatedCounterComparisonDemo() }
+    }
     composeRule.waitForIdle()
   }
 
   @Test
-  fun randomizeCounterPreviewRenders() {
-    composeRule.setContent { AnimatedRandomizeCounterDirectionalPreview() }
+  fun randomizeCounterRenders() {
+    composeRule.setContent {
+      RenderHost(widthDp = 252, heightDp = 96) {
+        RemoteRandomizeCounterCard(style = CounterAnimationStyle.DIRECTIONAL_SYNCHRONIZED)
+      }
+    }
     composeRule.waitForIdle()
   }
 }

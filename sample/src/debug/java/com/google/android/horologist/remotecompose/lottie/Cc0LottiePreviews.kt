@@ -16,15 +16,16 @@
 
 package com.google.android.horologist.remotecompose.lottie
 
-import com.google.android.horologist.remotecompose.lottie.test.R
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.google.android.horologist.sample.R
 import ee.schimke.composeai.preview.AnimatedPreview
 
-// Unmodified CC0 fixtures; sources and checksums are in docs/sample-provenance.txt.
+// Unmodified CC0 fixtures; sources and checksums are in
+// remotecompose/lottie/docs/sample-provenance.txt.
 
 @Preview(backgroundColor = 0xffffffff, showBackground = true, widthDp = 160, heightDp = 160)
 @Composable
@@ -40,7 +41,11 @@ fun LottieCc0ColorEasePreview() {
 @AnimatedPreview(durationMs = 1100, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieCc0ColorEaseAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.cc0_color_ease, modifier = Modifier.size(160.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.cc0_color_ease,
+    modifier = Modifier.size(160.dp),
+    durationMillis = 1100,
+  )
 }
 
 @Preview(backgroundColor = 0xffffffff, showBackground = true, widthDp = 160, heightDp = 160)
@@ -57,7 +62,11 @@ fun LottieCc0GradientAlphaPreview() {
 @AnimatedPreview(durationMs = 2000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieCc0GradientAlphaAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.cc0_gradient_alpha, modifier = Modifier.size(160.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.cc0_gradient_alpha,
+    modifier = Modifier.size(160.dp),
+    durationMillis = 2000,
+  )
 }
 
 @Preview(backgroundColor = 0xffffffff, showBackground = true, widthDp = 160, heightDp = 160)
@@ -77,6 +86,7 @@ fun LottieCc0MultidimensionalAnimatedPreview() {
   LottieAnimatedPreview(
     animationResId = R.raw.cc0_multidimensional,
     modifier = Modifier.size(160.dp),
+    durationMillis = 1100,
   )
 }
 
@@ -95,7 +105,11 @@ fun LottieCc0PositionHoldPreview() {
 @AnimatedPreview(durationMs = 1020, frameIntervalMs = 10, showCurves = false)
 @Composable
 fun LottieCc0PositionHoldAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.cc0_position_hold, modifier = Modifier.size(160.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.cc0_position_hold,
+    modifier = Modifier.size(160.dp),
+    durationMillis = 1020,
+  )
 }
 
 @Preview(backgroundColor = 0xffffffff, showBackground = true, widthDp = 160, heightDp = 160)
@@ -112,7 +126,11 @@ fun LottieCc0PositionPathPreview() {
 @AnimatedPreview(durationMs = 1100, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieCc0PositionPathAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.cc0_position_path, modifier = Modifier.size(160.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.cc0_position_path,
+    modifier = Modifier.size(160.dp),
+    durationMillis = 1100,
+  )
 }
 
 @Preview(backgroundColor = 0xffffffff, showBackground = true, widthDp = 160, heightDp = 160)
@@ -132,5 +150,6 @@ fun LottieCc0PrecompStretchAnimatedPreview() {
   LottieAnimatedPreview(
     animationResId = R.raw.cc0_precomp_stretch,
     modifier = Modifier.size(160.dp),
+    durationMillis = 1100,
   )
 }

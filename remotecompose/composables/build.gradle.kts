@@ -20,10 +20,7 @@ plugins {
   alias(libs.plugins.compose.compiler)
   alias(libs.plugins.metalavaGradle)
   alias(libs.plugins.roborazzi)
-  alias(libs.plugins.composeAiPreview)
 }
-
-composePreview { kmpAndroidRobolectric.set(true) }
 
 kotlin {
   compilerOptions {

@@ -52,6 +52,7 @@ on:
       - 'media/sample/**'
       - 'media/ui/**'
       - 'media/ui-material3/**'
+      - 'remotecompose/composables/**'
       - 'remotecompose/lottie/**'
       - 'sample/**'
 

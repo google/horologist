@@ -1,0 +1,31 @@
+// Signature format: 4.0
+package com.google.android.horologist.remotecompose.composables {
+
+  public enum CounterAnimationStyle {
+    method @InaccessibleFromKotlin public String getSubtitle();
+    method @InaccessibleFromKotlin public String getTitle();
+    property public String subtitle;
+    property public String title;
+    enum_constant public static final com.google.android.horologist.remotecompose.composables.CounterAnimationStyle CARRY_ODOMETER;
+    enum_constant public static final com.google.android.horologist.remotecompose.composables.CounterAnimationStyle DIRECTIONAL_SYNCHRONIZED;
+    enum_constant public static final com.google.android.horologist.remotecompose.composables.CounterAnimationStyle SHORTEST_PATH;
+    enum_constant public static final com.google.android.horologist.remotecompose.composables.CounterAnimationStyle SPRING_OVERSHOOT;
+    enum_constant public static final com.google.android.horologist.remotecompose.composables.CounterAnimationStyle STAGGERED_CASCADE;
+  }
+
+  public final class RemoteAnimatedCounterKt {
+    method @KotlinOnly @androidx.compose.remote.creation.compose.layout.RemoteComposable @androidx.compose.runtime.Composable public static void RemoteAnimatedCounter(androidx.compose.remote.creation.compose.state.RemoteFloat fromSteps, androidx.compose.remote.creation.compose.state.RemoteFloat toSteps, androidx.compose.remote.creation.compose.state.RemoteFloat progress, optional com.google.android.horologist.remotecompose.composables.CounterAnimationStyle style, optional androidx.compose.remote.creation.compose.modifier.RemoteModifier modifier, optional androidx.compose.remote.creation.compose.state.RemoteDp digitWidth, optional androidx.compose.remote.creation.compose.state.RemoteDp slotHeight, optional float stepPitchDp, optional androidx.compose.remote.creation.compose.state.RemoteTextUnit fontSize, optional androidx.compose.remote.creation.compose.state.RemoteColor textColor);
+    method @KotlinOnly @androidx.compose.remote.creation.compose.layout.RemoteComposable @androidx.compose.runtime.Composable public static void RemoteAnimatedCounterComparisonDemo(optional androidx.compose.remote.creation.compose.state.RemoteFloat? fromSteps, optional androidx.compose.remote.creation.compose.state.RemoteFloat? toSteps, optional androidx.compose.remote.creation.compose.state.RemoteFloat? progressOverride);
+    method @KotlinOnly @androidx.compose.remote.creation.compose.layout.RemoteComposable @androidx.compose.runtime.Composable public static void RemoteRandomizeCounterCard(optional com.google.android.horologist.remotecompose.composables.CounterAnimationStyle style, optional float initialSteps, optional androidx.compose.remote.creation.compose.state.RemoteFloat? fallbackFromSteps, optional androidx.compose.remote.creation.compose.state.RemoteFloat? fallbackToSteps, optional androidx.compose.remote.creation.compose.state.RemoteFloat? fallbackProgress);
+    method @KotlinOnly @androidx.compose.remote.creation.compose.layout.RemoteComposable @androidx.compose.runtime.Composable public static void RemoteStepsPillCard(androidx.compose.remote.creation.compose.state.RemoteFloat fromSteps, androidx.compose.remote.creation.compose.state.RemoteFloat toSteps, androidx.compose.remote.creation.compose.state.RemoteFloat progress, optional com.google.android.horologist.remotecompose.composables.CounterAnimationStyle style, optional int goalSteps, optional String? subtitleOverride);
+    method @KotlinOnly @androidx.compose.remote.creation.compose.layout.RemoteComposable @androidx.compose.runtime.Composable public static void RollingDigitSlot(androidx.compose.remote.creation.compose.state.RemoteFloat reelPos, optional androidx.compose.remote.creation.compose.state.RemoteDp digitWidth, optional androidx.compose.remote.creation.compose.state.RemoteDp slotHeight, optional float stepPitchDp, optional androidx.compose.remote.creation.compose.state.RemoteTextUnit fontSize, optional androidx.compose.remote.creation.compose.state.RemoteColor textColor);
+    method public static androidx.compose.remote.creation.compose.state.RemoteFloat computeColumnProgress(androidx.compose.remote.creation.compose.state.RemoteFloat progress, int columnIndex, int totalColumns, com.google.android.horologist.remotecompose.composables.CounterAnimationStyle style);
+    method public static androidx.compose.remote.creation.compose.state.RemoteFloat computeDigitReelPosition(androidx.compose.remote.creation.compose.state.RemoteFloat fromSteps, androidx.compose.remote.creation.compose.state.RemoteFloat toSteps, androidx.compose.remote.creation.compose.state.RemoteFloat progress, int divisor, int columnIndex, int totalColumns, com.google.android.horologist.remotecompose.composables.CounterAnimationStyle style);
+    method public static kotlin.Triple<androidx.compose.remote.creation.compose.state.RemoteFloat,androidx.compose.remote.creation.compose.state.RemoteFloat,androidx.compose.remote.creation.compose.state.RemoteFloat> computeTimelineTransition(androidx.compose.remote.creation.compose.state.RemoteFloat timeSeconds, optional float stageDurationSec, optional float holdFraction);
+    method public static androidx.compose.remote.creation.compose.state.RemoteFloat ifElse(androidx.compose.remote.creation.compose.state.RemoteFloat condition, androidx.compose.remote.creation.compose.state.RemoteFloat ifTrue, androidx.compose.remote.creation.compose.state.RemoteFloat ifFalse);
+    method public static androidx.compose.remote.creation.compose.state.RemoteFloat rand();
+    method public static androidx.compose.remote.creation.compose.state.RemoteFloat randRange(androidx.compose.remote.creation.compose.state.RemoteFloat from, androidx.compose.remote.creation.compose.state.RemoteFloat to);
+  }
+
+}
+

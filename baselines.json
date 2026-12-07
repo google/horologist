@@ -2524,7 +2524,7 @@
     "functionName": "EmptyMediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_0.png",
-    "sha256": "8c694f4758b56a7a3e7ed1fd7114d1823151fd57094c299af6e8aa699e64126b",
+    "sha256": "79dda6b9a3b3fe272bb67e3571d107745c584cce63fa4e07c01be67491bfa912",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetRoundPreview_Empty Round Preview#1": {
@@ -2532,7 +2532,7 @@
     "functionName": "EmptyMediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_1.png",
-    "sha256": "92a45542d0200f9cd1aa2ff817d46d6e81ffee2677ad8cec377add4e3b2f50f2",
+    "sha256": "642b1ef4468a593932aa3a5445188cfc770a6ec650aa5c16d02fd617f2194ec5",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetRoundPreview_Empty Round Preview#2": {
@@ -2540,7 +2540,7 @@
     "functionName": "EmptyMediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_2.png",
-    "sha256": "db208ec4e6f11955bfbe7af23882bdafa448b0f88d7eca96feedd5f8bc20913f",
+    "sha256": "dffe078b5d5b26db946db90b452d6386495644fd8739c9b1c731de565a4416f5",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetRoundPreview_Empty Round Preview#3": {
@@ -2548,7 +2548,7 @@
     "functionName": "EmptyMediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_3.png",
-    "sha256": "93ef3d56fdd605d01171f378724693e787a4f6476549cfd49c625e55d7884142",
+    "sha256": "523436d53f22a7816a936f23c8c3f8237a4854566634088e570d1f3ac71a82fd",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetSquirclePreview_Empty Squircle Preview": {
@@ -2556,7 +2556,7 @@
     "functionName": "EmptyMediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_0.png",
-    "sha256": "7c33eb11e4f4d9f50a09d89467e5a7a28edb1c9ed7f7dc9d06ec23793406a0aa",
+    "sha256": "c4a67cdd9457211154c26112db72b0eb2b8168c5f3b95fda4cb0f8133dbe33d6",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetSquirclePreview_Empty Squircle Preview#1": {
@@ -2564,7 +2564,7 @@
     "functionName": "EmptyMediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_1.png",
-    "sha256": "aeee05797da37a8db1b4c62328553dd74b406f99c46d6f2efedccee815e6bb6c",
+    "sha256": "a5ffd2ae4d1c7fa95ba668389e6d70adae732d16c6a01ec1b98751e9f928ee5a",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetSquirclePreview_Empty Squircle Preview#2": {
@@ -2572,7 +2572,7 @@
     "functionName": "EmptyMediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_2.png",
-    "sha256": "32e6375fbe8e1fb05b9950b3324f1bf549756eb880457f9414cf1709a671da0a",
+    "sha256": "c522d9bef23a7d64632924f70c360a8978d5a33b474e5fe03d62c9907662b93e",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetSquirclePreview_Empty Squircle Preview#3": {
@@ -2580,7 +2580,7 @@
     "functionName": "EmptyMediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_3.png",
-    "sha256": "f776cbd248f1980743c7bfd74a26175c57a7ef95b767d07b99a4e15083c88dfb",
+    "sha256": "79dbecfb6cbbffdcdb190399250b3345da46e7d92bbcf3a563153a545bbaeb35",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.MediaCollectionWidgetRectangularPreview_Widget Picker Preview": {
@@ -2596,7 +2596,7 @@
     "functionName": "MediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "MediaCollectionWidgetRoundPreview_Round_Preview-2ad68523_PARAM_0.png",
-    "sha256": "8368eea0f46b7907b7a066cdb4c8d6c22b5e731299885c144d804e3181caa0b3",
+    "sha256": "3ef128cb122c631f004626bdcbb2f6bcb64503764c3680ea86e3844fdc7f354e",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.MediaCollectionWidgetRoundPreview_Round Preview#1": {
@@ -2604,7 +2604,7 @@
     "functionName": "MediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "MediaCollectionWidgetRoundPreview_Round_Preview-2ad68523_PARAM_1.png",
-    "sha256": "028a8b49b3793b45670b6b105642ee3b54301c9198783b157a121ae184d2fe8a",
+    "sha256": "d8e304be42e55dac12cd432a70fbd18eed252faad4616db8a87bfc2367db3d83",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.MediaCollectionWidgetSquirclePreview_Squircle Preview": {
@@ -2612,7 +2612,7 @@
     "functionName": "MediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "MediaCollectionWidgetSquirclePreview_Squircle_Preview-b7462eb4_PARAM_0.png",
-    "sha256": "115a2de499078e5c057896131f1f5b6f12c4ad1b2d46b3289ea231e385a39103",
+    "sha256": "ae3cf86aa28869f56680ac521795e29375615d1422a5f428ad8085bf1a56f0e8",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.MediaCollectionWidgetSquirclePreview_Squircle Preview#1": {
@@ -2620,7 +2620,7 @@
     "functionName": "MediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "MediaCollectionWidgetSquirclePreview_Squircle_Preview-b7462eb4_PARAM_1.png",
-    "sha256": "87b811cee36e29e540445aef9c62ccbefcabc93dd1f8e2e31f55c2847b8a864a",
+    "sha256": "64cfe6ef04b0345db7ec748a40bd376e4baaea8acd1da5edbf4c5fde161e57a4",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.SampleTilePreviewKt.SampleTilePreview_wearos_large_round": {

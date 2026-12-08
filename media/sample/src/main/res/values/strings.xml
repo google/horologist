@@ -30,6 +30,7 @@
   <string name="sample_media_collection">Media Collection</string>
   <string description="Label of the widget button that opens the app to browse the library. [CHAR_LIMIT=12]" name="widget_browse">Browse</string>
   <string name="sample_playlists">Playlists</string>
+  <string name="sample_no_playlists">No Playlists</string>
   <string name="show_time_text_info">Show TimeText Info</string>
   <string name="animated">Animated UI</string>
   <string name="sample_network_error">Network error</string>

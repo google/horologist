@@ -26,7 +26,7 @@ android {
   compileSdk = 37
 
   defaultConfig {
-    applicationId = "com.google.android.horologist.ai.sample.prompt"
+    applicationId = "com.google.android.horologist.ai.sample"
     // Min because of Tiles
     minSdk = 30
     targetSdk = 34

@@ -50,10 +50,7 @@ class MediaCollectionsTileServiceTest {
   private val tileRequest = TileRequest.Builder().setDeviceConfiguration(deviceParameters).build()
 
   private val resourcesRequest =
-    ResourcesRequest.Builder()
-      .setDeviceConfiguration(deviceParameters)
-      .setVersion("0")
-      .build()
+    ResourcesRequest.Builder().setDeviceConfiguration(deviceParameters).setVersion("0").build()
 
   @Test
   fun tileRequestWithEmptyPlaylistsReturnsEmptyTile() = runTest {
@@ -67,9 +64,7 @@ class MediaCollectionsTileServiceTest {
   @Test
   fun tileRequestWithEmptyMediaListReturnsEmptyTile() = runTest {
     val service =
-      createService(
-        listOf(Playlist(id = "p1", name = "Empty Playlist", mediaList = emptyList()))
-      )
+      createService(listOf(Playlist(id = "p1", name = "Empty Playlist", mediaList = emptyList())))
 
     val tile = service.tileRequest(tileRequest)
 
@@ -109,8 +104,9 @@ class MediaCollectionsTileServiceTest {
   }
 
   private class FakePlaylistRepository(private val playlists: List<Playlist>) : PlaylistRepository {
-    override suspend fun get(playlistId: String): Playlist? =
-      playlists.firstOrNull { it.id == playlistId }
+    override suspend fun get(playlistId: String): Playlist? = playlists.firstOrNull {
+      it.id == playlistId
+    }
 
     override fun getAll(): Flow<List<Playlist>> = flowOf(playlists)
 

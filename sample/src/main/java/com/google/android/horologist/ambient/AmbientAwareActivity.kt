@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.withSaveLayer
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.wear.compose.foundation.AmbientMode
 import androidx.wear.compose.foundation.LocalAmbientModeManager
 import androidx.wear.compose.foundation.rememberAmbientModeManager
@@ -75,7 +76,12 @@ class AmbientAwareActivity : ComponentActivity() {
 
 @Composable
 fun AmbientAwareWearApp(timeText: @Composable () -> Unit = { ResponsiveTimeText() }) {
-  val ambientModeManager = rememberAmbientModeManager()
+  val ambientModeManager =
+    if (LocalInspectionMode.current) {
+      LocalAmbientModeManager.current
+    } else {
+      rememberAmbientModeManager()
+    }
 
   CompositionLocalProvider(LocalAmbientModeManager provides ambientModeManager) {
     val navController = rememberSwipeDismissableNavController()

@@ -22,6 +22,7 @@ import androidx.compose.remote.creation.compose.layout.RemoteDrawScope
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.remote.creation.compose.state.RemotePaint
 import com.google.android.horologist.remotecompose.lottie.format.graphicelement.styles.FillRule
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.writer
 
 /** Combines live path coordinates on the player, without converting them to a CPU snapshot. */
 @Suppress("RestrictedApi") // remote-creation-core, RemoteCanvas
@@ -55,23 +56,20 @@ internal class RemoteBooleanPath(
     prepare(this)
     val op =
       canvas.recordRenderingOp(null as RemotePaint?) {
+        val writer = canvas.document.writer
         fun record(shape: RemoteShape): Int =
           when (shape) {
             // Keep operand winding separate from the later fill style's winding.
             is RemoteLottiePath ->
-              canvas.document.addPathData(
+              writer.addPathData(
                 leaves.getValue(shape),
                 if (shape.fillRule == FillRule.EvenOdd) 1 else 0,
               )
             is RemoteBooleanPath ->
-              canvas.document.pathCombine(
-                record(shape.remainder),
-                record(shape.last),
-                shape.operation,
-              )
+              writer.pathCombine(record(shape.remainder), record(shape.last), shape.operation)
             else -> error("Boolean operands require normalized path geometry")
           }
-        canvas.document.drawPath(record(this@RemoteBooleanPath))
+        writer.drawPath(record(this@RemoteBooleanPath))
       }
     canvas.buffer.addRoots(op, *leaves.values.toTypedArray())
   }

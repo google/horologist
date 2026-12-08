@@ -22,6 +22,8 @@ import com.google.android.horologist.remotecompose.lottie.format.values.Serializ
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableRemoteColor
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableRemoteFloat
 import kotlinx.serialization.DeserializationStrategy
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
@@ -65,7 +67,10 @@ internal sealed class BaseColorProperty {
 @Serializable
 internal data class StaticColorProperty(
   @SerialName("sid") override val slotId: String? = null,
-  @SerialName("a") override val animated: SerializableRemoteBoolean = false.rb,
+  @OptIn(ExperimentalSerializationApi::class)
+  @EncodeDefault
+  @SerialName("a")
+  override val animated: SerializableRemoteBoolean = false.rb,
   @SerialName("k") val value: SerializableRemoteColor,
 ) : BaseColorProperty()
 
@@ -83,7 +88,10 @@ internal data class StaticColorProperty(
 @Serializable
 internal data class AnimatedColorProperty(
   @SerialName("sid") override val slotId: String? = null,
-  @SerialName("a") override val animated: SerializableRemoteBoolean = true.rb,
+  @OptIn(ExperimentalSerializationApi::class)
+  @EncodeDefault
+  @SerialName("a")
+  override val animated: SerializableRemoteBoolean = true.rb,
   @SerialName("k")
   @Serializable(with = ColorKeyframeListSerializer::class)
   val keyframes: List<ColorPropertyKeyframe>,

@@ -26,20 +26,20 @@ public val Request.requestType: RequestType
   get() = requestTypeOrNull ?: RequestType.UnknownRequest
 
 public val Request.requestTypeOrNull: RequestType?
-  get() = this.tag(RequestTypeHolder::class.java)?.requestType
+  get() = this.tag<RequestTypeHolder>()?.requestType
 
 public var Request.networkInfo: NetworkInfo?
   get() {
-    return this.tag(RequestTypeHolder::class.java)!!.networkInfo
+    return this.tag<RequestTypeHolder>()?.networkInfo
   }
   set(value) {
-    this.tag(RequestTypeHolder::class.java)!!.networkInfo = value
+    this.tag<RequestTypeHolder>()?.networkInfo = value
   }
 
 public var Request.highBandwidthConnectionLease: HighBandwidthConnectionLease?
   get() {
-    return this.tag(RequestTypeHolder::class.java)!!.highBandwidthConnectionLease
+    return this.tag<RequestTypeHolder>()?.highBandwidthConnectionLease
   }
   set(value) {
-    this.tag(RequestTypeHolder::class.java)!!.highBandwidthConnectionLease = value
+    this.tag<RequestTypeHolder>()?.highBandwidthConnectionLease = value
   }

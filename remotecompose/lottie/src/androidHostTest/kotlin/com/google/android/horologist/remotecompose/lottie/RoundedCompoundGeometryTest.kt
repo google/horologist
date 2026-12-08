@@ -26,7 +26,7 @@ import androidx.compose.remote.creation.compose.modifier.RemoteModifier
 import androidx.compose.remote.creation.compose.modifier.fillMaxSize
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.remote.creation.compose.state.RemotePaint
-import androidx.compose.remote.creation.compose.state.RemoteState
+import androidx.compose.remote.creation.compose.state.RemoteValue
 import androidx.compose.remote.creation.compose.state.rc
 import androidx.compose.remote.creation.compose.state.rememberNamedRemoteFloat
 import androidx.compose.remote.creation.compose.state.rf
@@ -158,7 +158,7 @@ class RoundedCompoundGeometryTest : MotionPixelHarness() {
               LottieSettings(0f.rf),
             )
           fun named(name: String, value: RemoteFloat) =
-            RemoteFloat.createNamedRemoteFloat(name, value, RemoteState.Domain.User)
+            RemoteFloat.createNamedRemoteFloat(name, value, RemoteValue.Domain.User)
           val output =
             result.withPath(
               result.path.mapIndexed { i, path ->
@@ -196,7 +196,7 @@ class RoundedCompoundGeometryTest : MotionPixelHarness() {
     }
     capture("motion").recycle()
     fun read(name: String) =
-      checkNotNull(player).getNamedFloat(RemoteState.Domain.User.prefixed(name))
+      checkNotNull(player).getNamedFloat(RemoteValue.Domain.User.prefixed(name))
     val radii = if (animatedRadius) listOf(0f, 1f, 4f, 2f, 0f, 4f) else listOf(4f)
     for (radius in radii) for (end in listOf(0f, 25f, 50f, 75f, 100f, 50f, 0f, 75f, 25f)) {
       composeRule.runOnIdle {

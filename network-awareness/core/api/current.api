@@ -147,7 +147,7 @@ package com.google.android.horologist.networks.data {
   }
 
   @com.google.android.horologist.annotations.ExperimentalHorologistApi public final class NetworkStatus {
-    ctor public NetworkStatus(String id, com.google.android.horologist.networks.data.Status status, com.google.android.horologist.networks.data.NetworkInfo networkInfo, java.util.List<? extends java.net.InetAddress> addresses, android.net.NetworkCapabilities? capabilities, android.net.LinkProperties? linkProperties, kotlin.jvm.functions.Function1<? super java.net.Socket,kotlin.Unit> bindSocket);
+    ctor public NetworkStatus(String id, com.google.android.horologist.networks.data.Status status, com.google.android.horologist.networks.data.NetworkInfo networkInfo, java.util.List<? extends java.net.InetAddress> addresses, android.net.NetworkCapabilities? capabilities, android.net.LinkProperties? linkProperties, kotlin.jvm.functions.Function1<? super java.net.Socket,kotlin.Unit> bindSocket, optional android.net.Network? network);
     method public String component1();
     method public com.google.android.horologist.networks.data.Status component2();
     method public com.google.android.horologist.networks.data.NetworkInfo component3();
@@ -155,13 +155,15 @@ package com.google.android.horologist.networks.data {
     method public android.net.NetworkCapabilities? component5();
     method public android.net.LinkProperties? component6();
     method public kotlin.jvm.functions.Function1<java.net.Socket,kotlin.Unit> component7();
-    method public com.google.android.horologist.networks.data.NetworkStatus copy(optional String id, optional com.google.android.horologist.networks.data.Status status, optional com.google.android.horologist.networks.data.NetworkInfo networkInfo, optional java.util.List<? extends java.net.InetAddress> addresses, optional android.net.NetworkCapabilities? capabilities, optional android.net.LinkProperties? linkProperties, optional kotlin.jvm.functions.Function1<? super java.net.Socket,kotlin.Unit> bindSocket);
+    method public android.net.Network? component8();
+    method public com.google.android.horologist.networks.data.NetworkStatus copy(optional String id, optional com.google.android.horologist.networks.data.Status status, optional com.google.android.horologist.networks.data.NetworkInfo networkInfo, optional java.util.List<? extends java.net.InetAddress> addresses, optional android.net.NetworkCapabilities? capabilities, optional android.net.LinkProperties? linkProperties, optional kotlin.jvm.functions.Function1<? super java.net.Socket,kotlin.Unit> bindSocket, optional android.net.Network? network);
     method @InaccessibleFromKotlin public java.util.List<java.net.InetAddress> getAddresses();
     method @InaccessibleFromKotlin public kotlin.jvm.functions.Function1<java.net.Socket,kotlin.Unit> getBindSocket();
     method @InaccessibleFromKotlin public android.net.NetworkCapabilities? getCapabilities();
     method @InaccessibleFromKotlin public java.net.InetAddress? getFirstAddress();
     method @InaccessibleFromKotlin public String getId();
     method @InaccessibleFromKotlin public android.net.LinkProperties? getLinkProperties();
+    method @InaccessibleFromKotlin public android.net.Network? getNetwork();
     method @InaccessibleFromKotlin public com.google.android.horologist.networks.data.NetworkInfo getNetworkInfo();
     method @InaccessibleFromKotlin public com.google.android.horologist.networks.data.Status getStatus();
     property public java.util.List<java.net.InetAddress> addresses;
@@ -170,6 +172,7 @@ package com.google.android.horologist.networks.data {
     property public java.net.InetAddress? firstAddress;
     property public String id;
     property public android.net.LinkProperties? linkProperties;
+    property public android.net.Network? network;
     property public com.google.android.horologist.networks.data.NetworkInfo networkInfo;
     property public com.google.android.horologist.networks.data.Status status;
   }

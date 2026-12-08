@@ -20,9 +20,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -68,7 +70,24 @@ public fun ActiveDurationText(
   state: ExerciseState,
   content: @Composable (Duration) -> Unit = { FormattedDurationText(duration = it) },
 ) {
-  var activeSeconds by remember { mutableStateOf(calculateDurationSeconds(checkpoint, state)) }
+  ActiveDurationText(
+    checkpoint = checkpoint,
+    state = state,
+    currentTimeMillis = System::currentTimeMillis,
+    content = content,
+  )
+}
+
+@Composable
+internal fun ActiveDurationText(
+  checkpoint: ExerciseUpdate.ActiveDurationCheckpoint,
+  state: ExerciseState,
+  currentTimeMillis: () -> Long,
+  content: @Composable (Duration) -> Unit = { FormattedDurationText(duration = it) },
+) {
+  var activeSeconds by remember {
+    mutableStateOf(calculateDurationSeconds(checkpoint, state, currentTimeMillis))
+  }
 
   /**
    * The starting and stopping of the ticker depends on two things: (1) Whether or not the exercise
@@ -81,12 +100,12 @@ public fun ActiveDurationText(
       if (state == ExerciseState.ACTIVE) {
         val absoluteOffset = absoluteTimeOffsetMillis(checkpoint)
         while (true) {
-          val now = System.currentTimeMillis()
+          val now = currentTimeMillis()
           // Delay until the next active duration second boundary
           val delayInterval = nextTimeForOffset(now, absoluteOffset) - now
           // Delay should delay for _at least_ the interval specified.
           delay(delayInterval)
-          activeSeconds = calculateDurationSeconds(checkpoint, state)
+          activeSeconds = calculateDurationSeconds(checkpoint, state, currentTimeMillis)
         }
       }
     }
@@ -165,10 +184,11 @@ private fun nextTimeForOffset(timeMillis: Long, offsetMillis: Long) =
 private fun calculateDurationSeconds(
   checkpoint: ExerciseUpdate.ActiveDurationCheckpoint,
   state: ExerciseState,
+  currentTimeMillis: () -> Long,
 ): Duration {
   val delta =
     if (state == ExerciseState.ACTIVE) {
-      System.currentTimeMillis() - checkpoint.time.toEpochMilli()
+      currentTimeMillis() - checkpoint.time.toEpochMilli()
     } else {
       0L
     }
@@ -180,10 +200,22 @@ private fun calculateDurationSeconds(
 @Composable
 internal fun ActiveDurationTextPreview() {
   var state by remember { mutableStateOf(ExerciseState.ACTIVE) }
-  val checkpoint = remember {
-    ExerciseUpdate.ActiveDurationCheckpoint(time = Instant.now(), activeDuration = Duration.ZERO)
+  var elapsedMs by remember { mutableLongStateOf(0L) }
+  LaunchedEffect(Unit) {
+    var startMs = Long.MIN_VALUE
+    while (true) {
+      withFrameMillis { frameTimeMs ->
+        if (startMs == Long.MIN_VALUE) {
+          startMs = frameTimeMs
+        }
+        elapsedMs = frameTimeMs - startMs
+      }
+    }
   }
-  ActiveDurationText(checkpoint = checkpoint, state = state) {
+  val checkpoint = remember {
+    ExerciseUpdate.ActiveDurationCheckpoint(time = Instant.EPOCH, activeDuration = Duration.ZERO)
+  }
+  ActiveDurationText(checkpoint = checkpoint, state = state, currentTimeMillis = { elapsedMs }) {
     FormattedDurationText(modifier = Modifier.clickable { state = state.flip() }, duration = it)
   }
 }
@@ -199,11 +231,11 @@ private fun ExerciseState.flip(): ExerciseState {
 @WearPreview
 @Composable
 internal fun ActiveDurationTextCustomSeparatorPreview() {
-  var state by remember { mutableStateOf(ExerciseState.ACTIVE) }
+  var state by remember { mutableStateOf(ExerciseState.USER_PAUSED) }
   val checkpoint = remember {
-    ExerciseUpdate.ActiveDurationCheckpoint(time = Instant.now(), activeDuration = Duration.ZERO)
+    ExerciseUpdate.ActiveDurationCheckpoint(time = Instant.EPOCH, activeDuration = Duration.ZERO)
   }
-  ActiveDurationText(checkpoint = checkpoint, state = state) {
+  ActiveDurationText(checkpoint = checkpoint, state = state, currentTimeMillis = { 0L }) {
     val formatter = remember { patternFormatter("%1\$02dh%2\$02dm%3\$02ds") }
     FormattedDurationText(
       modifier = Modifier.clickable { state = state.flip() },

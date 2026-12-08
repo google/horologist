@@ -30,6 +30,7 @@ import androidx.compose.remote.creation.RemoteComposeWriter
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.remote.creation.compose.state.RemoteOperationCacheKey
 import androidx.compose.remote.creation.compose.state.RemoteStateInstanceKey
+import androidx.compose.remote.creation.compose.state.arrayForCreationState
 
 private enum class FunctionOperation {
   Call,
@@ -57,12 +58,12 @@ internal fun snapshotRemoteFloats(inputs: List<RemoteFloat>): List<RemoteFloat> 
         null,
         RemoteOperationCacheKey.create(FunctionOperation.Snapshot, *chunkInputs.toTypedArray()),
       ) { state ->
-        val args =
-          chunkInputs.map { it.rawReference().getFloatIdForCreationState(state) }.toFloatArray()
+        val args = chunkInputs.map { it.rawReference().floatId(state) }.toFloatArray()
         val snapshotOutputs = FloatArray(chunkInputs.size)
-        val snapshotFn = state.document.createFloatFunction(snapshotOutputs)
-        state.document.endFloatFunction()
-        state.document.callFloatFunction(snapshotFn, *args)
+        val writer = state.document.writer
+        val snapshotFn = writer.createFloatFunction(snapshotOutputs)
+        writer.endFloatFunction()
+        writer.callFloatFunction(snapshotFn, *args)
         snapshotOutputs.forEach { reference ->
           check(Utils.idFromNan(reference) < Limits.MAX_STATE_DATA) {
             "Lottie geometry exceeds RC's ${Limits.MAX_STATE_DATA}-entry float-state limit"
@@ -97,10 +98,11 @@ internal class RemoteFloatFunction(
   private val definition =
     RemoteFloat(null, RemoteStateInstanceKey()) { state ->
       val args = FloatArray(argumentCount)
-      val id = state.document.createFloatFunction(args)
-      val results = body(state.document, args)
+      val writer = state.document.writer
+      val id = writer.createFloatFunction(args)
+      val results = body(writer, args)
       require(results.size == resultCount)
-      state.document.endFloatFunction()
+      writer.endFloatFunction()
       floatArrayOf(Utils.asNan(id), *results)
     }
 
@@ -113,9 +115,10 @@ internal class RemoteFloatFunction(
       ) { state ->
         // Resolve dependencies outside the definition and before the call. Never emit an input
         // expression into the reusable function body, where it could bind to a previous caller.
-        val args = inputs.map { it.rawReference().getFloatIdForCreationState(state) }.toFloatArray()
+        val args = inputs.map { it.rawReference().floatId(state) }.toFloatArray()
         val program = definition.arrayForCreationState(state)
-        state.document.callFloatFunction(Utils.idFromNan(program[0]), *args)
+        val writer = state.document.writer
+        writer.callFloatFunction(Utils.idFromNan(program[0]), *args)
         if (resultCount == 0) {
           FloatArray(0)
         } else {
@@ -126,9 +129,9 @@ internal class RemoteFloatFunction(
           // slots after later calls have overwritten them, whereas function parameter slots are
           // excluded from computedOpIndex and retain each call's written values in store.
           val snapshotOutputs = FloatArray(resultCount)
-          val snapshotFn = state.document.createFloatFunction(snapshotOutputs)
-          state.document.endFloatFunction()
-          state.document.callFloatFunction(
+          val snapshotFn = writer.createFloatFunction(snapshotOutputs)
+          writer.endFloatFunction()
+          writer.callFloatFunction(
             snapshotFn,
             *FloatArray(resultCount) { index -> program[index + 1] },
           )

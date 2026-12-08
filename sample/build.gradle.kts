@@ -96,6 +96,7 @@ dependencies {
   implementation(projects.media.ui)
   implementation(projects.tiles)
   implementation(projects.logo)
+  implementation(projects.remotecompose.composables)
   implementation(projects.remotecompose.lottie)
   implementation(libs.compose.remote.creation)
   implementation(libs.compose.remote.creation.compose)

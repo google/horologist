@@ -31,7 +31,7 @@ import androidx.compose.remote.creation.compose.capture.rememberRemoteDocument
 import androidx.compose.remote.creation.compose.layout.RemoteCanvas
 import androidx.compose.remote.creation.compose.modifier.RemoteModifier
 import androidx.compose.remote.creation.compose.modifier.fillMaxSize
-import androidx.compose.remote.creation.compose.state.RemoteState
+import androidx.compose.remote.creation.compose.state.RemoteValue
 import androidx.compose.remote.creation.compose.state.rememberNamedRemoteFloat
 import androidx.compose.remote.creation.compose.state.rf
 import androidx.compose.remote.player.compose.RemoteComposePlayerFlags
@@ -45,6 +45,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.floatId
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.writer
 import com.google.android.horologist.remotecompose.lottie.renderer.shapes.cubicIntersection
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
@@ -140,7 +142,7 @@ class CubicIntersectionPlaybackTest : MotionPixelHarness() {
     }
     var player: RemoteComposePlayer? = null
     var recordings = 0
-    fun name(index: Int, axis: Int) = RemoteState.Domain.User.prefixed("intersection-$index-$axis")
+    fun name(index: Int, axis: Int) = RemoteValue.Domain.User.prefixed("intersection-$index-$axis")
     composeRule.setContent {
       val document =
         rememberRemoteDocument(profile = LottieProfiles.NoRuntimeShaders) {
@@ -150,7 +152,7 @@ class CubicIntersectionPlaybackTest : MotionPixelHarness() {
             val canvas = remoteCanvas
             val operation = canvas.recordRenderingOp {
               recordings++
-              val writer = document
+              val writer = document.writer
               for ((index, case) in cases.withIndex()) {
                 fun translated(points: List<Float>) = points.mapIndexed { coordinate, value ->
                   if (coordinate % 2 == 1) value.rf + shift else value.rf
@@ -159,7 +161,7 @@ class CubicIntersectionPlaybackTest : MotionPixelHarness() {
                   cubicIntersection(translated(case.first), translated(case.second), enabled)
                 for ((axis, value) in listOf(t, u).withIndex()) {
                   writer.setFloatName(
-                    value.getIdForCreationState(remoteComposeCreationState),
+                    remoteComposeCreationState.getId(value),
                     name(index, axis),
                   )
                 }
@@ -218,7 +220,7 @@ class CubicIntersectionPlaybackTest : MotionPixelHarness() {
             val canvas = remoteCanvas
             val operation = canvas.recordRenderingOp {
               recordings++
-              val writer = document
+              val writer = document.writer
               writer.buffer.addPaint(
                 PaintBundle().apply {
                   setColor(AndroidColor.RED)
@@ -237,7 +239,7 @@ class CubicIntersectionPlaybackTest : MotionPixelHarness() {
                   writer.drawRect(
                     0f,
                     top,
-                    (value * barScale.rf).getFloatIdForCreationState(remoteComposeCreationState),
+                    (value * barScale.rf).floatId(remoteComposeCreationState),
                     top + 10f,
                   )
                 }

@@ -35,8 +35,9 @@ import com.google.android.horologist.networks.highbandwidth.HighBandwidthNetwork
 import com.google.android.horologist.networks.highbandwidth.StandardHighBandwidthNetworkMediator
 import com.google.android.horologist.networks.logging.NetworkStatusLogger
 import com.google.android.horologist.networks.okhttp.NetworkAwareCallFactory
-import com.google.android.horologist.networks.okhttp.NetworkSelectingCallFactory
+import com.google.android.horologist.networks.okhttp.NetworkSelectingInterceptor
 import com.google.android.horologist.networks.okhttp.impl.NetworkLoggingEventListenerFactory
+import com.google.android.horologist.networks.okhttp.impl.RequestVerifyingInterceptor
 import com.google.android.horologist.networks.request.NetworkRequester
 import com.google.android.horologist.networks.request.NetworkRequesterImpl
 import com.google.android.horologist.networks.rules.NetworkingRulesEngine
@@ -143,19 +144,30 @@ object NetworkModule {
     highBandwidthNetworkMediator: Provider<HighBandwidthNetworkMediator>,
     dataRequestRepository: DataRequestRepository,
     networkRepository: NetworkRepository,
-    @ForApplicationScope coroutineScope: CoroutineScope,
     logger: NetworkStatusLogger,
   ): Call.Factory =
     if (appConfig.strictNetworking != null) {
-      NetworkSelectingCallFactory(
-        networkingRulesEngine.get(),
-        highBandwidthNetworkMediator.get(),
-        networkRepository,
-        dataRequestRepository,
-        okhttpClient,
-        coroutineScope,
-        logger = logger,
-      )
+      val rulesEngine = networkingRulesEngine.get()
+      okhttpClient
+        .newBuilder()
+        .addInterceptor(
+          NetworkSelectingInterceptor(
+            networkingRulesEngine = rulesEngine,
+            highBandwidthNetworkMediator = highBandwidthNetworkMediator.get(),
+            networkRepository = networkRepository,
+          )
+        )
+        // Optional: network-level guardrail and logging/byte-accounting event listener
+        .addNetworkInterceptor(RequestVerifyingInterceptor(networkingRulesEngine = rulesEngine))
+        .eventListenerFactory(
+          NetworkLoggingEventListenerFactory(
+            logger = logger,
+            networkRepository = networkRepository,
+            delegateEventListenerFactory = okhttpClient.eventListenerFactory,
+            dataRequestRepository = dataRequestRepository,
+          )
+        )
+        .build()
     } else {
       okhttpClient
         .newBuilder()

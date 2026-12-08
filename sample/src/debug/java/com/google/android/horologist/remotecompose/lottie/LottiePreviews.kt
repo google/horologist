@@ -23,7 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.google.android.horologist.remotecompose.lottie.test.R
+import com.google.android.horologist.sample.R
 import ee.schimke.composeai.preview.AnimatedPreview
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 100, heightDp = 100)
@@ -36,7 +36,11 @@ fun LottieGeometryPreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieGeometryAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.geometry, modifier = Modifier.size(100.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.geometry,
+    modifier = Modifier.size(100.dp),
+    durationMillis = 1000,
+  )
 }
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 100, heightDp = 100)
@@ -58,6 +62,7 @@ fun LottieTintGeometryAnimatedPreview() {
     animationResId = R.raw.geometry,
     modifier = Modifier.size(100.dp),
     slotMap = SlotMap(mapOf("color.primary" to Color(0xFF00FF00.toInt()).rc)),
+    durationMillis = 1000,
   )
 }
 
@@ -77,7 +82,11 @@ fun LottiePlayPausePauseStatePreview() {
 @AnimatedPreview(durationMs = 350, frameIntervalMs = 50, showCurves = false)
 @Composable
 fun LottiePlayPauseAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.play_pause, modifier = Modifier.size(64.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.play_pause,
+    modifier = Modifier.size(64.dp),
+    durationMillis = 350,
+  )
 }
 
 // The M3 samples contain black artwork, so use a light background to make it visible.
@@ -95,7 +104,11 @@ fun LottieM3PlayPausePreview() {
 @AnimatedPreview(durationMs = 1700, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieM3PlayPauseAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.m3_play_pause, modifier = Modifier.size(64.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.m3_play_pause,
+    modifier = Modifier.size(64.dp),
+    durationMillis = 1700,
+  )
 }
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 64, heightDp = 64)
@@ -108,7 +121,11 @@ fun LottieNextPreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieNextAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.next, modifier = Modifier.size(64.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.next,
+    modifier = Modifier.size(64.dp),
+    durationMillis = 1000,
+  )
 }
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 100, heightDp = 100)
@@ -121,7 +138,11 @@ fun LottiePositionStaticPreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottiePositionStaticAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.position_static, modifier = Modifier.size(100.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.position_static,
+    modifier = Modifier.size(100.dp),
+    durationMillis = 1000,
+  )
 }
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 100, heightDp = 100)
@@ -138,16 +159,13 @@ fun LottiePositionAnimatedPreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottiePositionAnimatedLivePreview() {
-  LottieAnimatedPreview(animationResId = R.raw.position_animated, modifier = Modifier.size(100.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.position_animated,
+    modifier = Modifier.size(100.dp),
+    durationMillis = 1000,
+  )
 }
 
-/**
- * 20 dot layers chained child -> parent -> grandparent, each applying the same relative delta.
- * Should draw a shrinking, fading spiral; currently collapses from the third layer down because
- * only the immediate parent's transform is applied.
- *
- * See https://github.com/google/horologist/issues/2795.
- */
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 100, heightDp = 100)
 @Composable
 fun LottieParentChainPreview() {
@@ -158,7 +176,11 @@ fun LottieParentChainPreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieParentChainAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.parent_chain, modifier = Modifier.size(100.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.parent_chain,
+    modifier = Modifier.size(100.dp),
+    durationMillis = 1000,
+  )
 }
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 100, heightDp = 100)
@@ -171,7 +193,11 @@ fun LottieGrandparentPreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieGrandparentAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.grandparent, modifier = Modifier.size(100.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.grandparent,
+    modifier = Modifier.size(100.dp),
+    durationMillis = 1000,
+  )
 }
 
 @Preview(backgroundColor = 0xffffffff, showBackground = true, widthDp = 64, heightDp = 64)
@@ -184,7 +210,11 @@ fun LottieM3NextPreview() {
 @AnimatedPreview(durationMs = 500, frameIntervalMs = 50, showCurves = false)
 @Composable
 fun LottieM3NextAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.m3_next, modifier = Modifier.size(64.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.m3_next,
+    modifier = Modifier.size(64.dp),
+    durationMillis = 500,
+  )
 }
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 64, heightDp = 64)
@@ -201,7 +231,11 @@ fun LottieMuteToUnmutePreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieMuteToUnmuteAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.mute_to_unmute, modifier = Modifier.size(64.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.mute_to_unmute,
+    modifier = Modifier.size(64.dp),
+    durationMillis = 1000,
+  )
 }
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 100, heightDp = 100)
@@ -214,7 +248,11 @@ fun LottiePolyStarPreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottiePolyStarAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.polystar, modifier = Modifier.size(100.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.polystar,
+    modifier = Modifier.size(100.dp),
+    durationMillis = 1000,
+  )
 }
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 100, heightDp = 100)
@@ -231,7 +269,11 @@ fun LottieRectangleEllipsePreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieRectangleEllipseAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.rect_ellipse, modifier = Modifier.size(100.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.rect_ellipse,
+    modifier = Modifier.size(100.dp),
+    durationMillis = 1000,
+  )
 }
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 64, heightDp = 64)
@@ -248,7 +290,11 @@ fun LottieUnmuteToMutePreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieUnmuteToMuteAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.unmute_to_mute, modifier = Modifier.size(64.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.unmute_to_mute,
+    modifier = Modifier.size(64.dp),
+    durationMillis = 1000,
+  )
 }
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 64, heightDp = 64)
@@ -261,7 +307,11 @@ fun LottieVolumeDownPreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieVolumeDownAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.volume_down, modifier = Modifier.size(64.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.volume_down,
+    modifier = Modifier.size(64.dp),
+    durationMillis = 1000,
+  )
 }
 
 @Preview(backgroundColor = 0xff000000, showBackground = true, widthDp = 64, heightDp = 64)
@@ -274,5 +324,9 @@ fun LottieVolumeUpPreview() {
 @AnimatedPreview(durationMs = 1000, frameIntervalMs = 100, showCurves = false)
 @Composable
 fun LottieVolumeUpAnimatedPreview() {
-  LottieAnimatedPreview(animationResId = R.raw.volume_up, modifier = Modifier.size(64.dp))
+  LottieAnimatedPreview(
+    animationResId = R.raw.volume_up,
+    modifier = Modifier.size(64.dp),
+    durationMillis = 1000,
+  )
 }

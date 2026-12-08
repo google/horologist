@@ -42,6 +42,8 @@ import com.google.android.horologist.remotecompose.lottie.format.graphicelement.
 import com.google.android.horologist.remotecompose.lottie.format.values.Point
 import com.google.android.horologist.remotecompose.lottie.renderer.properties.RemoteGradientValue
 import com.google.android.horologist.remotecompose.lottie.renderer.properties.animateScalar
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.floatId
+import com.google.android.horologist.remotecompose.lottie.renderer.properties.writer
 
 internal interface RemoteStyle {
   val dashPattern: RemoteDash?
@@ -201,20 +203,18 @@ internal fun RemoteCanvas.applyStrokeDetails(style: RemoteStyle?) {
     val bundle = PaintBundle()
     // RemotePaint does not expose miter limits. Serialize the live value explicitly,
     // including a reset for other styles so nested/repeated content cannot inherit it.
-    bundle.setStrokeMiter(miter.getFloatIdForCreationState(creationState))
+    bundle.setStrokeMiter(miter.floatId(creationState))
     bundle.setPathEffect(
       dash?.let {
         PaintPathEffects.encode(
           PaintPathEffects.Dash(
-            it.phase.getFloatIdForCreationState(creationState),
-            *it.intervals
-              .map { value -> value.getFloatIdForCreationState(creationState) }
-              .toFloatArray(),
+            it.phase.floatId(creationState),
+            *it.intervals.map { value -> value.floatId(creationState) }.toFloatArray(),
           )
         )
       }
     )
-    document.buffer.addPaint(bundle)
+    document.writer.buffer.addPaint(bundle)
   }
   buffer.addRoots(op, miter)
   if (dash != null) buffer.addRoots(op, dash.phase, *dash.intervals.toTypedArray())

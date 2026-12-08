@@ -18,29 +18,26 @@ package com.google.android.horologist.networks.okhttp
 
 import com.google.android.horologist.annotations.ExperimentalHorologistApi
 import com.google.android.horologist.networks.data.DataRequestRepository
-import com.google.android.horologist.networks.data.NetworkStatus
 import com.google.android.horologist.networks.data.RequestType
 import com.google.android.horologist.networks.highbandwidth.HighBandwidthNetworkMediator
 import com.google.android.horologist.networks.logging.NetworkStatusLogger
-import com.google.android.horologist.networks.okhttp.impl.FailedCall
-import com.google.android.horologist.networks.okhttp.impl.HighBandwidthCall
 import com.google.android.horologist.networks.okhttp.impl.NetworkAwareEventListenerFactory
-import com.google.android.horologist.networks.okhttp.impl.NetworkSpecificSocketFactory
 import com.google.android.horologist.networks.okhttp.impl.RequestTypeHolder.Companion.withDefaultRequestType
 import com.google.android.horologist.networks.okhttp.impl.RequestVerifyingInterceptor
-import com.google.android.horologist.networks.okhttp.impl.StandardCall
-import com.google.android.horologist.networks.rules.Fail
 import com.google.android.horologist.networks.rules.NetworkingRulesEngine
 import com.google.android.horologist.networks.status.NetworkRepository
-import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import okhttp3.Call
-import okhttp3.ConnectionPool
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
+@Deprecated(
+  message =
+    "Configure OkHttpClient.Builder directly with NetworkSelectingInterceptor " +
+      "(RequestVerifyingInterceptor and NetworkLoggingEventListenerFactory are optional)."
+)
 @ExperimentalHorologistApi
 public class NetworkSelectingCallFactory(
   internal val networkingRulesEngine: NetworkingRulesEngine,
@@ -49,12 +46,20 @@ public class NetworkSelectingCallFactory(
   dataRequestRepository: DataRequestRepository?,
   rootClient: OkHttpClient,
   internal val coroutineScope: CoroutineScope,
-  internal val timeout: Duration = 3.seconds,
+  internal val timeout: Duration = 15.seconds,
   logger: NetworkStatusLogger,
 ) : Call.Factory {
-  private val defaultClient =
+  private val client: OkHttpClient =
     rootClient
       .newBuilder()
+      .addInterceptor(
+        NetworkSelectingInterceptor(
+          networkingRulesEngine = networkingRulesEngine,
+          highBandwidthNetworkMediator = highBandwidthNetworkMediator,
+          networkRepository = networkRepository,
+          timeout = timeout,
+        )
+      )
       .addNetworkInterceptor(
         RequestVerifyingInterceptor(networkingRulesEngine = networkingRulesEngine)
       )
@@ -68,58 +73,8 @@ public class NetworkSelectingCallFactory(
       )
       .build()
 
-  private val clients = ConcurrentHashMap<String, OkHttpClient>()
-
   override fun newCall(request: Request): Call {
     val finalRequest = request.withDefaultRequestType(RequestType.UnknownRequest)
-
-    val requestType = finalRequest.requestType
-
-    val highBandwidthRequest = networkingRulesEngine.isHighBandwidthRequest(requestType)
-
-    return if (highBandwidthRequest) {
-      HighBandwidthCall(this, finalRequest)
-    } else {
-      // Can make call immediately
-      newDirectCall(finalRequest)
-    }
-  }
-
-  internal fun newDirectCall(request: Request): Call {
-    val requestType = request.requestType
-
-    val networkStatus = networkingRulesEngine.preferredNetwork(requestType)
-
-    if (networkStatus == null) {
-      val networks = networkRepository.networkStatus.value.networks.map { it.networkInfo.type }
-      val reason = "No suitable network for $requestType in $networks"
-      return FailedCall(this, request, reason)
-    }
-
-    val requestCheck =
-      networkingRulesEngine.checkValidRequest(requestType, networkStatus.networkInfo)
-    if (requestCheck is Fail) {
-      val reason = "Unable to use ${networkStatus.networkInfo.type} for $requestType"
-      return FailedCall(this, request, reason)
-    }
-
-    val client = clientForNetwork(networkStatus)
-
-    // Set the network so we don't have to guess later, which
-    // can be problematic
-    request.networkInfo = networkStatus.networkInfo
-    val call = client.newCall(request)
-
-    return StandardCall(this, call)
-  }
-
-  private fun clientForNetwork(networkStatus: NetworkStatus): Call.Factory {
-    return clients.computeIfAbsent(networkStatus.id) {
-      defaultClient
-        .newBuilder()
-        .connectionPool(ConnectionPool())
-        .socketFactory(NetworkSpecificSocketFactory(networkStatus = networkStatus))
-        .build()
-    }
+    return client.newCall(finalRequest)
   }
 }

@@ -47,7 +47,7 @@ public data class RequestTypeHolder(
       }
 
     public fun Request.Builder.requestType(value: RequestType): Request.Builder {
-      return this.tag(RequestTypeHolder::class.java, RequestTypeHolder(requestType = value))
+      return this.tag<RequestTypeHolder>(RequestTypeHolder(requestType = value))
     }
   }
 }

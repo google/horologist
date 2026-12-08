@@ -26,7 +26,9 @@ import com.google.android.horologist.networks.data.DataRequestRepository
 import com.google.android.horologist.networks.data.InMemoryDataRequestRepository
 import com.google.android.horologist.networks.highbandwidth.StandardHighBandwidthNetworkMediator
 import com.google.android.horologist.networks.logging.NetworkStatusLogger
-import com.google.android.horologist.networks.okhttp.NetworkSelectingCallFactory
+import com.google.android.horologist.networks.okhttp.NetworkSelectingInterceptor
+import com.google.android.horologist.networks.okhttp.impl.NetworkLoggingEventListenerFactory
+import com.google.android.horologist.networks.okhttp.impl.RequestVerifyingInterceptor
 import com.google.android.horologist.networks.request.NetworkRequesterImpl
 import com.google.android.horologist.networks.rules.NetworkingRules
 import com.google.android.horologist.networks.rules.NetworkingRulesEngine
@@ -90,15 +92,28 @@ object SampleAppDI {
         networkingRules = networkingRules,
       )
 
-    return NetworkSelectingCallFactory(
-      networkingRulesEngine = networkingRulesEngine,
-      highBandwidthNetworkMediator = highBandwidthRequester,
-      dataRequestRepository = dataRequestRepository,
-      rootClient = okHttpClient,
-      networkRepository = networkRepository,
-      coroutineScope = coroutineScope,
-      logger = networkLogger,
-    )
+    return okHttpClient
+      .newBuilder()
+      .addInterceptor(
+        NetworkSelectingInterceptor(
+          networkingRulesEngine = networkingRulesEngine,
+          highBandwidthNetworkMediator = highBandwidthRequester,
+          networkRepository = networkRepository,
+        )
+      )
+      // Optional: network-level guardrail and logging/byte-accounting event listener
+      .addNetworkInterceptor(
+        RequestVerifyingInterceptor(networkingRulesEngine = networkingRulesEngine)
+      )
+      .eventListenerFactory(
+        NetworkLoggingEventListenerFactory(
+          logger = networkLogger,
+          networkRepository = networkRepository,
+          delegateEventListenerFactory = okHttpClient.eventListenerFactory,
+          dataRequestRepository = dataRequestRepository,
+        )
+      )
+      .build()
   }
 
   fun inject(sampleApplication: SampleApplication) {

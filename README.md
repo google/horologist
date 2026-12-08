@@ -2,17 +2,6 @@
 
 Auto-generated from `main`. Browse inline or compare against PR branches.
 
-> [!WARNING]
-> 1 preview(s) failed to render in the latest update (1 with no prior baseline to retain). See **Render Failures** below.
-
-## Render Failures
-
-The render task completed but no PNG was produced for these previews. Entries with a prior baseline keep their previous image; the rest are absent from the gallery until a successful render lands.
-
-| Preview | Module | Function | Source | Baseline |
-|---------|--------|----------|--------|----------|
-| `sample/com.google.android.horologist.ambient.AmbientAwareActivityKt.WearAppPreview_Devices - Large Round` | sample | `WearAppPreview` | `src/main/java/com/google/android/horologist/ambient/AmbientAwareActivity.kt` | none |
-
 ## ai:sample:wear-gemini
 
 | Preview | Image |
@@ -653,6 +642,7 @@ The render task completed but no PNG was produced for these previews. Entries wi
 
 | Preview | Image |
 |---------|-------|
+| `WearAppPreview` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/sample/WearAppPreview_Devices_Large_Round-15c4e9cc.png" width="150" /> |
 | `AuditMenuScreenPreview` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/sample/AuditMenuScreenPreview_Devices_Large_Round-a9c9a4e3.png" width="150" /> |
 | `AuditMenuScreenPreview` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/sample/AuditMenuScreenPreview_Devices_Small_Round-b40df301.png" width="150" /> |
 | `CardsAuditPreview` | <img src="https://raw.githubusercontent.com/google/horologist/compose-preview/main/renders/sample/CardsAuditPreview_Devices_Large_Round-d08d1861.png" width="150" /> |

@@ -68,16 +68,7 @@ jobs:
       - uses: yschimke/compose-ai-tools/.github/actions/apply@54d000c1f31b1dbf67d175450bfd441e5a875f48 # v2.74.0
         with:
           phase: render
-          # Downgraded from the default `fail` while one preview cannot render
-          # off-device: sample's AmbientAwareActivity WearAppPreview calls
-          # rememberAmbientModeManager(), which needs the Wear Services class
-          # com.google.wear.services.ambient.AmbientComponentState — absent from
-          # the Robolectric runtime classpath, so it throws NoClassDefFoundError
-          # and produces no PNG. Nothing in this repo can render it; `warn` keeps
-          # the other ~500 previews reporting instead of one structural gap
-          # sinking the run. Restore `fail` once that preview is excluded or the
-          # renderer can stub the class.
-          missing-renders: warn
+          missing-renders: fail
           # Must match the `apply` job below. `only` is resolved render-side
           # and travels in the handoff, so the publish workflow does not repeat
           # it — but if the two render paths disagreed, a fork PR and a
@@ -135,13 +126,4 @@ jobs:
           # `render-fork` above, or the two paths would populate different
           # baseline branches.
           only: compose
-          # Downgraded from the default `fail` while one preview cannot render
-          # off-device: sample's AmbientAwareActivity WearAppPreview calls
-          # rememberAmbientModeManager(), which needs the Wear Services class
-          # com.google.wear.services.ambient.AmbientComponentState — absent from
-          # the Robolectric runtime classpath, so it throws NoClassDefFoundError
-          # and produces no PNG. Nothing in this repo can render it; `warn` keeps
-          # the other ~500 previews reporting instead of one structural gap
-          # sinking the run. Restore `fail` once that preview is excluded or the
-          # renderer can stub the class.
-          missing-renders: warn
+          missing-renders: fail

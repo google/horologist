@@ -18,8 +18,16 @@ package com.google.android.horologist.mediasample.data.service.tile
 
 import androidx.wear.protolayout.ActionBuilders
 import androidx.wear.protolayout.ActionBuilders.AndroidActivity
+import androidx.wear.protolayout.ColorBuilders
+import androidx.wear.protolayout.ModifiersBuilders
 import androidx.wear.protolayout.ResourceBuilders.Resources
+import androidx.wear.protolayout.TimelineBuilders
+import androidx.wear.protolayout.material.ChipColors
 import androidx.wear.protolayout.material.Colors
+import androidx.wear.protolayout.material.CompactChip
+import androidx.wear.protolayout.material.Text
+import androidx.wear.protolayout.material.Typography
+import androidx.wear.protolayout.material.layouts.PrimaryLayout
 import androidx.wear.tiles.RequestBuilders.ResourcesRequest
 import androidx.wear.tiles.RequestBuilders.TileRequest
 import androidx.wear.tiles.TileBuilders.Tile
@@ -31,6 +39,7 @@ import com.google.android.horologist.mediasample.R
 import com.google.android.horologist.mediasample.ui.app.MediaActivity
 import com.google.android.horologist.tiles.SuspendingTileService
 import com.google.android.horologist.tiles.images.loadImageResource
+import com.google.android.horologist.tiles.render.PERMANENT_RESOURCES_VERSION
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.flow.first
@@ -59,10 +68,13 @@ class MediaCollectionsTileService : SuspendingTileService() {
   override suspend fun tileRequest(requestParams: TileRequest): Tile {
     val playlists = playlistRepository.getAll().first()
 
-    val firstPlaylist = playlists.first()
-    val firstSong = firstPlaylist.mediaList.first()
+    val firstPlaylist = playlists.firstOrNull()
+    val firstSong = firstPlaylist?.mediaList?.firstOrNull()
+    val lastPlaylist = playlists.lastOrNull()
 
-    val lastPlaylist = playlists.last()
+    if (firstPlaylist == null || firstSong == null || lastPlaylist == null) {
+      return emptyTile(requestParams)
+    }
 
     return renderer.renderTimeline(
       state =
@@ -88,6 +100,39 @@ class MediaCollectionsTileService : SuspendingTileService() {
     )
   }
 
+  private fun emptyTile(requestParams: TileRequest): Tile {
+    val deviceParameters = requestParams.deviceConfiguration
+    val rootLayout =
+      PrimaryLayout.Builder(deviceParameters)
+        .setResponsiveContentInsetEnabled(true)
+        .setContent(
+          Text.Builder(this, getString(R.string.sample_no_playlists))
+            .setTypography(Typography.TYPOGRAPHY_TITLE3)
+            .setColor(ColorBuilders.argb(Colors.DEFAULT.onSurface))
+            .build()
+        )
+        .setPrimaryChipContent(
+          CompactChip.Builder(
+              this,
+              getString(R.string.sample_playlists),
+              ModifiersBuilders.Clickable.Builder().setOnClick(appLauncher()).build(),
+              deviceParameters,
+            )
+            .setChipColors(ChipColors.primaryChipColors(Colors.DEFAULT))
+            .build()
+        )
+        .build()
+
+    return Tile.Builder()
+      .setResourcesVersion(PERMANENT_RESOURCES_VERSION)
+      .setTileTimeline(
+        TimelineBuilders.Timeline.Builder()
+          .addTimelineEntry(TimelineBuilders.TimelineEntry.fromLayoutElement(rootLayout))
+          .build()
+      )
+      .build()
+  }
+
   private fun AndroidActivity.Builder.addStringExtra(key: String, value: String) {
     addKeyToExtraMapping(key, ActionBuilders.AndroidStringExtra.Builder().setValue(value).build())
   }
@@ -111,18 +156,33 @@ class MediaCollectionsTileService : SuspendingTileService() {
   override suspend fun resourcesRequest(requestParams: ResourcesRequest): Resources {
     val playlists = playlistRepository.getAll().first()
 
-    val firstPlaylist = playlists.first()
-    val firstSong = firstPlaylist.mediaList.first()
+    val firstPlaylist = playlists.firstOrNull()
+    val firstSong = firstPlaylist?.mediaList?.firstOrNull()
+    val lastPlaylist = playlists.lastOrNull()
 
-    val lastPlaylist = playlists.last()
-
-    val songResource = imageLoader.loadImageResource(this, firstSong.artworkUri) { size(128) }
-    val albumResource = imageLoader.loadImageResource(this, lastPlaylist.artworkUri) { size(128) }
+    val images = buildMap {
+      if (firstSong != null) {
+        put(
+          firstSong.id,
+          imageLoader.loadImageResource(this@MediaCollectionsTileService, firstSong.artworkUri) {
+            size(128)
+          },
+        )
+      }
+      if (lastPlaylist != null) {
+        put(
+          lastPlaylist.id,
+          imageLoader.loadImageResource(this@MediaCollectionsTileService, lastPlaylist.artworkUri) {
+            size(128)
+          },
+        )
+      }
+    }
 
     return renderer.produceRequestedResources(
       MediaCollectionsTileRenderer.ResourceState(
         com.google.android.horologist.logo.R.drawable.ic_stat_horologist,
-        mapOf(firstSong.id to songResource, lastPlaylist.id to albumResource),
+        images,
       ),
       requestParams,
     )

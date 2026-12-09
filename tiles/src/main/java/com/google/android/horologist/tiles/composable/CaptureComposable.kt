@@ -17,26 +17,25 @@
 package com.google.android.horologist.tiles.composable
 
 import android.app.Application
-import android.app.Dialog
 import android.app.Presentation
+import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.SurfaceTexture
 import android.hardware.display.DisplayManager
 import android.view.Display
 import android.view.Surface
-import android.view.ViewGroup
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
+import android.view.View
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageBitmapConfig
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ComposeViewContext
+import androidx.compose.ui.platform.ExperimentalComposeViewContextApi
+import androidx.compose.ui.platform.createLifecycleAwareWindowRecomposer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntSize
@@ -44,17 +43,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
-import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
-import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Deferred
+import kotlin.coroutines.resume
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
 /** A renderer that renders a composable to a bitmap. */
@@ -68,57 +62,54 @@ public interface ComposableBitmapRenderer {
 }
 
 /**
- * Use a virtual display to capture composable content thats on a display. This is necessary because
- * Compose doesn't yet support offscreen bitmap creation (https://issuetracker.google.com/298037598)
- *
- * Rebecca Frank's implementation https://gist.github.com/riggaroo/0e0072b3e85aa91443659031925fa47c
- *
- * Original source: https://gist.github.com/iamcalledrob/871568679ad58e64959b097d4ef30738
+ * Use a virtual display and [ComposeViewContext] to compose an unattached [ComposeView] and draw it
+ * directly into a [Bitmap]. A virtual display is still required because [ComposeViewContext]
+ * requires a reference [View] that is attached to a window.
  */
 public class ServiceComposableBitmapRenderer(
   private val application: Application,
   private val lifecycleOwner: LifecycleOwner = ProcessLifecycleOwner.get(),
 ) : ComposableBitmapRenderer {
 
+  @OptIn(ExperimentalComposeViewContextApi::class)
   override suspend fun renderComposableToBitmap(
     canvasSize: DpSize,
     config: ImageBitmapConfig?,
     composableContent: @Composable () -> Unit,
   ): ImageBitmap? {
-    val bitmap = useVirtualDisplay { display ->
-      val presentation =
-        Presentation(application, display).apply {
-          window?.decorView?.let { view ->
-            view.setViewTreeLifecycleOwner(lifecycleOwner)
-            view.setViewTreeSavedStateRegistryOwner(EmptySavedStateRegistryOwner())
-          }
-        }
+    return useVirtualDisplay { display ->
+      val presentation = Presentation(application, display)
+      try {
+        presentation.show()
+        val decorView = presentation.window?.decorView ?: return@useVirtualDisplay null
+        decorView.awaitAttached()
 
-      coroutineScope {
+        val recomposer =
+          decorView.createLifecycleAwareWindowRecomposer(lifecycle = lifecycleOwner.lifecycle)
         try {
-          val result =
-            captureComposable(
-              size = canvasSize,
-              presentation = presentation,
-              coroutineScope = this,
-            ) {
-              composableContent()
-            }
+          val composeViewContext =
+            ComposeViewContext(
+              view = decorView,
+              compositionContext = recomposer,
+              lifecycleOwner = lifecycleOwner,
+              savedStateRegistryOwner = EmptySavedStateRegistryOwner(lifecycleOwner),
+            )
 
-          result.await()
+          renderComposableToBitmap(
+            context = presentation.context,
+            composeViewContext = composeViewContext,
+            canvasSize = canvasSize,
+            config = config,
+            composableContent = composableContent,
+          )
         } finally {
-          presentation.dismiss()
+          recomposer.cancel()
         }
+      } finally {
+        presentation.dismiss()
       }
     }
-    return if (config != null && bitmap != null) {
-      bitmap.convert(config)
-    } else {
-      bitmap
-    }
   }
-
-  private fun Size.roundedToIntSize(): IntSize = IntSize(width.toInt(), height.toInt())
 
   private suspend fun <T> useVirtualDisplay(callback: suspend (display: Display) -> T): T? {
     val texture = SurfaceTexture(false)
@@ -149,23 +140,45 @@ public class ServiceComposableBitmapRenderer(
     }
   }
 
-  private inner class EmptySavedStateRegistryOwner : SavedStateRegistryOwner {
+  private suspend fun View.awaitAttached() {
+    if (isAttachedToWindow) return
+    suspendCancellableCoroutine { continuation ->
+      val listener =
+        object : View.OnAttachStateChangeListener {
+          override fun onViewAttachedToWindow(v: View) {
+            v.removeOnAttachStateChangeListener(this)
+            if (continuation.isActive) {
+              continuation.resume(Unit)
+            }
+          }
+
+          override fun onViewDetachedFromWindow(v: View) = Unit
+        }
+      addOnAttachStateChangeListener(listener)
+      continuation.invokeOnCancellation { removeOnAttachStateChangeListener(listener) }
+      if (isAttachedToWindow) {
+        removeOnAttachStateChangeListener(listener)
+        if (continuation.isActive) {
+          continuation.resume(Unit)
+        }
+      }
+    }
+  }
+
+  private class EmptySavedStateRegistryOwner(private val lifecycleOwner: LifecycleOwner) :
+    SavedStateRegistryOwner {
     private val controller =
       SavedStateRegistryController.create(this).apply { performRestore(null) }
-
-    private val lifecycleOwner: LifecycleOwner = this@ServiceComposableBitmapRenderer.lifecycleOwner
 
     override val lifecycle: Lifecycle
       get() =
         object : Lifecycle() {
-          @Suppress("UNNECESSARY_SAFE_CALL")
           override fun addObserver(observer: LifecycleObserver) {
-            lifecycleOwner?.lifecycle?.addObserver(observer)
+            lifecycleOwner.lifecycle.addObserver(observer)
           }
 
-          @Suppress("UNNECESSARY_SAFE_CALL")
           override fun removeObserver(observer: LifecycleObserver) {
-            lifecycleOwner?.lifecycle?.removeObserver(observer)
+            lifecycleOwner.lifecycle.removeObserver(observer)
           }
 
           override val currentState = State.INITIALIZED
@@ -174,65 +187,45 @@ public class ServiceComposableBitmapRenderer(
     override val savedStateRegistry: SavedStateRegistry
       get() = controller.savedStateRegistry
   }
+}
 
-  /**
-   * Captures composable content, by default using a hidden window on the default display.
-   *
-   * Be sure to invoke capture() within the composable content (e.g. in a LaunchedEffect) to perform
-   * the capture. This gives some level of control over when the capture occurs, so it's possible to
-   * wait for async resources
-   */
-  private fun captureComposable(
-    size: DpSize,
-    presentation: Dialog,
-    coroutineScope: CoroutineScope,
-    content: @Composable () -> Unit,
-  ): Deferred<ImageBitmap> {
-    val density = Density(presentation.context)
+@OptIn(ExperimentalComposeViewContextApi::class)
+internal fun renderComposableToBitmap(
+  context: Context,
+  composeViewContext: ComposeViewContext,
+  canvasSize: DpSize,
+  config: ImageBitmapConfig? = ImageBitmapConfig.Rgb565,
+  composableContent: @Composable () -> Unit,
+): ImageBitmap {
+  val density = Density(context)
+  val intSize = with(density) { canvasSize.toSize().roundedToIntSize() }
+  require(intSize.width > 0 && intSize.height > 0) { "pixel size must not have zero dimension" }
 
-    val composeView =
-      ComposeView(presentation.context).apply {
-        val intSize = with(density) { size.toSize().roundedToIntSize() }
-        require(intSize.width > 0 && intSize.height > 0) {
-          "pixel size must not have zero dimension"
-        }
+  val composeView = ComposeView(context)
+  try {
+    composeView.setContent(composableContent)
+    composeView.createComposition(composeViewContext)
 
-        layoutParams = ViewGroup.LayoutParams(intSize.width, intSize.height)
-      }
+    val widthSpec = View.MeasureSpec.makeMeasureSpec(intSize.width, View.MeasureSpec.EXACTLY)
+    val heightSpec = View.MeasureSpec.makeMeasureSpec(intSize.height, View.MeasureSpec.EXACTLY)
+    composeView.measure(widthSpec, heightSpec)
+    composeView.layout(0, 0, intSize.width, intSize.height)
 
-    presentation.setContentView(composeView, composeView.layoutParams)
-    presentation.show()
+    val bitmap = Bitmap.createBitmap(intSize.width, intSize.height, Bitmap.Config.ARGB_8888)
+    composeView.draw(Canvas(bitmap))
 
-    val result = CompletableDeferred<ImageBitmap>()
-    composeView.setContent {
-      InnerComposable(
-        coroutineScope = coroutineScope,
-        content = content,
-        onResult = { result.complete(it) },
-      )
+    val imageBitmap = bitmap.asImageBitmap()
+    return if (config != null && config != ImageBitmapConfig.Argb8888) {
+      imageBitmap.convert(config)
+    } else {
+      imageBitmap
     }
-
-    return result
-  }
-
-  @Composable
-  private fun InnerComposable(
-    coroutineScope: CoroutineScope,
-    content: @Composable () -> Unit,
-    onResult: (ImageBitmap) -> Unit,
-  ) {
-    val graphicsLayer = rememberGraphicsLayer()
-    Box(
-      modifier =
-        Modifier.fillMaxSize().drawWithContent {
-          graphicsLayer.record { this@drawWithContent.drawContent() }
-          coroutineScope.launch { onResult(graphicsLayer.toImageBitmap()) }
-        }
-    ) {
-      content()
-    }
+  } finally {
+    composeView.disposeComposition()
   }
 }
+
+private fun Size.roundedToIntSize(): IntSize = IntSize(width.toInt(), height.toInt())
 
 internal fun ImageBitmapConfig.toBitmapConfig(): Bitmap.Config {
   return if (this == ImageBitmapConfig.Argb8888) {

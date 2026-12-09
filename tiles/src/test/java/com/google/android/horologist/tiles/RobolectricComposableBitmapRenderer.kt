@@ -16,27 +16,21 @@
 
 package com.google.android.horologist.tiles
 
-import android.os.Looper.getMainLooper
 import android.view.View
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageBitmapConfig
-import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.ComposeViewContext
+import androidx.compose.ui.platform.ExperimentalComposeViewContextApi
+import androidx.compose.ui.platform.createLifecycleAwareWindowRecomposer
 import androidx.compose.ui.unit.DpSize
-import androidx.concurrent.futures.await
 import androidx.test.core.app.ActivityScenario
-import androidx.test.core.view.captureToBitmapAsync
 import com.google.android.horologist.tiles.composable.ComposableBitmapRenderer
-import com.google.android.horologist.tiles.composable.convert
-import org.robolectric.Shadows.shadowOf
-import org.robolectric.shadows.ShadowLooper
+import com.google.android.horologist.tiles.composable.renderComposableToBitmap
 
-class RobolectricComposableBitmapRenderer() : ComposableBitmapRenderer {
+class RobolectricComposableBitmapRenderer : ComposableBitmapRenderer {
+  @OptIn(ExperimentalComposeViewContextApi::class)
   override suspend fun renderComposableToBitmap(
     canvasSize: DpSize,
     config: ImageBitmapConfig?,
@@ -44,22 +38,34 @@ class RobolectricComposableBitmapRenderer() : ComposableBitmapRenderer {
   ): ImageBitmap {
     val scenario = ActivityScenario.launch(ComponentActivity::class.java)
 
-    scenario.use {
-      lateinit var content: View
-      scenario.onActivity({ activity ->
-        activity.setContent { Box(modifier = Modifier.size(canvasSize)) { composableContent() } }
-        content = activity.findViewById(android.R.id.content)
-      })
-
-      shadowOf(getMainLooper()).idle()
-      ShadowLooper.idleMainLooper()
-
-      val rawBitmap = content.captureToBitmapAsync().await().asImageBitmap()
-      return if (config != null) {
-        rawBitmap.convert(config)
-      } else {
-        rawBitmap
+    return scenario.use {
+      lateinit var bitmap: ImageBitmap
+      scenario.onActivity { activity ->
+        val contentView = activity.findViewById<View>(android.R.id.content)
+        val recomposer =
+          contentView.createLifecycleAwareWindowRecomposer(lifecycle = activity.lifecycle)
+        try {
+          val composeViewContext =
+            ComposeViewContext(
+              view = contentView,
+              compositionContext = recomposer,
+              lifecycleOwner = activity,
+              savedStateRegistryOwner = activity,
+              viewModelStoreOwner = activity,
+            )
+          bitmap =
+            renderComposableToBitmap(
+              context = activity,
+              composeViewContext = composeViewContext,
+              canvasSize = canvasSize,
+              config = config,
+              composableContent = composableContent,
+            )
+        } finally {
+          recomposer.cancel()
+        }
       }
+      bitmap
     }
   }
 }

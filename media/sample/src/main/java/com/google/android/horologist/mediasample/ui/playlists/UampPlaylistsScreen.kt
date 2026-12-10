@@ -24,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.material3.AlertDialog
+import androidx.wear.compose.material3.AlertDialogDefaults
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
@@ -74,12 +75,14 @@ fun UampPlaylistsScreen(
           style = MaterialTheme.typography.titleSmall,
         )
       },
-      icon = {
-        Icon(
-          imageVector = Icons.Default.Close,
-          contentDescription =
-            stringResource(id = R.string.playlists_failed_dialog_cancel_button_content_description),
-        )
+      edgeButton = {
+        AlertDialogDefaults.EdgeButton(onClick = onErrorDialogCancelClick) {
+          Icon(
+            imageVector = Icons.Default.Close,
+            contentDescription =
+              stringResource(id = R.string.playlists_failed_dialog_cancel_button_content_description),
+          )
+        }
       },
     )
   }

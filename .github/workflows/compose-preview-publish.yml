@@ -117,7 +117,7 @@ jobs:
         if: steps.handoff.outcome == 'success'
         run: echo "number=$(cat _compose_preview_handoff/_pr_number)" >> "$GITHUB_OUTPUT"
 
-      - uses: yschimke/compose-ai-tools/.github/actions/apply@e48b025f54203f9d9f7de57661d60d8223c21151 # v2.107.2
+      - uses: yschimke/compose-ai-tools/.github/actions/apply@1f55ee77ef319cb39e6a4ae10082d4d047091aab # v2.109.2
         if: steps.pr.outputs.number != ''
         with:
           phase: publish

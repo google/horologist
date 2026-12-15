@@ -227,8 +227,10 @@ private fun rememberHapticChannel() = remember {
   Channel<RotaryHapticsType>(capacity = 2, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 }
 
+@Deprecated("Replaced by wear compose")
+@ExperimentalHorologistApi
 @Composable
-internal fun rememberDefaultRotaryHapticFeedback(): RotaryHapticFeedback =
+public fun rememberDefaultRotaryHapticFeedback(): RotaryHapticFeedback =
   LocalView.current.let { view -> remember { findDeviceSpecificHapticFeedback(view) } }
 
 internal fun findDeviceSpecificHapticFeedback(view: View): RotaryHapticFeedback =

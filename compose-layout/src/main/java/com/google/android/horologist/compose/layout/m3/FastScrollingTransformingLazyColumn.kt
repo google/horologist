@@ -18,6 +18,7 @@ package com.google.android.horologist.compose.layout.m3
 
 import android.view.ViewConfiguration
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.fadeIn
@@ -42,6 +43,8 @@ import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -51,7 +54,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -78,7 +80,6 @@ import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.yield
 
@@ -88,7 +89,7 @@ import kotlinx.coroutines.yield
  * the list will begin scrolling directly to each section header instead of scrolling through each
  *
  * @param state The scroll state of the list.
- * @param headers The headers within the list, which includes the content of the header and the
+ * @param headerState The headers within the list, which includes the content of the header and the
  *   index. This is used by the FastScrollingTransformingLazyColumn to display a header over the
  *   given information and snap to the speicified header.
  * @property modifier The modifier(s) to apply to the list.
@@ -103,12 +104,13 @@ import kotlinx.coroutines.yield
 @Composable
 public fun FastScrollingTransformingLazyColumn(
   state: TransformingLazyColumnState,
-  headers: SnapshotStateList<HeaderInfo>,
+  headerState: HeaderState,
   modifier: Modifier = Modifier,
   sectionIndicatorTopPadding: Dp = 0.dp,
   contentPadding: PaddingValues = PaddingValues(),
   content: TransformingLazyColumnScope.() -> Unit,
 ) {
+  val headers = headerState.headers
   val haptics = LocalHapticFeedback.current
   val density = LocalDensity.current
   val screenHeight = LocalWindowInfo.current.containerSize.height
@@ -295,6 +297,36 @@ public fun FastScrollingTransformingLazyColumn(
         }
       }
 
+    val dynamicSectionIndicatorTopPadding =
+      remember(state, currentSectionIndex, headers, density, sectionIndicatorTopPadding) {
+        derivedStateOf {
+          val headerInfo = headers.getOrNull(currentSectionIndex)
+          if (headerInfo != null && !state.canScrollForward) {
+            val visibleItem = state.layoutInfo.visibleItems.find { it.index == headerInfo.index }
+            if (visibleItem != null) {
+              val actualCenterPx = visibleItem.offset + visibleItem.transformedHeight / 2
+              with(density) {
+                val actualCenterDp = actualCenterPx.toDp()
+                val calculatedTop =
+                  actualCenterDp -
+                    (Constants.REMAINING_LETTER_HEIGHT + Constants.SECTION_INDICATOR_TOP_PADDING)
+                maxOf(sectionIndicatorTopPadding, calculatedTop)
+              }
+            } else {
+              sectionIndicatorTopPadding
+            }
+          } else {
+            sectionIndicatorTopPadding
+          }
+        }
+      }
+
+    val animatedSectionIndicatorTopPadding by
+      animateDpAsState(
+        targetValue = dynamicSectionIndicatorTopPadding.value,
+        label = "SectionIndicatorTopPadding",
+      )
+
     TransformingLazyColumn(
       state = state,
       flingBehavior = flingBehavior,
@@ -309,20 +341,14 @@ public fun FastScrollingTransformingLazyColumn(
       isSkimmingProvider = { isSkimming },
       indicatorStateProvider = { indicatorState },
       headerProvider = { headers.getOrNull(currentSectionIndex) },
-      sectionIndicatorTopPadding = sectionIndicatorTopPadding,
+      sectionIndicatorTopPadding = animatedSectionIndicatorTopPadding,
     )
 
-    LaunchedEffect(key1 = Unit) {
-      val visibleItemFlow = snapshotFlow { state.layoutInfo.visibleItems.firstOrNull()?.index ?: 0 }
-      val headersFlow = snapshotFlow { headers.toList() }
-
-      visibleItemFlow
-        .combine(headersFlow) { visibleItemIndex, currentHeaders ->
-          Pair(visibleItemIndex, currentHeaders)
-        }
-        .collect { (visibleItemIndex, currentHeaders) ->
-          if (!isSkimming && currentHeaders.isNotEmpty()) {
-            val searchResult = currentHeaders.binarySearchBy(visibleItemIndex) { it.index }
+    LaunchedEffect(headers) {
+      snapshotFlow { state.layoutInfo.visibleItems.firstOrNull()?.index ?: 0 }
+        .collect { visibleItemIndex ->
+          if (!isSkimming && headers.isNotEmpty()) {
+            val searchResult = headers.binarySearchBy(visibleItemIndex) { it.index }
             val sectionIndex =
               if (searchResult >= 0) {
                 // Exact match found
@@ -332,7 +358,7 @@ public fun FastScrollingTransformingLazyColumn(
                 // binarySearchBy returns (-insertion point - 1).
                 // The section index is the item before the insertion point.
                 val insertionPoint = -searchResult - 1
-                (insertionPoint - 1).coerceIn(0, currentHeaders.size - 1)
+                (insertionPoint - 1).coerceIn(0, headers.size - 1)
               }
             setCurrentSectionIndex(sectionIndex)
           }
@@ -429,6 +455,15 @@ private fun SectionIndicator(
     }
   }
 }
+
+/**
+ * Class for storing the state of the header used for the FastScrollingTransformingLazyColumn. This
+ * is used to properly display and snap to the specified header during fast scrolling.
+ *
+ * @property headers The list of HeaderInfo objects to be used for the
+ *   FastScrollingTransformingLazyColumn.
+ */
+@Stable public data class HeaderState(val headers: List<HeaderInfo>)
 
 /**
  * Class for storing the index and value of a header used for the

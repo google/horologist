@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -43,6 +42,7 @@ import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import com.google.android.horologist.compose.layout.m3.FastScrollingTransformingLazyColumn
 import com.google.android.horologist.compose.layout.m3.HeaderInfo
+import com.google.android.horologist.compose.layout.m3.HeaderState
 import com.google.android.horologist.screenshots.rng.WearDevice
 import com.google.android.horologist.screenshots.rng.WearScreenshotTest
 import org.junit.Test
@@ -154,19 +154,19 @@ class FastScrollingTransformingLazyColumnTest(override val device: WearDevice) :
         ) { contentPadding ->
           val transformationSpec = rememberTransformationSpec()
 
-          val headers = remember {
+          val headerState = remember {
             val letterIndexes =
               tlcContent
                 .mapIndexed { index, item -> HeaderInfo(index, item.content.take(1)) }
                 .distinctBy { it.value }
-            letterIndexes.toMutableStateList()
+            HeaderState(letterIndexes)
           }
 
           FastScrollingTransformingLazyColumn(
             state = columnState,
             contentPadding = contentPadding,
             modifier = Modifier.fillMaxSize().testTag(TLC),
-            headers = headers,
+            headerState = headerState,
           ) {
             items(tlcContent) { item ->
               if (item is Header) {

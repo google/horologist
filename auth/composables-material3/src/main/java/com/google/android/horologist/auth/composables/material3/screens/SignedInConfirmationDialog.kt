@@ -28,12 +28,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,11 +49,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material3.ConfirmationDialogDefaults
 import androidx.wear.compose.material3.Dialog
+import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import com.google.android.horologist.auth.composables.material3.R
 import com.google.android.horologist.auth.composables.material3.models.AccountUiModel
-import com.google.android.horologist.compose.layout.ScreenScaffold
 import com.google.android.horologist.images.base.paintable.ImageVectorPaintable.Companion.asPaintable
 import com.google.android.horologist.images.base.paintable.Paintable
 import kotlinx.coroutines.delay
@@ -77,6 +78,7 @@ public fun SignedInConfirmationDialog(
   durationMillis: Long = ConfirmationDialogDefaults.DurationMillis,
 ) {
   var showConfirmation by remember { mutableStateOf(true) }
+  val currentOnDismissOrTimeout by rememberUpdatedState(onDismissOrTimeout)
 
   val a11yDurationMillis =
     LocalAccessibilityManager.current?.calculateRecommendedTimeoutMillis(
@@ -88,20 +90,24 @@ public fun SignedInConfirmationDialog(
   LaunchedEffect(showConfirmation, a11yDurationMillis) {
     if (showConfirmation) {
       delay(a11yDurationMillis)
-      showConfirmation = false
-      onDismissOrTimeout()
+      if (showConfirmation) {
+        showConfirmation = false
+        currentOnDismissOrTimeout()
+      }
     }
   }
   Dialog(
     visible = showConfirmation,
     onDismissRequest = {
-      showConfirmation = false
-      onDismissOrTimeout()
+      if (showConfirmation) {
+        showConfirmation = false
+        currentOnDismissOrTimeout()
+      }
     },
     modifier = modifier,
   ) {
     SignedInConfirmationDialogContent(
-      modifier = modifier,
+      modifier = Modifier,
       name = name,
       email = email,
       avatar = avatar,

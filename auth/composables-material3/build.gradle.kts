@@ -82,7 +82,6 @@ dependencies {
   implementation(libs.compose.foundation.foundation.layout)
   implementation(libs.compose.material.iconscore)
   implementation(libs.compose.material.iconsext)
-  implementation(libs.compose.material3)
   implementation(libs.compose.ui.graphics)
   implementation(libs.androidx.graphics.shapes)
   implementation(libs.compose.ui.text)

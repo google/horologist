@@ -17,8 +17,10 @@
 package com.google.android.horologist.auth.ui.material3.common.screens.prompt
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -26,11 +28,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.wear.compose.foundation.lazy.ScalingLazyListScope
 import androidx.wear.compose.material3.AlertDialogContent
 import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import com.google.android.horologist.auth.composables.material3.R
 import com.google.android.horologist.auth.composables.material3.models.AccountUiModel
 import com.google.android.horologist.auth.composables.material3.screens.SignInPlaceholderScreen
-import com.google.android.horologist.compose.layout.ScreenScaffold
 
 /**
  * A screen to prompt users to sign in.
@@ -84,6 +86,8 @@ public fun SignInPromptScreen(
   loadingContent: @Composable () -> Unit = { SignInPlaceholderScreen(modifier = modifier) },
   content: ScalingLazyListScope.() -> Unit,
 ) {
+  val currentOnAlreadySignedIn by rememberUpdatedState(onAlreadySignedIn)
+
   ScreenScaffold(timeText = {}) {
     when (state) {
       SignInPromptScreenState.Idle -> {
@@ -99,7 +103,7 @@ public fun SignInPromptScreen(
       is SignInPromptScreenState.SignedIn -> {
         SignInPlaceholderScreen(modifier = modifier)
 
-        onAlreadySignedIn(state.account)
+        LaunchedEffect(state) { currentOnAlreadySignedIn(state.account) }
       }
 
       SignInPromptScreenState.SignedOut -> {

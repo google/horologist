@@ -18,6 +18,7 @@ package com.google.android.horologist.images.coil
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -120,6 +121,8 @@ public class FakeImageLoader(private val imageFn: suspend (ImageRequest) -> Imag
     public fun dataAsResourceId(data: Any?): Int? {
       return if (data is Int) {
         data
+      } else if (data is Uri && data.toString().startsWith(TestUriPrefix)) {
+        data.toString().substring(TestUriPrefix.length).toInt()
       } else if (data is String && data.startsWith(TestUriPrefix)) {
         data.substring(TestUriPrefix.length).toInt()
       } else {

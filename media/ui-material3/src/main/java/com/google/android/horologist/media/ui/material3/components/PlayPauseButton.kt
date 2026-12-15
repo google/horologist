@@ -200,10 +200,10 @@ public fun PlayPauseButtonContent(
 }
 
 /** Defaults object for [PlayPauseButton]. */
-internal object PlayPauseButtonDefaults {
+public object PlayPauseButtonDefaults {
 
   /** Creates a RoundedRectangle with given width and height. */
-  fun pillPolygon(width: Float, height: Float) =
+  public fun pillPolygon(width: Float, height: Float): RoundedPolygon =
     RoundedPolygon(
       vertices =
         floatArrayOf(
@@ -233,7 +233,7 @@ internal object PlayPauseButtonDefaults {
    * Creates a 10-vertex star shape (scallop) having rounded corners with given size. This will be
    * used for the outer shape in [AnimatedPlayPauseProgressButton].
    */
-  fun outerScallopPolygon(density: Density, size: Dp): RoundedPolygon {
+  public fun outerScallopPolygon(density: Density, size: Dp): RoundedPolygon {
     with(density) {
       val cornerRadius = 12.dp.toPx()
       return RoundedPolygon.pillStar(
@@ -250,7 +250,7 @@ internal object PlayPauseButtonDefaults {
    * Creates a 10-vertex star shape (scallop) having rounded corners with given size. This will be
    * used for the inner shape in [AnimatedPlayPauseProgressButton].
    */
-  fun innerScallopPolygon(density: Density, size: Dp): RoundedPolygon {
+  public fun innerScallopPolygon(density: Density, size: Dp): RoundedPolygon {
     with(density) {
       val cornerRadius = 8.dp.toPx()
       return RoundedPolygon.pillStar(

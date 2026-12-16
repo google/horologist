@@ -78,6 +78,13 @@ package com.google.android.horologist.media.ui.material3.components {
     method @KotlinOnly @androidx.compose.runtime.Composable public static void MediaInfoDisplay(com.google.android.horologist.media.ui.state.model.MediaUiModel? media, boolean loading, optional androidx.compose.ui.Modifier modifier);
   }
 
+  public final class PlayPauseButtonDefaults {
+    method @KotlinOnly public androidx.graphics.shapes.RoundedPolygon innerScallopPolygon(androidx.compose.ui.unit.Density density, androidx.compose.ui.unit.Dp size);
+    method @KotlinOnly public androidx.graphics.shapes.RoundedPolygon outerScallopPolygon(androidx.compose.ui.unit.Density density, androidx.compose.ui.unit.Dp size);
+    method public androidx.graphics.shapes.RoundedPolygon pillPolygon(float width, float height);
+    field public static final com.google.android.horologist.media.ui.material3.components.PlayPauseButtonDefaults INSTANCE;
+  }
+
   public final class PlayPauseButtonKt {
     method @KotlinOnly @androidx.compose.runtime.Composable public static void PlayPauseButton(kotlin.jvm.functions.Function0<kotlin.Unit> onPlayClick, kotlin.jvm.functions.Function0<kotlin.Unit> onPauseClick, boolean playing, optional androidx.compose.ui.Modifier modifier, optional androidx.wear.compose.material3.ColorScheme colorScheme, optional boolean enabled, optional androidx.compose.foundation.interaction.MutableInteractionSource? interactionSource, optional androidx.wear.compose.material3.IconButtonColors colors, optional androidx.compose.ui.unit.Dp iconSize, optional kotlin.jvm.functions.Function0<kotlin.Unit> content, optional kotlin.jvm.functions.Function0<kotlin.Unit> progress);
     method @KotlinOnly @androidx.compose.runtime.Composable public static void PlayPauseButtonContent(boolean playing, optional androidx.compose.ui.Modifier modifier, optional androidx.compose.ui.unit.Dp iconSize);
@@ -428,12 +435,19 @@ package com.google.android.horologist.media.ui.material3.navigation {
   }
 
   public final class MediaNavController {
+    method public void navigateToCollection(androidx.navigation.NavController, String collectionId, String collectionName);
     method public <T extends com.google.android.horologist.media.ui.material3.navigation.MediaRoute> void navigateToCollection(androidx.navigation3.runtime.NavBackStack<T>, String collectionId, String collectionName);
+    method public void navigateToCollections(androidx.navigation.NavController);
     method public <T extends com.google.android.horologist.media.ui.material3.navigation.MediaRoute> void navigateToCollections(androidx.navigation3.runtime.NavBackStack<T>);
+    method public void navigateToLibrary(androidx.navigation.NavController);
     method public <T extends com.google.android.horologist.media.ui.material3.navigation.MediaRoute> void navigateToLibrary(androidx.navigation3.runtime.NavBackStack<T>);
+    method public void navigateToMediaItem(androidx.navigation.NavController, String mediaItemId, String? collectionId);
     method public <T extends com.google.android.horologist.media.ui.material3.navigation.MediaRoute> void navigateToMediaItem(androidx.navigation3.runtime.NavBackStack<T>, String mediaItemId, String? collectionId);
+    method public void navigateToPlayer(androidx.navigation.NavController);
     method public <T extends com.google.android.horologist.media.ui.material3.navigation.MediaRoute> void navigateToPlayer(androidx.navigation3.runtime.NavBackStack<T>);
+    method public void navigateToSettings(androidx.navigation.NavController);
     method public <T extends com.google.android.horologist.media.ui.material3.navigation.MediaRoute> void navigateToSettings(androidx.navigation3.runtime.NavBackStack<T>);
+    method public void navigateToVolume(androidx.navigation.NavController);
     method public <T extends com.google.android.horologist.media.ui.material3.navigation.MediaRoute> void navigateToVolume(androidx.navigation3.runtime.NavBackStack<T>);
     field public static final com.google.android.horologist.media.ui.material3.navigation.MediaNavController INSTANCE;
   }
@@ -723,6 +737,14 @@ package com.google.android.horologist.media.ui.material3.screens.playlists {
 
   public static final class PlaylistsScreenState.Loading extends com.google.android.horologist.media.ui.material3.screens.playlists.PlaylistsScreenState {
     field public static final com.google.android.horologist.media.ui.material3.screens.playlists.PlaylistsScreenState.Loading INSTANCE;
+  }
+
+}
+
+package com.google.android.horologist.media.ui.material3.util {
+
+  public final class AnimationSpecUtilsKt {
+    method public static <T> androidx.compose.animation.core.FiniteAnimationSpec<T> faster(androidx.compose.animation.core.FiniteAnimationSpec<T>, @FloatRange(from=0.0) float speedupPct);
   }
 
 }

@@ -37,7 +37,7 @@ import androidx.compose.runtime.withFrameMillis
  * @param speedupPct How much to speed up the animation, as a percentage of the current speed. 0f
  *   being no change, 100f being double, speed and so on.
  */
-internal fun <T> FiniteAnimationSpec<T>.faster(
+public fun <T> FiniteAnimationSpec<T>.faster(
   @FloatRange(from = 0.0) speedupPct: Float
 ): FiniteAnimationSpec<T> {
   require(speedupPct >= 0f) { "speedupPct has to be positive. Was: $speedupPct" }

@@ -26,6 +26,7 @@ package com.google.android.horologist.remotecompose.lottie
 
 import androidx.compose.remote.creation.compose.layout.RemoteCanvas
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
+import androidx.compose.remote.creation.compose.modifier.RemoteModifier
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.runtime.Composable
 import com.google.android.horologist.remotecompose.lottie.renderer.properties.floatId
@@ -34,12 +35,12 @@ import com.google.android.horologist.remotecompose.lottie.renderer.properties.fl
 @Composable
 @RemoteComposable
 internal fun DeclarePlaybackState(frame: RemoteFloat) {
-  RemoteCanvas {
+  RemoteCanvas(modifier = RemoteModifier) {
     val canvas = remoteCanvas
     canvas.recordRenderingOp {
-      document.beginGlobal()
+      canvas.document.beginGlobal()
       frame.floatId(remoteComposeCreationState)
-      document.endGlobal()
+      canvas.document.endGlobal()
     }
   }
 }

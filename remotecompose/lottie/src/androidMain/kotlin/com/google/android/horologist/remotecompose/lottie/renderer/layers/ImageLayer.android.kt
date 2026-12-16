@@ -20,7 +20,6 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import android.util.Base64
 import androidx.compose.remote.creation.compose.state.RemoteImageBitmap
-import androidx.compose.remote.creation.compose.state.rb
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.asImageBitmap
@@ -69,7 +68,7 @@ internal fun decodeImageAsset(asset: ImageAsset, context: Context? = null): Deco
       val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
       if (bitmap != null) {
         return DecodedImage(
-          bitmap = bitmap.asImageBitmap().rb,
+          bitmap = RemoteImageBitmap(bitmap.asImageBitmap()),
           nativeWidth = bitmap.width.toFloat(),
           nativeHeight = bitmap.height.toFloat(),
         )
@@ -99,7 +98,7 @@ internal fun decodeImageAsset(asset: ImageAsset, context: Context? = null): Deco
         val bitmap = BitmapFactory.decodeStream(stream)
         if (bitmap != null) {
           return DecodedImage(
-            bitmap = bitmap.asImageBitmap().rb,
+            bitmap = RemoteImageBitmap(bitmap.asImageBitmap()),
             nativeWidth = bitmap.width.toFloat(),
             nativeHeight = bitmap.height.toFloat(),
           )
@@ -111,7 +110,7 @@ internal fun decodeImageAsset(asset: ImageAsset, context: Context? = null): Deco
       val bitmap = BitmapFactory.decodeFile(fullPath)
       if (bitmap != null) {
         return DecodedImage(
-          bitmap = bitmap.asImageBitmap().rb,
+          bitmap = RemoteImageBitmap(bitmap.asImageBitmap()),
           nativeWidth = bitmap.width.toFloat(),
           nativeHeight = bitmap.height.toFloat(),
         )

@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "c7b9d5246de4a14be1e03a201d8e9ff878419ff5",
+    "generatedFrom": "df25ec10c3865d7b6ad18c2da15b04c8cee2ac9e",
     "previews": {
         "ai:sample:wear-gemini/com.google.android.horologist.ai.sample.wear.gemini.activity.WearAppKt.DefaultPreview_Devices - Small Round": {
             "path": "renders/ai:sample:wear-gemini/DefaultPreview_Devices_Small_Round-1732729b.png",
@@ -2018,6 +2018,13 @@
             "path": "renders/auth:ui-material3/SignInPromptScreenPreviewCustomLoading_Devices_Small_Round-2c1a05ae.png",
             "versions": [
                 {
+                    "blob": "ab36bd098ba73f63f3081496e93f064a09f86329",
+                    "commit": "df25ec10c3865d7b6ad18c2da15b04c8cee2ac9e",
+                    "date": "2026-12-16T09:20:54Z",
+                    "sourceSha": "1f63f5ca",
+                    "commits": 1
+                },
+                {
                     "blob": "879b1d7c4107241e2492fbc59c70ae732c36e50f",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
                     "date": "2026-11-20T10:40:19Z",
@@ -2039,13 +2046,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 1
         },
         "auth:ui-material3/com.google.android.horologist.auth.ui.material3.screens.SignInPromptScreenPreviewKt.SignInPromptScreenPreviewLoading_Devices - Large Round": {
             "path": "renders/auth:ui-material3/SignInPromptScreenPreviewLoading_Devices_Large_Round-7129f1de.png",
             "versions": [
+                {
+                    "blob": "1a862a485363ec65845b43aa2a5f7ee698ab3531",
+                    "commit": "df25ec10c3865d7b6ad18c2da15b04c8cee2ac9e",
+                    "date": "2026-12-16T09:20:54Z",
+                    "sourceSha": "1f63f5ca",
+                    "commits": 1
+                },
                 {
                     "blob": "fd49fb23ca309767f536f5d8df20342fccc450d3",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -2068,13 +2082,20 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 1
         },
         "auth:ui-material3/com.google.android.horologist.auth.ui.material3.screens.SignInPromptScreenPreviewKt.SignInPromptScreenPreviewLoading_Devices - Small Round": {
             "path": "renders/auth:ui-material3/SignInPromptScreenPreviewLoading_Devices_Small_Round-fefdc81d.png",
             "versions": [
+                {
+                    "blob": "93865c14ec887b97deee924542ae145d16523efe",
+                    "commit": "df25ec10c3865d7b6ad18c2da15b04c8cee2ac9e",
+                    "date": "2026-12-16T09:20:54Z",
+                    "sourceSha": "1f63f5ca",
+                    "commits": 1
+                },
                 {
                     "blob": "75b735e54e6b01ac55dd27afd1082728ff8417da",
                     "commit": "a6be3d1d526cdd5ccd2665cd092a9d5de6619640",
@@ -2097,7 +2118,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 3,
+            "observations": 4,
             "unstable": false,
             "flapCount": 1
         },
@@ -16416,6 +16437,13 @@
             "path": "renders/sample/AnimatedAllStylesComparisonPreview_All_4_Animation_Styles_Comparison-6e297f54.gif",
             "versions": [
                 {
+                    "blob": "5b0d8967f01c59ae6513d00fb53c51df433e02f0",
+                    "commit": "df25ec10c3865d7b6ad18c2da15b04c8cee2ac9e",
+                    "date": "2026-12-16T09:20:54Z",
+                    "sourceSha": "1f63f5ca",
+                    "commits": 1
+                },
+                {
                     "blob": "d3a302045abee16ffd323c1eb8f0be6d378de494",
                     "commit": "c7b9d5246de4a14be1e03a201d8e9ff878419ff5",
                     "date": "2026-12-16T09:11:10Z",
@@ -16451,7 +16479,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 5,
+            "observations": 6,
             "unstable": false,
             "flapCount": 0
         },

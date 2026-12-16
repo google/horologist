@@ -80,7 +80,9 @@ fun UampPlaylistsScreen(
           Icon(
             imageVector = Icons.Default.Close,
             contentDescription =
-              stringResource(id = R.string.playlists_failed_dialog_cancel_button_content_description),
+              stringResource(
+                id = R.string.playlists_failed_dialog_cancel_button_content_description
+              ),
           )
         }
       },

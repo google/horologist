@@ -232,6 +232,7 @@ public object ScalingLazyColumnDefaults {
     Dialog(Padding14Pct, Padding20Pct),
     Unspecified(0f, 0f);
 
+    @SuppressWarnings("ImmutableEnum")
     @Composable
     override fun topPadding(horizontalPercent: Float): Dp {
       val configuration = LocalConfiguration.current
@@ -250,6 +251,7 @@ public object ScalingLazyColumnDefaults {
         .ceilPx()
     }
 
+    @SuppressWarnings("ImmutableEnum")
     @Composable
     override fun bottomPadding(horizontalPercent: Float): Dp {
       val configuration = LocalConfiguration.current

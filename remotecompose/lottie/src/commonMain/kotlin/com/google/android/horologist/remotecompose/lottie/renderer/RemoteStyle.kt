@@ -195,7 +195,10 @@ internal data class RemoteDash(val intervals: List<RemoteFloat>, val phase: Remo
   "INVISIBLE_REFERENCE",
   "INVISIBLE_MEMBER", // CanvasOperationBuffer, RemoteCanvas.buffer, RemoteCanvas.recordRenderingOp
 )
-internal fun RemoteCanvas.applyStrokeDetails(style: RemoteStyle?) {
+internal fun RemoteCanvas.applyStrokeDetails(
+  style: RemoteStyle?,
+  clearPathEffect: Boolean = false,
+) {
   val dash = style?.dashPattern
   val miter = style?.miterLimit ?: 4f.rf
   val creationState = drawScope.remoteComposeCreationState
@@ -204,16 +207,21 @@ internal fun RemoteCanvas.applyStrokeDetails(style: RemoteStyle?) {
     // RemotePaint does not expose miter limits. Serialize the live value explicitly,
     // including a reset for other styles so nested/repeated content cannot inherit it.
     bundle.setStrokeMiter(miter.floatId(creationState))
-    bundle.setPathEffect(
-      dash?.let {
-        PaintPathEffects.encode(
-          PaintPathEffects.Dash(
-            it.phase.floatId(creationState),
-            *it.intervals.map { value -> value.floatId(creationState) }.toFloatArray(),
+    when {
+      dash != null -> {
+        bundle.setPathEffect(
+          PaintPathEffects.encode(
+            PaintPathEffects.Dash(
+              dash.phase.floatId(creationState),
+              *dash.intervals.map { value -> value.floatId(creationState) }.toFloatArray(),
+            )
           )
         )
       }
-    )
+      clearPathEffect -> {
+        bundle.setPathEffect(null)
+      }
+    }
     document.writer.buffer.addPaint(bundle)
   }
   buffer.addRoots(op, miter)
@@ -230,8 +238,7 @@ internal fun createDashPathEffect(
   for (dash in dashes) {
     val property = dash.length ?: continue
     val value = animateScalar(property, animationSettings)
-    if (dash.type.value?.startsWith("o") == true) phase = value
-    else intervals += max(value, 0.1f.rf)
+    if (dash.type.value.startsWith("o")) phase = value else intervals += max(value, 0.1f.rf)
   }
   if (intervals.isEmpty()) return null
   return RemoteDash(if (intervals.size % 2 == 0) intervals else intervals + intervals, phase)

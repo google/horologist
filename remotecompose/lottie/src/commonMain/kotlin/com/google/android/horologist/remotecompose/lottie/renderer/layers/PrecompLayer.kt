@@ -40,7 +40,7 @@ internal fun PrecompLayer(
   transformStack: List<Transform> = emptyList(),
   matteContext: MatteContext? = null,
 ) {
-  if (layer.hidden?.constantValue == true) {
+  if (layer.hidden.constantValue == true) {
     return
   }
 

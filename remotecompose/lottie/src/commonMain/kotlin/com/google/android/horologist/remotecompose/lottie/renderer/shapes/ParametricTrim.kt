@@ -51,7 +51,11 @@ internal fun individualTrimModifier(
             )
         }
       }
-      is RemoteGroup -> shape.childShapes.forEach { it.shapes.forEach(::collect) }
+      is RemoteGroup -> {
+        for (child in shape.childShapes) {
+          for (childShape in child.shapes) collect(childShape)
+        }
+      }
       is RemoteBooleanPath -> error("Trim after a live boolean merge is not yet supported")
       else -> error("Individual trim requires path geometry")
     }

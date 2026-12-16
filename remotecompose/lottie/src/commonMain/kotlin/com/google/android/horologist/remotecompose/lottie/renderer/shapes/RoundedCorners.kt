@@ -73,7 +73,7 @@ internal fun evaluatePathGeometry(
       animationSettings,
     )
   }
-  val radius = animateScalar(roundedCorners!!.radius, animationSettings)
+  val radius = animateScalar(roundedCorners.radius, animationSettings)
   val paths = animateBezier(bezierProperty, animationSettings).map { roundRemoteBezier(it, radius) }
   // Rounded contours share the same arc-length domain and clamping policy as other paths.
   // Keep a single contour on native playback trimming; materialize compound cuts together.

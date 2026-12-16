@@ -33,8 +33,8 @@ internal actual fun rememberDecodedImage(asset: ImageAsset): DecodedImage? {
 }
 
 /**
- * Decodes an [ImageAsset] into a [DecodedImage] supporting Base64 data URLs, HTTP/HTTPS URLs, and
- * local assets with native bitmap dimensions.
+ * Decodes an [ImageAsset] into a [DecodedImage] supporting Base64 data URLs and bundled app assets
+ * with native bitmap dimensions.
  */
 internal fun decodeImageAsset(asset: ImageAsset, context: Context? = null): DecodedImage? {
   val path = asset.path.orEmpty()
@@ -44,12 +44,7 @@ internal fun decodeImageAsset(asset: ImageAsset, context: Context? = null): Deco
   }
 
   val fullPath =
-    if (
-      path.startsWith("/") ||
-        path.startsWith("http://", ignoreCase = true) ||
-        path.startsWith("https://", ignoreCase = true) ||
-        path.startsWith("data:", ignoreCase = true)
-    ) {
+    if (path.startsWith("data:", ignoreCase = true)) {
       path
     } else {
       dir + path
@@ -61,7 +56,7 @@ internal fun decodeImageAsset(asset: ImageAsset, context: Context? = null): Deco
       asset.embedded == 1
   ) {
     try {
-      val base64Data = if (fullPath.contains(",")) fullPath.substringAfter(",") else fullPath
+      val base64Data = if ("," in fullPath) fullPath.substringAfter(",") else fullPath
       if (base64Data.isBlank()) return null
       val bytes = Base64.decode(base64Data, Base64.DEFAULT)
       if (bytes == null || bytes.isEmpty()) return null
@@ -80,19 +75,13 @@ internal fun decodeImageAsset(asset: ImageAsset, context: Context? = null): Deco
   }
 
   if (
-    fullPath.startsWith("http://", ignoreCase = true) ||
-      fullPath.startsWith("https://", ignoreCase = true)
+    context != null &&
+      fullPath.isNotEmpty() &&
+      !fullPath.startsWith("/") &&
+      !fullPath.startsWith("http://", ignoreCase = true) &&
+      !fullPath.startsWith("https://", ignoreCase = true) &&
+      ".." !in fullPath.split('/', '\\')
   ) {
-    val declaredWidth = asset.width ?: 0f
-    val declaredHeight = asset.height ?: 0f
-    return DecodedImage(
-      bitmap = RemoteImageBitmap(fullPath),
-      nativeWidth = declaredWidth,
-      nativeHeight = declaredHeight,
-    )
-  }
-
-  if (context != null && fullPath.isNotEmpty()) {
     try {
       context.assets.open(fullPath).use { stream ->
         val bitmap = BitmapFactory.decodeStream(stream)
@@ -103,17 +92,6 @@ internal fun decodeImageAsset(asset: ImageAsset, context: Context? = null): Deco
             nativeHeight = bitmap.height.toFloat(),
           )
         }
-      }
-    } catch (_: Exception) {}
-
-    try {
-      val bitmap = BitmapFactory.decodeFile(fullPath)
-      if (bitmap != null) {
-        return DecodedImage(
-          bitmap = RemoteImageBitmap(bitmap.asImageBitmap()),
-          nativeWidth = bitmap.width.toFloat(),
-          nativeHeight = bitmap.height.toFloat(),
-        )
       }
     } catch (_: Exception) {}
   }

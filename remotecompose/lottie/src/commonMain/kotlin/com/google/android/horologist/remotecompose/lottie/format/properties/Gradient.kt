@@ -25,7 +25,6 @@ import com.google.android.horologist.remotecompose.lottie.format.values.Serializ
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableRemoteBoolean
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.EncodeDefault
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -70,10 +69,7 @@ internal sealed class BaseGradientProperty {
 internal data class StaticGradientProperty(
   @SerialName("sid") override val slotId: String? = null,
   @SerialName("p") val numberOfColors: Int? = null,
-  @OptIn(ExperimentalSerializationApi::class)
-  @EncodeDefault
-  @SerialName("a")
-  override val animated: SerializableRemoteBoolean = false.rb,
+  @EncodeDefault @SerialName("a") override val animated: SerializableRemoteBoolean = false.rb,
   @SerialName("k") val value: GradientValue,
 ) : BaseGradientProperty()
 
@@ -82,10 +78,7 @@ internal data class StaticGradientProperty(
 internal data class AnimatedGradientProperty(
   @SerialName("sid") override val slotId: String? = null,
   @SerialName("p") val numberOfColors: Int? = null,
-  @OptIn(ExperimentalSerializationApi::class)
-  @EncodeDefault
-  @SerialName("a")
-  override val animated: SerializableRemoteBoolean = true.rb,
+  @EncodeDefault @SerialName("a") override val animated: SerializableRemoteBoolean = true.rb,
   @SerialName("k") val keyframes: List<GradientKeyframe> = emptyList(),
 ) : BaseGradientProperty()
 
@@ -144,16 +137,22 @@ internal object StaticGradientPropertySerializer : KSerializer<StaticGradientPro
           when (kElem) {
             is JsonArray -> {
               val stopCount =
-                if (count > 0) count
-                else if (kElem.size >= 4 && kElem.size % 4 == 0) kElem.size / 4 else 0
+                when {
+                  count > 0 -> count
+                  kElem.size >= 4 && kElem.size % 4 == 0 -> kElem.size / 4
+                  else -> 0
+                }
               jsonDecoder.json.decodeFromJsonElement(GradientValueSerializer(stopCount), kElem)
             }
             is JsonObject -> {
               val innerP = kElem["p"]?.jsonPrimitive?.intOrNull ?: count
               val innerK = kElem["k"]?.jsonArray ?: JsonArray(emptyList())
               val stopCount =
-                if (innerP > 0) innerP
-                else if (innerK.size >= 4 && innerK.size % 4 == 0) innerK.size / 4 else 0
+                when {
+                  innerP > 0 -> innerP
+                  innerK.size >= 4 && innerK.size % 4 == 0 -> innerK.size / 4
+                  else -> 0
+                }
               jsonDecoder.json.decodeFromJsonElement(GradientValueSerializer(stopCount), innerK)
             }
             else -> GradientValue(emptyList(), emptyList())
@@ -230,7 +229,7 @@ internal object AnimatedGradientPropertySerializer : KSerializer<AnimatedGradien
         val list = ArrayList<JsonElement>(rawKeyframes.size)
         for (i in 0 until rawKeyframes.size) {
           val item = rawKeyframes[i]
-          if (item is JsonObject && !item.containsKey("s") && item.containsKey("t") && i > 0) {
+          if (item is JsonObject && "s" !in item && "t" in item && i > 0) {
             val prev = list[i - 1] as? JsonObject
             val inherited = prev?.get("e") ?: prev?.get("s")
             if (inherited != null) {
@@ -299,15 +298,21 @@ private fun deserializeGradientKeyframe(
       is JsonArray -> {
         if (sElem.isNotEmpty() && sElem.first() is JsonPrimitive) {
           val count =
-            if (colorStopCount > 0) colorStopCount
-            else if (sElem.size >= 4 && sElem.size % 4 == 0) sElem.size / 4 else 0
+            when {
+              colorStopCount > 0 -> colorStopCount
+              sElem.size >= 4 && sElem.size % 4 == 0 -> sElem.size / 4
+              else -> 0
+            }
           listOf(jsonDecoder.json.decodeFromJsonElement(GradientValueSerializer(count), sElem))
         } else {
           sElem.map { inner ->
             val innerArr = inner.jsonArray
             val count =
-              if (colorStopCount > 0) colorStopCount
-              else if (innerArr.size >= 4 && innerArr.size % 4 == 0) innerArr.size / 4 else 0
+              when {
+                colorStopCount > 0 -> colorStopCount
+                innerArr.size >= 4 && innerArr.size % 4 == 0 -> innerArr.size / 4
+                else -> 0
+              }
             jsonDecoder.json.decodeFromJsonElement(GradientValueSerializer(count), inner)
           }
         }
@@ -315,8 +320,11 @@ private fun deserializeGradientKeyframe(
       is JsonObject -> {
         val innerArr = sElem["k"]?.jsonArray ?: JsonArray(emptyList())
         val count =
-          if (colorStopCount > 0) colorStopCount
-          else if (innerArr.size >= 4 && innerArr.size % 4 == 0) innerArr.size / 4 else 0
+          when {
+            colorStopCount > 0 -> colorStopCount
+            innerArr.size >= 4 && innerArr.size % 4 == 0 -> innerArr.size / 4
+            else -> 0
+          }
         listOf(jsonDecoder.json.decodeFromJsonElement(GradientValueSerializer(count), innerArr))
       }
       else -> emptyList()

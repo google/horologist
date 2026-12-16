@@ -201,12 +201,16 @@ internal fun LottieAnimation(
 internal fun resolveMatteSourceIndices(layers: List<Layer>): Set<Int> =
   layers
     .mapIndexedNotNull { index, layer ->
-      if (layer.matteParent != null) {
-        layer.matteParent
-      } else if (layer.matteMode != MatteMode.Normal && index > 0) {
-        layers[index - 1].index
-      } else {
-        null
+      when {
+        layer.matteParent != null -> {
+          layer.matteParent
+        }
+        layer.matteMode != MatteMode.Normal && index > 0 -> {
+          layers[index - 1].index
+        }
+        else -> {
+          null
+        }
       }
     }
     .toSet()
@@ -235,12 +239,16 @@ internal fun resolveLayerMatteContext(
     return null
   }
   val matteLayer =
-    (if (layer.matteParent != null) {
-      layers.firstOrNull { it.index == layer.matteParent }
-    } else if (index > 0) {
-      layers[index - 1]
-    } else {
-      null
+    (when {
+      layer.matteParent != null -> {
+        layers.firstOrNull { it.index == layer.matteParent }
+      }
+      index > 0 -> {
+        layers[index - 1]
+      }
+      else -> {
+        null
+      }
     }) ?: return null
   val matteMode = if (layer.matteMode != MatteMode.Normal) layer.matteMode else MatteMode.Alpha
   val transforms =

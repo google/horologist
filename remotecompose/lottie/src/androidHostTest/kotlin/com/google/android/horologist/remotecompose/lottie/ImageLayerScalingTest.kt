@@ -49,7 +49,7 @@ class ImageLayerScalingTest {
   }
 
   @Test
-  fun decodeImageAsset_withHttpUrl_fallsBackToAssetDimensions() {
+  fun decodeImageAsset_withHttpUrl_returnsNull() {
     val asset =
       ImageAsset(
         id = "image_remote",
@@ -59,10 +59,7 @@ class ImageLayerScalingTest {
       )
 
     val decoded = decodeImageAsset(asset)
-    assertThat(decoded).isNotNull()
-    assertThat(decoded!!.nativeWidth).isEqualTo(300f)
-    assertThat(decoded.nativeHeight).isEqualTo(150f)
-    assertThat(decoded.bitmap).isNotNull()
+    assertThat(decoded).isNull()
   }
 
   @Test

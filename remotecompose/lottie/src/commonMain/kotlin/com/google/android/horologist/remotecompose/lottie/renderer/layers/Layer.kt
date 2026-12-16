@@ -98,7 +98,7 @@ internal fun Layer(
   matteContext: MatteContext? = null,
   effectsApplied: Boolean = false,
 ) {
-  if (layer.hidden?.constantValue == true) {
+  if (layer.hidden.constantValue == true) {
     return
   }
 

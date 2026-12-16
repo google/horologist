@@ -227,9 +227,11 @@ internal class RemotePathTrim(
     val wholeTurnsOnly = offset.constantValueOrNull?.let { it % 1f == 0f } == true
     val normalizedStart = shiftedStart - floor(shiftedStart)
     val from =
-      if (wholeTurnsOnly) lower
-      else if (normalizedStart.constantValueOrNull == 0f) 0f.rf
-      else span.isGreaterThanOrEqualTo(1f.rf).select(0f.rf, normalizedStart)
+      when {
+        wholeTurnsOnly -> lower
+        normalizedStart.constantValueOrNull == 0f -> 0f.rf
+        else -> span.isGreaterThanOrEqualTo(1f.rf).select(0f.rf, normalizedStart)
+      }
     val to = from + span
     val windows = mutableListOf(from to min(to, 1f.rf))
     val wrappedEnd =
@@ -300,7 +302,10 @@ internal class RemoteGroup(
             shape.draw(drawScope, canvas, groupOpacity)
           }
         }
-        canvas.applyStrokeDetails(null)
+        canvas.applyStrokeDetails(
+          style = null,
+          clearPathEffect = shapeGroup.style.dashPattern != null,
+        )
       }
 
       canvas.restore()

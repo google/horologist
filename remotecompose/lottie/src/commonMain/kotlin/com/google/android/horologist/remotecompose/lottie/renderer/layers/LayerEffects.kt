@@ -203,7 +203,8 @@ internal fun LayerEffects(
           canvas.drawToOffscreenBitmap(maskPart, if (mask.inverted) -1 else 0) {
             canvas.save()
             for (t in transforms) transform(t, null, settings, canvas)
-            val path = canvas.buildRemotePathFromBezier(animateBezier(mask.path!!, settings))
+            val path =
+              canvas.buildRemotePathFromBezier(animateBezier(checkNotNull(mask.path), settings))
             val paint = if (mask.inverted) removeAlpha else opaque
             canvas.drawPath(path, paint = paint)
             canvas.drawConditionally(expansion.isGreaterThan(0f.rf)) {

@@ -69,7 +69,7 @@ internal fun TextLayer(
   matteContext: MatteContext? = null,
   layerVisibility: RemoteFloat = 1f.rf,
 ) {
-  if (layer.hidden?.constantValue == true) {
+  if (layer.hidden.constantValue == true) {
     return
   }
 
@@ -89,7 +89,7 @@ internal fun TextLayer(
       } ?: 1f.rf
     RenderTextDocument(
       layer,
-      keyframe.start!!,
+      checkNotNull(keyframe.start),
       transformStack,
       matteContext,
       layerVisibility * start * end,

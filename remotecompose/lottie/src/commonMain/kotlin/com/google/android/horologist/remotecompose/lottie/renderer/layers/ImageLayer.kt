@@ -55,7 +55,7 @@ internal fun ImageLayer(
   matteContext: MatteContext? = null,
   layerVisibility: RemoteFloat = 1f.rf,
 ) {
-  if (layer.hidden?.constantValue == true) {
+  if (layer.hidden.constantValue == true) {
     return
   }
 

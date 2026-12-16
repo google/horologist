@@ -40,7 +40,7 @@ internal open class KeyframeListSerializer<T : Any>(elementSerializer: KSerializ
     val result = ArrayList<JsonElement>(array.size)
     for (i in 0 until array.size) {
       val item = array[i]
-      if (item is JsonObject && !item.containsKey("s") && item.containsKey("t") && i > 0) {
+      if (item is JsonObject && "s" !in item && "t" in item && i > 0) {
         val prev = result[i - 1] as? JsonObject
         val inheritedValue = prev?.get("e") ?: prev?.get("s")
         if (inheritedValue != null) {

@@ -260,13 +260,13 @@ internal class GradientValueSerializer(val colorStopCount: Int) : KSerializer<Gr
         put(
           "k",
           buildJsonArray {
-            value.colorStops.forEach { stop ->
+            for (stop in value.colorStops) {
               add(JsonPrimitive(stop.offset))
               add(JsonPrimitive(stop.color.red.constantValue))
               add(JsonPrimitive(stop.color.green.constantValue))
               add(JsonPrimitive(stop.color.blue.constantValue))
             }
-            value.transparencyStops.forEach { stop ->
+            for (stop in value.transparencyStops) {
               add(JsonPrimitive(stop.offset))
               add(JsonPrimitive(stop.alpha.constantValue))
             }

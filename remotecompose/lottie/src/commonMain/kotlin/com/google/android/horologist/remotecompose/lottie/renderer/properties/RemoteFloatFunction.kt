@@ -64,7 +64,7 @@ internal fun snapshotRemoteFloats(inputs: List<RemoteFloat>): List<RemoteFloat> 
         val snapshotFn = writer.createFloatFunction(snapshotOutputs)
         writer.endFloatFunction()
         writer.callFloatFunction(snapshotFn, *args)
-        snapshotOutputs.forEach { reference ->
+        for (reference in snapshotOutputs) {
           check(Utils.idFromNan(reference) < Limits.MAX_STATE_DATA) {
             "Lottie geometry exceeds RC's ${Limits.MAX_STATE_DATA}-entry float-state limit"
           }
@@ -135,7 +135,7 @@ internal class RemoteFloatFunction(
             snapshotFn,
             *FloatArray(resultCount) { index -> program[index + 1] },
           )
-          snapshotOutputs.forEach { reference ->
+          for (reference in snapshotOutputs) {
             check(Utils.idFromNan(reference) < Limits.MAX_STATE_DATA) {
               "Lottie geometry exceeds RC's ${Limits.MAX_STATE_DATA}-entry float-state limit"
             }

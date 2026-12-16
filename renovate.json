@@ -77,7 +77,9 @@
       "matchPackagePatterns": [
         "org.jetbrains.kotlin.*"
       ],
-      "groupName": "kotlin"
+      "groupName": "kotlin",
+      "allowedVersions": "<2.5.0",
+      "description": "Pin Kotlin to the 2.4.x release line to stay aligned with AndroidX (frameworks/support)."
     },
     {
       "matchPackagePatterns": [
@@ -130,6 +132,20 @@
       ],
       "allowedVersions": "<18.11.0",
       "description": "Requires minSdk 24"
+    },
+    {
+      "matchPackagePatterns": [
+        "^androidx\\.compose\\.(animation|foundation|material|runtime|ui):"
+      ],
+      "allowedVersions": "<1.13.0",
+      "description": "Compose 1.13.x requires compileSdk 37.1; Horologist currently compiles against compileSdk 37."
+    },
+    {
+      "matchPackageNames": [
+        "com.ncorti.ktfmt.gradle"
+      ],
+      "groupName": "ktfmt",
+      "description": "Keep ktfmt Gradle plugin updates separate from group:all since new ktfmt releases often require reformatting the repo."
     }
   ]
 }

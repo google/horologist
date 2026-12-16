@@ -70,14 +70,9 @@ jobs:
     if: ${{ github.repository == 'google/horologist' }}
     permissions:
       contents: write
-    # `@main` is the documented usage for this reusable workflow. Pinning a tag
-    # here buys less than it looks like: the privileged export driver is NOT
-    # taken from this ref — it is the release commit named by compose-ai-tools'
-    # `.github/design-artifacts-driver-pin.txt`, read from `main` whatever ref
-    # the caller pins. A tag here would freeze the pipeline (missing fixes other
-    # catalog repos pick up) without freezing the driver it runs. The renderer
-    # itself IS pinned, by `cli-version: catalog` below.
-    uses: yschimke/compose-ai-tools/.github/workflows/design-artifacts-reusable.yml@main
+    # Pinned to a full commit SHA to satisfy zizmor's mandatory unpinned-uses
+    # policy. The renderer itself is pinned by `cli-version: catalog` below.
+    uses: yschimke/compose-ai-tools/.github/workflows/design-artifacts-reusable.yml@5ac13d17cfc44434b1a886cd68aba05cd1bbda4f # main
     with:
       system: horologist
       spec: catalog.spec.json

@@ -17,8 +17,10 @@
 package com.google.android.horologist.auth.ui.material3.common.screens.streamline
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.material3.ConfirmationDialogDefaults
@@ -48,6 +50,7 @@ public fun StreamlineSignInDefaultScreen(
   content: @Composable () -> Unit = {},
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
+  val currentOnNoAccountsAvailable by rememberUpdatedState(onNoAccountsAvailable)
 
   when (state) {
     StreamlineSignInDefaultScreenState.Idle -> {
@@ -79,7 +82,7 @@ public fun StreamlineSignInDefaultScreen(
     }
 
     StreamlineSignInDefaultScreenState.NoAccountsAvailable -> {
-      onNoAccountsAvailable()
+      LaunchedEffect(state) { currentOnNoAccountsAvailable() }
     }
   }
 }

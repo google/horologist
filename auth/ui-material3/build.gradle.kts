@@ -97,7 +97,6 @@ dependencies {
   implementation(libs.compose.ui.unit)
   implementation(libs.kotlin.stdlib)
   implementation(libs.playservices.auth)
-  implementation(libs.wearcompose.material)
 
   debugApi(libs.wearcompose.tooling)
 

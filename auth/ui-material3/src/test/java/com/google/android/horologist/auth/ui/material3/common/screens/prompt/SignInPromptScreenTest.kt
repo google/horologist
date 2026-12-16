@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.wear.compose.foundation.lazy.ScalingLazyListScope
-import androidx.wear.compose.material.Text
+import androidx.wear.compose.material3.Text
 import com.google.android.horologist.auth.composables.material3.buttons.GuestModeButton
 import com.google.android.horologist.auth.composables.material3.buttons.SignInButton
 import com.google.android.horologist.auth.composables.material3.models.AccountUiModel

@@ -17,8 +17,10 @@
 package com.google.android.horologist.auth.ui.material3.common.screens.streamline
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.android.horologist.auth.composables.material3.models.AccountUiModel
@@ -77,6 +79,10 @@ internal fun StreamlineSignInScreen(
   onNoAccountsAvailable: () -> Unit,
   content: @Composable () -> Unit = {},
 ) {
+  val currentOnSingleAccountAvailable by rememberUpdatedState(onSingleAccountAvailable)
+  val currentOnMultipleAccountsAvailable by rememberUpdatedState(onMultipleAccountsAvailable)
+  val currentOnNoAccountsAvailable by rememberUpdatedState(onNoAccountsAvailable)
+
   when (state) {
     StreamlineSignInScreenState.Idle -> {
       SideEffect { onIdleStateObserved() }
@@ -87,15 +93,15 @@ internal fun StreamlineSignInScreen(
     }
 
     is StreamlineSignInScreenState.SingleAccountAvailable -> {
-      onSingleAccountAvailable(state.account)
+      LaunchedEffect(state) { currentOnSingleAccountAvailable(state.account) }
     }
 
     is StreamlineSignInScreenState.MultipleAccountsAvailable -> {
-      onMultipleAccountsAvailable(state.accounts)
+      LaunchedEffect(state) { currentOnMultipleAccountsAvailable(state.accounts) }
     }
 
     StreamlineSignInScreenState.NoAccountsAvailable -> {
-      onNoAccountsAvailable()
+      LaunchedEffect(state) { currentOnNoAccountsAvailable() }
     }
   }
 }

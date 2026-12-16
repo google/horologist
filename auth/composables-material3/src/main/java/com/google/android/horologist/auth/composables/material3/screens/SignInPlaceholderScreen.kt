@@ -34,10 +34,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.wear.compose.material.MaterialTheme
-import androidx.wear.compose.material.Text
+import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.ScreenScaffold
+import androidx.wear.compose.material3.Text
 import com.google.android.horologist.auth.composables.material3.R
-import com.google.android.horologist.compose.layout.ScreenScaffold
 
 private const val AVATAR_BACKGROUND_COLOR = 0xFF3C4043
 private const val BOTTOM_PADDING_SCREEN_PERCENTAGE = 0.094
@@ -78,7 +78,7 @@ public fun SignInPlaceholderScreen(
         textAlign = TextAlign.Center,
         overflow = TextOverflow.Ellipsis,
         maxLines = 1,
-        style = MaterialTheme.typography.title3,
+        style = MaterialTheme.typography.titleMedium,
       )
     }
   }

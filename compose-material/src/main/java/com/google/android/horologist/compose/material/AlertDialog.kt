@@ -117,10 +117,18 @@ public fun AlertDialog(
   }
 }
 
+private class AlertDialogOpenState(var wasShown: Boolean, var openCount: Int = 0)
+
 @Composable
 @Suppress("DEPRECATION")
-private fun rememberAlertDialogColumnState(showDialog: Boolean): ScalingLazyColumnState =
-  key(showDialog) { rememberColumnState(ScalingLazyColumnDefaults.responsive()) }
+private fun rememberAlertDialogColumnState(showDialog: Boolean): ScalingLazyColumnState {
+  val openState = remember { AlertDialogOpenState(showDialog) }
+  if (showDialog && !openState.wasShown) {
+    openState.openCount++
+  }
+  openState.wasShown = showDialog
+  return key(openState.openCount) { rememberColumnState(ScalingLazyColumnDefaults.responsive()) }
+}
 
 @ExperimentalHorologistApi
 @Composable

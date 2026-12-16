@@ -556,7 +556,7 @@
     "functionName": "SignInPromptScreenPreviewCustomLoading",
     "module": "auth:ui-material3",
     "renderBasename": "SignInPromptScreenPreviewCustomLoading_Devices_Small_Round-2c1a05ae.png",
-    "sha256": "c3506da96b201e4b92691302ecfd4e369d2ea7c710db6135309db2e7a7371341",
+    "sha256": "a4a873209df948cc2b8e5060d3be216cea1a32a54a60e545ced319339e3ecd3b",
     "sourceFile": "src/debug/java/com/google/android/horologist/auth/ui/material3/screens/SignInPromptScreenPreview.kt"
   },
   "auth:ui-material3/com.google.android.horologist.auth.ui.material3.screens.SignInPromptScreenPreviewKt.SignInPromptScreenPreviewLoading_Devices - Large Round": {
@@ -564,7 +564,7 @@
     "functionName": "SignInPromptScreenPreviewLoading",
     "module": "auth:ui-material3",
     "renderBasename": "SignInPromptScreenPreviewLoading_Devices_Large_Round-7129f1de.png",
-    "sha256": "b0497ef79c9c4d8731c092b1ab5b7550523defec7b1ec912787323dd82343012",
+    "sha256": "83e089850943cbfb10d493efcb22f9aef3fd68d12b91b81ae0186d1714135c1a",
     "sourceFile": "src/debug/java/com/google/android/horologist/auth/ui/material3/screens/SignInPromptScreenPreview.kt"
   },
   "auth:ui-material3/com.google.android.horologist.auth.ui.material3.screens.SignInPromptScreenPreviewKt.SignInPromptScreenPreviewLoading_Devices - Small Round": {
@@ -572,7 +572,7 @@
     "functionName": "SignInPromptScreenPreviewLoading",
     "module": "auth:ui-material3",
     "renderBasename": "SignInPromptScreenPreviewLoading_Devices_Small_Round-fefdc81d.png",
-    "sha256": "641f1c74b4093f5aefc0df41e095d987f792c779cd07eb2479b642a91e1a085f",
+    "sha256": "e09619ecceed6a0ab389662d13884f3e0ae7944582a45f1c55bec96c8df68732",
     "sourceFile": "src/debug/java/com/google/android/horologist/auth/ui/material3/screens/SignInPromptScreenPreview.kt"
   },
   "auth:ui-material3/com.google.android.horologist.auth.ui.material3.screens.SignInPromptScreenPreviewKt.SignInPromptScreenPreviewSignedOut_Devices - Large Round": {
@@ -4396,7 +4396,7 @@
     "functionName": "AnimatedAllStylesComparisonPreview",
     "module": "sample",
     "renderBasename": "AnimatedAllStylesComparisonPreview_All_4_Animation_Styles_Comparison-6e297f54.gif",
-    "sha256": "f05f345611c57b1276bc7ac952b349c9b716e65e003e3dffbba12d758e6b2f49",
+    "sha256": "c0ae115c8f07f9249ca796b8aba27d35d3307487a976dc012cb3734cab8c7977",
     "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/composables/RemoteAnimatedCounterPreviews.kt"
   },
   "sample/com.google.android.horologist.remotecompose.composables.RemoteAnimatedCounterPreviewsKt.AnimatedRandomizeCounterCascadePreview_Randomize Button + Counter (Staggered Cascade)": {

@@ -17,13 +17,10 @@
 package com.google.android.horologist.remotecompose.lottie.format
 
 import java.io.InputStream
-import kotlinx.serialization.ExperimentalSerializationApi
-import kotlinx.serialization.json.decodeFromStream
 
 /** Decodes an [Animation] from an [InputStream] using [LottieDecoder]. */
-@OptIn(ExperimentalSerializationApi::class)
 internal fun LottieDecoder.decodeFromStream(stream: InputStream): Animation =
-  json.decodeFromStream(Animation.serializer(), stream)
+  stream.bufferedReader().use { json.decodeFromString(Animation.serializer(), it.readText()) }
 
 /** Decodes an [Animation] from an [InputStream] using [LottieDecoder]. */
 internal fun Animation.Companion.decodeFromStream(stream: InputStream): Animation =

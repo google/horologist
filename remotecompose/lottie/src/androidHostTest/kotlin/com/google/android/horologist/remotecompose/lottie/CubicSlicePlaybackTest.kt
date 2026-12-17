@@ -59,7 +59,7 @@ class CubicSlicePlaybackTest : MotionPixelHarness() {
             val canvas = remoteCanvas
             val operation = canvas.recordRenderingOp {
               recordings++
-              val writer = document.writer
+              val writer = canvas.document.writer
               val full = cubicSliceFunction(curve.map { it.rf } + listOf(start, end))
               val half = cubicSliceFunction(full + listOf(0f.rf, .5f.rf))
               for ((call, values) in listOf(full, half).withIndex()) {

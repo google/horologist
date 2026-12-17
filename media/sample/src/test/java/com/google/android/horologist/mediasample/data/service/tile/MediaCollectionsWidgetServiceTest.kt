@@ -51,19 +51,18 @@ class MediaCollectionsWidgetServiceTest : BaseAppTest() {
     val service = controller.get()
     val widget = service.widget
 
-    for (containerType in listOf(
-      ContainerInfo.CONTAINER_TYPE_SMALL,
-      ContainerInfo.CONTAINER_TYPE_LARGE,
-    )) {
-      val params = WearWidgetParams(
-        instanceId = WidgetInstanceId(namespace = "test", id = 1),
-        containerType = containerType,
-        widthDp = 220f,
-        heightDp = 120f,
-        horizontalPaddingDp = 8f,
-        verticalPaddingDp = 8f,
-        cornerRadiusDp = 16f,
-      )
+    for (containerType in
+      listOf(ContainerInfo.CONTAINER_TYPE_SMALL, ContainerInfo.CONTAINER_TYPE_LARGE)) {
+      val params =
+        WearWidgetParams(
+          instanceId = WidgetInstanceId(namespace = "test", id = 1),
+          containerType = containerType,
+          widthDp = 220f,
+          heightDp = 120f,
+          horizontalPaddingDp = 8f,
+          verticalPaddingDp = 8f,
+          cornerRadiusDp = 16f,
+        )
       val data = widget.provideWidgetData(service, params)
       val rawContent = data.captureRawContent(service, params)
       assertThat(rawContent.rcDocument).isNotNull()

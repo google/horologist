@@ -127,7 +127,7 @@ class MediaCollectionsWidget(
           )
         } else {
           RemoteBox(
-            modifier = RemoteModifier.fillMaxSize().background(UampColors.primaryContainer.rc),
+            modifier = RemoteModifier.fillMaxSize().background(UampColors.primaryContainer.rc)
           )
         }
       }
@@ -193,8 +193,7 @@ class MediaCollectionsWidget(
     return WearWidgetDocument(
       background = {
         RemoteBox(
-          modifier =
-            RemoteModifier.fillMaxSize().background(remoteColorScheme.surfaceContainerLow)
+          modifier = RemoteModifier.fillMaxSize().background(remoteColorScheme.surfaceContainerLow)
         )
       }
     ) {

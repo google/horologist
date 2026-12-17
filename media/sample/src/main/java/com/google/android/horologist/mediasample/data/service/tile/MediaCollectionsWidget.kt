@@ -56,17 +56,14 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.layout.ContentScale
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
+import androidx.core.graphics.scale
 import androidx.glance.wear.GlanceWearWidget
-import androidx.glance.wear.WearWidgetBrush
 import androidx.glance.wear.WearWidgetData
 import androidx.glance.wear.WearWidgetDocument
-import androidx.glance.wear.color
 import androidx.glance.wear.core.ContainerInfo
 import androidx.glance.wear.core.WearWidgetParams
-import androidx.glance.wear.image
 import androidx.palette.graphics.Palette
 import androidx.wear.compose.remote.material3.RemoteMaterialTheme
 import androidx.wear.compose.remote.material3.RemoteText
@@ -116,19 +113,31 @@ class MediaCollectionsWidget(
     val artwork =
       playlist.artworkUri?.let { loadArtworkBitmap(context, it, SMALL_BACKGROUND_SIZE_PX) }
     val tinted = artwork?.let { it.withScrim(artworkScrimColor(it)) }
-    val fallback = WearWidgetBrush.color(UampColors.primaryContainer.rc)
-    val background =
-      tinted?.let { fallback.image(RemoteImageBitmap(it.asImageBitmap()), ContentScale.Crop) }
-        ?: fallback
-
+    val labelColor = tinted?.let { labelColorOn(it) } ?: UampColors.onPrimaryContainer
     val appLogo = loadAppLogoBitmap(context)
 
-    return WearWidgetDocument(background = background) {
+    return WearWidgetDocument(
+      background = {
+        if (tinted != null) {
+          RemoteImage(
+            bitmap = RemoteImageBitmap(tinted.asImageBitmap()),
+            contentDescription = null,
+            modifier = RemoteModifier.fillMaxSize(),
+            contentScale = RemoteContentScale.Crop,
+          )
+        } else {
+          RemoteBox(
+            modifier = RemoteModifier.fillMaxSize().background(UampColors.primaryContainer.rc),
+          )
+        }
+      }
+    ) {
       SmallMediaCollectionContent(
         playlistName = playlist.name,
         playlistAction = playlistAction(requestCode = 1, playlistId = playlist.id),
         appLogo = appLogo,
         tintedArtwork = tinted,
+        labelColor = labelColor,
       )
     }
   }
@@ -154,7 +163,13 @@ class MediaCollectionsWidget(
     val browseLabel = context.getString(R.string.widget_browse)
     val appLogo = loadAppLogoBitmap(context)
 
-    return WearWidgetDocument(background = WearWidgetBrush.color(UampColors.surfaceContainer.rc)) {
+    return WearWidgetDocument(
+      background = {
+        RemoteBox(
+          modifier = RemoteModifier.fillMaxSize().background(UampColors.surfaceContainer.rc)
+        )
+      }
+    ) {
       LargeMediaCollectionContent(
         browseLabel = browseLabel,
         appAction = rememberPendingIntentAction { ctx -> createAppPendingIntent(ctx) },
@@ -176,7 +191,12 @@ class MediaCollectionsWidget(
     val appLogo = loadAppLogoBitmap(context)
 
     return WearWidgetDocument(
-      background = WearWidgetBrush.color(remoteColorScheme.surfaceContainerLow)
+      background = {
+        RemoteBox(
+          modifier =
+            RemoteModifier.fillMaxSize().background(remoteColorScheme.surfaceContainerLow)
+        )
+      }
     ) {
       val appAction = rememberPendingIntentAction { ctx -> createAppPendingIntent(ctx) }
       RemoteColumn(
@@ -228,7 +248,12 @@ class MediaCollectionsWidget(
     val request =
       ImageRequest.Builder(context).data(artworkUri).size(sizePx).allowHardware(false).build()
     val result = imageLoader.execute(request)
-    return (result.drawable as? BitmapDrawable)?.bitmap
+    val bitmap = (result.drawable as? BitmapDrawable)?.bitmap ?: return null
+    return if ((bitmap.width > sizePx) || (bitmap.height > sizePx)) {
+      bitmap.scale(sizePx, sizePx)
+    } else {
+      bitmap
+    }
   }
 
   @Composable
@@ -259,8 +284,8 @@ class MediaCollectionsWidget(
     const val LARGE_TILE_COUNT = 2
     const val APP_LOGO_SIZE_DP = 24
     private const val APP_REQUEST_CODE = 0
-    private const val SMALL_BACKGROUND_SIZE_PX = 320
-    private const val TILE_SIZE_PX = 200
+    private const val SMALL_BACKGROUND_SIZE_PX = 200
+    private const val TILE_SIZE_PX = 100
     private const val SMALL_SCRIM_ALPHA = 0.38f
 
     internal const val LIGHT_BACKGROUND_LUMINANCE = 0.5f
@@ -284,10 +309,9 @@ fun SmallMediaCollectionContent(
   playlistName: String,
   playlistAction: RemoteAction,
   appLogo: ImageBitmap?,
-  tintedArtwork: Bitmap?,
+  tintedArtwork: Bitmap? = null,
+  labelColor: Color = tintedArtwork?.let { labelColorOn(it) } ?: UampColors.onPrimaryContainer,
 ) {
-  val labelColor = tintedArtwork?.let { labelColorOn(it) } ?: UampColors.onPrimaryContainer
-
   RemoteRow(
     modifier =
       RemoteModifier.fillMaxSize().clickable(playlistAction).padding(start = 20.rdp, end = 14.rdp),

@@ -16,11 +16,16 @@
 
 package com.google.android.horologist.mediasample.data.service.tile
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import androidx.glance.wear.GlanceWearWidgetService
+import androidx.glance.wear.core.ContainerInfo
+import androidx.glance.wear.core.WearWidgetParams
+import androidx.glance.wear.core.WidgetInstanceId
 import com.google.android.horologist.mediasample.work.BaseAppTest
 import com.google.common.truth.Truth.assertThat
 import dagger.hilt.android.testing.HiltAndroidTest
+import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.robolectric.Robolectric
 
@@ -35,6 +40,35 @@ class MediaCollectionsWidgetServiceTest : BaseAppTest() {
     assertThat(service.widget).isInstanceOf(MediaCollectionsWidget::class.java)
     assertThat(service.onBind(Intent(GlanceWearWidgetService.ACTION_BIND_WIDGET_PROVIDER)))
       .isNotNull()
+
+    controller.destroy()
+  }
+
+  @SuppressLint("RestrictedApi")
+  @Test
+  fun provideWidgetDataSerializesRemoteComposeDocument() = runTest {
+    val controller = Robolectric.buildService(MediaCollectionsWidgetService::class.java).create()
+    val service = controller.get()
+    val widget = service.widget
+
+    for (containerType in listOf(
+      ContainerInfo.CONTAINER_TYPE_SMALL,
+      ContainerInfo.CONTAINER_TYPE_LARGE,
+    )) {
+      val params = WearWidgetParams(
+        instanceId = WidgetInstanceId(namespace = "test", id = 1),
+        containerType = containerType,
+        widthDp = 220f,
+        heightDp = 120f,
+        horizontalPaddingDp = 8f,
+        verticalPaddingDp = 8f,
+        cornerRadiusDp = 16f,
+      )
+      val data = widget.provideWidgetData(service, params)
+      val rawContent = data.captureRawContent(service, params)
+      assertThat(rawContent.rcDocument).isNotNull()
+      assertThat(rawContent.rcDocument).isNotEmpty()
+    }
 
     controller.destroy()
   }

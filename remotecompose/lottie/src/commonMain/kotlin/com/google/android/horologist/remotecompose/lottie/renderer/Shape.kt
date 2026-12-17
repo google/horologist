@@ -106,10 +106,10 @@ internal fun RenderShapes(
   val shapeGroups = gatherShapes(shapes, animationSettings)
   val effectSurface = LocalEffectSurface.current
 
-  // Aspect-ratio scaling and centering is applied once, at the top level, by the
-  // drawWithContent modifier in LottieAnimation - shapes draw in raw Lottie coordinates here.
+  // Aspect-ratio scaling and centering is applied inside each child RemoteCanvas via
+  // withContainingSurface when drawing directly to the screen (so RenderNode clipping works).
   RemoteCanvas(modifier = RemoteModifier.fillMaxSize()) {
-    remoteCanvas.withContainingSurface(effectSurface) {
+    remoteCanvas.withContainingSurface(effectSurface, animationSettings) {
       val hasMasks = masks.any { it.mode != MaskMode.None && it.path != null }
       val needsSave = matteContext != null || hasMasks
       if (needsSave) {

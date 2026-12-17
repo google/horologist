@@ -65,7 +65,7 @@ class ImageLayerTest {
   }
 
   @Test
-  fun decodeImageAsset_httpUrl_returnsNull() {
+  fun decodeImageAsset_httpUrl_returnsRemoteBitmap() {
     val asset =
       ImageAsset(
         id = "image_remote",
@@ -74,11 +74,11 @@ class ImageLayerTest {
         path = "https://example.com/image.png",
       )
     val bitmap = decodeImageAsset(asset, ApplicationProvider.getApplicationContext())
-    assertThat(bitmap).isNull()
+    assertThat(bitmap).isNotNull()
   }
 
   @Test
-  fun decodeImageAsset_withDirectoryAndUrl_returnsNull() {
+  fun decodeImageAsset_withDirectoryAndUrl_returnsRemoteBitmap() {
     val asset =
       ImageAsset(
         id = "image_dir_url",
@@ -88,7 +88,7 @@ class ImageLayerTest {
         path = "hero.png",
       )
     val bitmap = decodeImageAsset(asset, ApplicationProvider.getApplicationContext())
-    assertThat(bitmap).isNull()
+    assertThat(bitmap).isNotNull()
   }
 
   @Test

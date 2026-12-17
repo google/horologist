@@ -33,6 +33,7 @@ import androidx.compose.remote.creation.compose.state.RemotePaint
 import androidx.compose.remote.creation.compose.state.RemotePaintingStyle
 import androidx.compose.remote.creation.compose.state.abs
 import androidx.compose.remote.creation.compose.state.clamp
+import androidx.compose.remote.creation.compose.state.min
 import androidx.compose.remote.creation.compose.state.rb
 import androidx.compose.remote.creation.compose.state.rc
 import androidx.compose.remote.creation.compose.state.rf
@@ -41,6 +42,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import com.google.android.horologist.remotecompose.lottie.LocalAnimationSettings
+import com.google.android.horologist.remotecompose.lottie.LottieSettings
 import com.google.android.horologist.remotecompose.lottie.format.graphicelement.grouping.Transform
 import com.google.android.horologist.remotecompose.lottie.format.layer.BlendMode as LottieBlendMode
 import com.google.android.horologist.remotecompose.lottie.format.layer.ImageLayer
@@ -52,6 +54,7 @@ import com.google.android.horologist.remotecompose.lottie.format.layer.SolidColo
 import com.google.android.horologist.remotecompose.lottie.format.layer.TextLayer
 import com.google.android.horologist.remotecompose.lottie.format.mask.MaskMode
 import com.google.android.horologist.remotecompose.lottie.renderer.buildRemotePathFromBezier
+import com.google.android.horologist.remotecompose.lottie.renderer.computeInverseScale
 import com.google.android.horologist.remotecompose.lottie.renderer.inverseTransform
 import com.google.android.horologist.remotecompose.lottie.renderer.properties.animateBezier
 import com.google.android.horologist.remotecompose.lottie.renderer.properties.animateScalar
@@ -61,11 +64,33 @@ internal val LocalEffectSurface = compositionLocalOf<RemoteImageBitmap?> { null 
 
 /**
  * Each component has a separate recorder, so carry its containing bitmap across component
- * boundaries.
+ * boundaries. When drawing directly to the screen (`surface == null`), apply viewport fit-scaling
+ * inside the child [RemoteCanvas] so hardware `RenderNode` clipping (`useRenderNodes = true`) clips
+ * at the scaled bounds rather than clipping raw Lottie coordinates to the smaller layout box.
  */
-internal fun RemoteCanvas.withContainingSurface(surface: RemoteImageBitmap?, block: () -> Unit) {
+internal fun RemoteCanvas.withContainingSurface(
+  surface: RemoteImageBitmap?,
+  settings: LottieSettings,
+  block: () -> Unit,
+) {
   if (surface == null) {
-    block()
+    val lottieWidth = settings.width.rf
+    val lottieHeight = settings.height.rf
+    val canvasWidth = drawScope.size.width
+    val canvasHeight = drawScope.size.height
+
+    val scale = min(canvasWidth / lottieWidth, canvasHeight / lottieHeight)
+    val dx = (canvasWidth - lottieWidth * scale) / 2.rf
+    val dy = (canvasHeight - lottieHeight * scale) / 2.rf
+
+    save()
+    translate(dx, dy)
+    scale(scale, scale)
+    try {
+      block()
+    } finally {
+      restore()
+    }
   } else {
     drawToOffscreenBitmap(surface) { block() }
   }
@@ -107,15 +132,32 @@ internal fun LayerEffects(
       masks.isEmpty() &&
       (layer.blendMode == null || layer.blendMode == LottieBlendMode.Normal)
   ) {
+    val containingSurface = LocalEffectSurface.current
     // Clipping alone needs no bitmap: retain vector resolution at the player's actual scale.
     RemoteBox(
       modifier =
         RemoteModifier.fillMaxSize().drawWithContent {
           val canvas = remoteCanvas
           canvas.save()
-          for (t in transforms) transform(t, null, settings, canvas)
-          canvas.clipRect(0f.rf, 0f.rf, layer.width.rf, layer.height.rf)
-          for (t in transforms.reversed()) inverseTransform(t, settings, canvas)
+          if (containingSurface == null) {
+            val lottieWidth = settings.width.rf
+            val lottieHeight = settings.height.rf
+            val scale = min(size.width / lottieWidth, size.height / lottieHeight)
+            val invScale = computeInverseScale(scale)
+            val dx = (size.width - lottieWidth * scale) / 2.rf
+            val dy = (size.height - lottieHeight * scale) / 2.rf
+            canvas.translate(dx, dy)
+            canvas.scale(scale, scale)
+            for (t in transforms) transform(t, null, settings, canvas)
+            canvas.clipRect(0f.rf, 0f.rf, layer.width.rf, layer.height.rf)
+            for (t in transforms.reversed()) inverseTransform(t, settings, canvas)
+            canvas.scale(invScale, invScale)
+            canvas.translate(-dx, -dy)
+          } else {
+            for (t in transforms) transform(t, null, settings, canvas)
+            canvas.clipRect(0f.rf, 0f.rf, layer.width.rf, layer.height.rf)
+            for (t in transforms.reversed()) inverseTransform(t, settings, canvas)
+          }
           drawContent()
           canvas.restore()
         }
@@ -203,7 +245,8 @@ internal fun LayerEffects(
           canvas.drawToOffscreenBitmap(maskPart, if (mask.inverted) -1 else 0) {
             canvas.save()
             for (t in transforms) transform(t, null, settings, canvas)
-            val path = canvas.buildRemotePathFromBezier(animateBezier(mask.path!!, settings))
+            val path =
+              canvas.buildRemotePathFromBezier(animateBezier(checkNotNull(mask.path), settings))
             val paint = if (mask.inverted) removeAlpha else opaque
             canvas.drawPath(path, paint = paint)
             canvas.drawConditionally(expansion.isGreaterThan(0f.rf)) {
@@ -273,7 +316,7 @@ internal fun LayerEffects(
           canvas.drawSurface(matteBitmap, if (inverted) removeAlpha else keepAlpha)
         }
       }
-      canvas.withContainingSurface(containingSurface) {
+      canvas.withContainingSurface(containingSurface, settings) {
         canvas.drawSurface(
           target,
           RemotePaint {

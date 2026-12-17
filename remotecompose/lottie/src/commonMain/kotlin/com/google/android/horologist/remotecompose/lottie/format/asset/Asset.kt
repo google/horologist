@@ -81,9 +81,9 @@ internal object AssetSerializer : JsonContentPolymorphicSerializer<Asset>(Asset:
   override fun selectDeserializer(element: JsonElement): DeserializationStrategy<Asset> {
     val jsonObject = element.jsonObject
     return when {
-      jsonObject.containsKey("layers") -> PrecompAsset.serializer()
-      jsonObject.containsKey("w") || jsonObject.containsKey("h") -> ImageAsset.serializer()
-      jsonObject.containsKey("p") || jsonObject.containsKey("u") -> {
+      "layers" in jsonObject -> PrecompAsset.serializer()
+      "w" in jsonObject || "h" in jsonObject -> ImageAsset.serializer()
+      "p" in jsonObject || "u" in jsonObject -> {
         val path = jsonObject["p"]?.jsonPrimitive?.contentOrNull.orEmpty()
         val type = jsonObject["t"]?.jsonPrimitive?.contentOrNull.orEmpty()
         if (

@@ -392,7 +392,7 @@ private fun liveIntersection(inputs: List<RemoteFloat>): List<RemoteFloat> {
       val snapshotFn = writer.createFloatFunction(snapshotOutputs)
       writer.endFloatFunction()
       writer.callFloatFunction(snapshotFn, bestT, bestU)
-      snapshotOutputs.forEach { reference ->
+      for (reference in snapshotOutputs) {
         check(Utils.idFromNan(reference) < Limits.MAX_STATE_DATA) {
           "Lottie geometry exceeds RC's ${Limits.MAX_STATE_DATA}-entry float-state limit"
         }

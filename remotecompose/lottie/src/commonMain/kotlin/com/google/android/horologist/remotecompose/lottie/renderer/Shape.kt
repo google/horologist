@@ -106,10 +106,10 @@ internal fun RenderShapes(
   val shapeGroups = gatherShapes(shapes, animationSettings)
   val effectSurface = LocalEffectSurface.current
 
-  // Aspect-ratio scaling and centering is applied once, at the top level, by the
-  // drawWithContent modifier in LottieAnimation - shapes draw in raw Lottie coordinates here.
+  // Aspect-ratio scaling and centering is applied inside each child RemoteCanvas via
+  // withContainingSurface when drawing directly to the screen (so RenderNode clipping works).
   RemoteCanvas(modifier = RemoteModifier.fillMaxSize()) {
-    remoteCanvas.withContainingSurface(effectSurface) {
+    remoteCanvas.withContainingSurface(effectSurface, animationSettings) {
       val hasMasks = masks.any { it.mode != MaskMode.None && it.path != null }
       val needsSave = matteContext != null || hasMasks
       if (needsSave) {
@@ -149,7 +149,10 @@ internal fun RenderShapes(
             shape.draw(this, remoteCanvas, layerOpacity)
           }
         }
-        remoteCanvas.applyStrokeDetails(null)
+        remoteCanvas.applyStrokeDetails(
+          style = null,
+          clearPathEffect = shapeGroup.style.dashPattern != null,
+        )
 
         for (transform in transformStack) {
           remoteCanvas.restore()
@@ -406,20 +409,23 @@ private fun emitStyledShapes(
   val styledGroupShapes = currentGroups.map {
     if (fillRule != FillRule.NonZero) it.withFillRule(fillRule) else it
   }
-  if (hasVaryingOpacity) {
-    for (instance in styledGeometries.reversed()) {
-      val instanceStyle =
-        if (instance.opacityMultiplier.constantValueOrNull == 1f) {
-          style
-        } else {
-          RemoteStyleWithOpacity(style, instance.opacityMultiplier)
-        }
-      shapeGroups.add(StyledShapes(listOf(instance.shape), instanceStyle))
+  when {
+    hasVaryingOpacity -> {
+      for (instance in styledGeometries.reversed()) {
+        val instanceStyle =
+          if (instance.opacityMultiplier.constantValueOrNull == 1f) {
+            style
+          } else {
+            RemoteStyleWithOpacity(style, instance.opacityMultiplier)
+          }
+        shapeGroups.add(StyledShapes(listOf(instance.shape), instanceStyle))
+      }
     }
-  } else if (styledGeometries.isNotEmpty() || (isFill && styledGroupShapes.isNotEmpty())) {
-    val contours =
-      styledGeometries.map { it.shape } + if (isFill) styledGroupShapes else emptyList()
-    shapeGroups.add(StyledShapes(contours, style))
+    styledGeometries.isNotEmpty() || (isFill && styledGroupShapes.isNotEmpty()) -> {
+      val contours =
+        styledGeometries.map { it.shape } + if (isFill) styledGroupShapes else emptyList()
+      shapeGroups.add(StyledShapes(contours, style))
+    }
   }
 
   if (styledGroupShapes.isNotEmpty() && (hasVaryingOpacity || !isFill)) {
@@ -444,23 +450,27 @@ internal fun mergeCompoundPaths(shapes: List<RemoteShape>): List<RemoteShape> {
     rule = null
   }
   for (shape in shapes) {
-    if (shape is RemoteLottiePath && shape.trim == null) {
-      if (pending.isNotEmpty() && shape.fillRule != rule) flush()
-      rule = shape.fillRule
-      pending.addAll(shape.path)
-    } else if (shape is RemoteGroup) {
-      flush()
-      result.add(
-        RemoteGroup(
-          childShapes = shape.childShapes.map { it.copy(shapes = mergeCompoundPaths(it.shapes)) },
-          animationSettings = shape.animationSettings,
-          transform = shape.transform,
-          opacityMultiplier = shape.opacityMultiplier,
+    when {
+      shape is RemoteLottiePath && shape.trim == null -> {
+        if (pending.isNotEmpty() && shape.fillRule != rule) flush()
+        rule = shape.fillRule
+        pending.addAll(shape.path)
+      }
+      shape is RemoteGroup -> {
+        flush()
+        result.add(
+          RemoteGroup(
+            childShapes = shape.childShapes.map { it.copy(shapes = mergeCompoundPaths(it.shapes)) },
+            animationSettings = shape.animationSettings,
+            transform = shape.transform,
+            opacityMultiplier = shape.opacityMultiplier,
+          )
         )
-      )
-    } else {
-      flush()
-      result.add(shape)
+      }
+      else -> {
+        flush()
+        result.add(shape)
+      }
     }
   }
   flush()
@@ -730,36 +740,39 @@ internal fun applyMatteClip(
       val asset = animationSettings.assets[matteLayer.refId] as? PrecompAsset
       if (asset != null) {
         for (childLayer in asset.layers) {
-          if (childLayer.hidden?.constantValue == true) continue
-          if (childLayer is ShapeLayer) {
-            val childTransforms = childLayer.transform?.let { listOf(it) } ?: emptyList()
-            for (t in childTransforms) {
-              transform(t, null, animationSettings, canvas)
-            }
-            clipShapes(childLayer.shapes, animationSettings, canvas)
-            for (t in childTransforms.reversed()) {
-              inverseTransform(t, animationSettings, canvas)
-            }
-          } else if (childLayer is SolidColorLayer) {
-            val childTransforms = childLayer.transform?.let { listOf(it) } ?: emptyList()
-            for (t in childTransforms) {
-              transform(t, null, animationSettings, canvas)
-            }
-            val rcPath =
-              RemotePath().apply {
-                reset()
-                moveTo(0f, 0f)
-                lineTo(childLayer.solidWidth.constantValue.toFloat(), 0f)
-                lineTo(
-                  childLayer.solidWidth.constantValue.toFloat(),
-                  childLayer.solidHeight.constantValue.toFloat(),
-                )
-                lineTo(0f, childLayer.solidHeight.constantValue.toFloat())
-                close()
+          if (childLayer.hidden.constantValue == true) continue
+          when {
+            childLayer is ShapeLayer -> {
+              val childTransforms = childLayer.transform?.let { listOf(it) } ?: emptyList()
+              for (t in childTransforms) {
+                transform(t, null, animationSettings, canvas)
               }
-            canvas.clipPath(rcPath)
-            for (t in childTransforms.reversed()) {
-              inverseTransform(t, animationSettings, canvas)
+              clipShapes(childLayer.shapes, animationSettings, canvas)
+              for (t in childTransforms.reversed()) {
+                inverseTransform(t, animationSettings, canvas)
+              }
+            }
+            childLayer is SolidColorLayer -> {
+              val childTransforms = childLayer.transform?.let { listOf(it) } ?: emptyList()
+              for (t in childTransforms) {
+                transform(t, null, animationSettings, canvas)
+              }
+              val rcPath =
+                RemotePath().apply {
+                  reset()
+                  moveTo(0f, 0f)
+                  lineTo(childLayer.solidWidth.constantValue.toFloat(), 0f)
+                  lineTo(
+                    childLayer.solidWidth.constantValue.toFloat(),
+                    childLayer.solidHeight.constantValue.toFloat(),
+                  )
+                  lineTo(0f, childLayer.solidHeight.constantValue.toFloat())
+                  close()
+                }
+              canvas.clipPath(rcPath)
+              for (t in childTransforms.reversed()) {
+                inverseTransform(t, animationSettings, canvas)
+              }
             }
           }
         }

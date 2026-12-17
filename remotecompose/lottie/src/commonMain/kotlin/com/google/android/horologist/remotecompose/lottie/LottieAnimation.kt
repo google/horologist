@@ -23,9 +23,7 @@ import androidx.compose.remote.creation.Rc.Time.ANIMATION_TIME
 import androidx.compose.remote.creation.compose.layout.RemoteAlignment
 import androidx.compose.remote.creation.compose.layout.RemoteBox
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
-import androidx.compose.remote.creation.compose.layout.RemoteOffset
 import androidx.compose.remote.creation.compose.modifier.RemoteModifier
-import androidx.compose.remote.creation.compose.modifier.drawWithContent
 import androidx.compose.remote.creation.compose.state.RemoteFloat
 import androidx.compose.remote.creation.compose.state.floor
 import androidx.compose.remote.creation.compose.state.min
@@ -156,29 +154,8 @@ internal fun LottieAnimation(
     val ancestorTransforms =
       remember(animation.layers) { buildAncestorTransforms(animation.layers) }
 
-    val lottieWidth = animation.width.rf
-    val lottieHeight = animation.height.rf
-
-    val scaleModifier = RemoteModifier.drawWithContent {
-      val canvasWidth = size.width
-      val canvasHeight = size.height
-
-      val scaleX = canvasWidth / lottieWidth
-      val scaleY = canvasHeight / lottieHeight
-      val scale = min(scaleX, scaleY)
-
-      val scaledWidth = lottieWidth * scale
-      val scaledHeight = lottieHeight * scale
-      val dx = (canvasWidth - scaledWidth) / 2.rf
-      val dy = (canvasHeight - scaledHeight) / 2.rf
-
-      translate(dx, dy) {
-        scale(scale, pivot = RemoteOffset.Zero) { this@drawWithContent.drawContent() }
-      }
-    }
-
     RemoteBox(
-      modifier = modifier.then(scaleModifier),
+      modifier = modifier,
       // TODO: 496943072 - ANDROID_NATIVE player doesn't support clipping yet, so we need to avoid
       // clipping for now until it does. coming in cl/893506559
       // .clip(RemoteRectangleShape)
@@ -201,12 +178,16 @@ internal fun LottieAnimation(
 internal fun resolveMatteSourceIndices(layers: List<Layer>): Set<Int> =
   layers
     .mapIndexedNotNull { index, layer ->
-      if (layer.matteParent != null) {
-        layer.matteParent
-      } else if (layer.matteMode != MatteMode.Normal && index > 0) {
-        layers[index - 1].index
-      } else {
-        null
+      when {
+        layer.matteParent != null -> {
+          layer.matteParent
+        }
+        layer.matteMode != MatteMode.Normal && index > 0 -> {
+          layers[index - 1].index
+        }
+        else -> {
+          null
+        }
       }
     }
     .toSet()
@@ -235,12 +216,16 @@ internal fun resolveLayerMatteContext(
     return null
   }
   val matteLayer =
-    (if (layer.matteParent != null) {
-      layers.firstOrNull { it.index == layer.matteParent }
-    } else if (index > 0) {
-      layers[index - 1]
-    } else {
-      null
+    (when {
+      layer.matteParent != null -> {
+        layers.firstOrNull { it.index == layer.matteParent }
+      }
+      index > 0 -> {
+        layers[index - 1]
+      }
+      else -> {
+        null
+      }
     }) ?: return null
   val matteMode = if (layer.matteMode != MatteMode.Normal) layer.matteMode else MatteMode.Alpha
   val transforms =

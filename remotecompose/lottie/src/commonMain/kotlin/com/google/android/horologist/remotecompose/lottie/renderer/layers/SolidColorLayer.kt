@@ -78,7 +78,7 @@ internal fun SolidColorLayer(
   val effectSurface = LocalEffectSurface.current
 
   RemoteCanvas(modifier = RemoteModifier.fillMaxSize()) {
-    remoteCanvas.withContainingSurface(effectSurface) {
+    remoteCanvas.withContainingSurface(effectSurface, animationSettings) {
       if (needsSave) {
         remoteCanvas.save()
       }

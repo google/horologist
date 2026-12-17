@@ -1,6 +1,6 @@
 {
     "formatVersion": "compose-preview-history/v1",
-    "generatedFrom": "5d5c6ef9f0459a7aa6bd24267adb9a08f4edcb1e",
+    "generatedFrom": "fa34ac2b1a6e546fcc4215d44ada757ce916e35a",
     "previews": {
         "ai:sample:wear-gemini/com.google.android.horologist.ai.sample.wear.gemini.activity.WearAppKt.DefaultPreview_Devices - Small Round": {
             "path": "renders/ai:sample:wear-gemini/DefaultPreview_Devices_Small_Round-1732729b.png",
@@ -16444,6 +16444,13 @@
             "path": "renders/sample/AnimatedAllStylesComparisonPreview_All_4_Animation_Styles_Comparison-6e297f54.gif",
             "versions": [
                 {
+                    "blob": "74a402bfc5e9a1a82b290a45fd0dea20fcd6b34f",
+                    "commit": "fa34ac2b1a6e546fcc4215d44ada757ce916e35a",
+                    "date": "2026-12-17T12:02:24Z",
+                    "sourceSha": "3173e30e",
+                    "commits": 1
+                },
+                {
                     "blob": "0129aad011ab1d75c039463e1ab3ca68ce116fa5",
                     "commit": "5d5c6ef9f0459a7aa6bd24267adb9a08f4edcb1e",
                     "date": "2026-12-17T11:48:48Z",
@@ -16514,7 +16521,7 @@
                     "commits": 1
                 }
             ],
-            "observations": 10,
+            "observations": 11,
             "unstable": false,
             "flapCount": 0
         },

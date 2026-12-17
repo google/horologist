@@ -320,7 +320,13 @@ fun AnimatedStyle4CarryOdometerPreview() {
 @Composable
 fun AnimatedAllStylesComparisonPreview() {
   RemoteCounterPreviewHost(widthDp = 260, heightDp = 236, cycleDurationMs = 3200) {
-    RemoteAnimatedCounterComparisonDemo()
+    val t = rememberNamedRemoteFloat("preview_time_sec", 0f.rf)
+    val (fromSteps, toSteps, progress) = computeTimelineTransition(t, stageDurationSec = 1.6f)
+    RemoteAnimatedCounterComparisonDemo(
+      fromSteps = fromSteps,
+      toSteps = toSteps,
+      progressOverride = progress,
+    )
   }
 }
 

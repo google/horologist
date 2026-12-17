@@ -102,7 +102,7 @@ class DownloadBenchmark {
           "$command \"$argument\" " +
           "-n " +
           "com.google.android.horologist.mediasample/" +
-          "com.google.android.horologist.mediasample.testing.BenchmarkBroadcastReceiver"
+          "com.google.android.horologist.mediasample.testing.BenchmarkBroadcastReceiver",
       )
     println("sent $result")
   }

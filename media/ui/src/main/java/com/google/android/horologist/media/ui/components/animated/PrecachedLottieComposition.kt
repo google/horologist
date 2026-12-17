@@ -42,7 +42,7 @@ internal class ReadyLottieCompositionResult(override val value: LottieCompositio
 @SuppressLint("RestrictedApi")
 @Composable
 internal fun rememberPrecachedLottieComposition(
-  spec: LottieCompositionSpec
+  spec: LottieCompositionSpec,
 ): LottieCompositionResult {
   val context = LocalContext.current
   val isInspection = LocalInspectionMode.current

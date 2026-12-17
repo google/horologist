@@ -99,7 +99,7 @@ public fun UnboundedRippleIconButton(
             IconButtonDefaults.DefaultButtonSize
           } else {
             (rippleRadius * 2f)
-          }
+          },
         )
         .clickable(
           interactionSource = interactionSource,
@@ -115,7 +115,7 @@ public fun UnboundedRippleIconButton(
             Modifier.border(border = border, shape = shape)
           } else {
             Modifier
-          }
+          },
         )
         .drawBehind {
           // The clip above already shapes the fill. Filling the outline again would anti-alias

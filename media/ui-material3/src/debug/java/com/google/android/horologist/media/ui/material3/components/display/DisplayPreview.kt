@@ -44,7 +44,7 @@ fun TextMediaDisplayLongTextPreview() {
 fun TrackMediaDisplayPreview() {
   MaterialTheme {
     TrackMediaDisplay(
-      media = MediaUiModel.Ready(id = "1", title = "Midnight City", subtitle = "M83")
+      media = MediaUiModel.Ready(id = "1", title = "Midnight City", subtitle = "M83"),
     )
   }
 }

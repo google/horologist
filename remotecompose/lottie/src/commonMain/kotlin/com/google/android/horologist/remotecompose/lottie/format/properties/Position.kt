@@ -162,7 +162,7 @@ internal data class PositionPropertyKeyframe(
 internal object BasePositionPropertySerializer :
   JsonContentPolymorphicSerializer<BasePositionProperty>(BasePositionProperty::class) {
   override fun selectDeserializer(
-    element: JsonElement
+    element: JsonElement,
   ): DeserializationStrategy<BasePositionProperty> {
     val obj = element as? JsonObject ?: throw SerializationException("Expected JSON object")
     val isSplit =
@@ -178,7 +178,7 @@ internal object BasePositionPropertySerializer :
       0 -> StaticPositionProperty.serializer()
       null ->
         throw SerializationException(
-          "Position property missing required 'a' field per Lottie schema"
+          "Position property missing required 'a' field per Lottie schema",
         )
       else -> throw SerializationException("Field 'a' must be 0 or 1, but was $animated")
     }

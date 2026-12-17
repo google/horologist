@@ -60,7 +60,7 @@ class PlaylistMapperTest {
             artworkUrl = artworkUrl,
             title = title,
             artist = artist,
-          )
+          ),
         ),
       )
 
@@ -81,9 +81,9 @@ class PlaylistMapperTest {
               title = title,
               artist = artist,
               artworkUri = artworkUrl,
-            )
+            ),
           ),
-        )
+        ),
       )
   }
 }

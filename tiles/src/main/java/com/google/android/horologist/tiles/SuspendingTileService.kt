@@ -64,7 +64,7 @@ public abstract class SuspendingTileService : TileService(), LifecycleOwner {
   public abstract suspend fun tileRequest(requestParams: TileRequest): Tile
 
   final override fun onTileResourcesRequest(
-    requestParams: ResourcesRequest
+    requestParams: ResourcesRequest,
   ): ListenableFuture<Resources> = launch { resourcesRequest(requestParams) }
 
   /**

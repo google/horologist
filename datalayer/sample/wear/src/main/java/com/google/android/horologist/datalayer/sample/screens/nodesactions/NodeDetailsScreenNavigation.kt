@@ -40,7 +40,7 @@ const val nodeDetailsScreenRoute =
 
 internal class NodeDetailsScreenArgs(val nodeId: String, val appInstalled: Boolean) {
   constructor(
-    savedStateHandle: SavedStateHandle
+    savedStateHandle: SavedStateHandle,
   ) : this(
     URLDecoder.decode(checkNotNull(savedStateHandle[nodeIdArg]), URL_CHARACTER_ENCODING),
     checkNotNull(savedStateHandle[appInstalledArg]),

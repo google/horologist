@@ -59,13 +59,13 @@ public open class StreamlineSignInViewModel(private val authUserRepository: Auth
 
             authUsers.size == 1 -> {
               StreamlineSignInScreenState.SingleAccountAvailable(
-                AccountUiModelMapper.map(authUsers.first())
+                AccountUiModelMapper.map(authUsers.first()),
               )
             }
 
             else -> {
               StreamlineSignInScreenState.MultipleAccountsAvailable(
-                authUsers.map(AccountUiModelMapper::map)
+                authUsers.map(AccountUiModelMapper::map),
               )
             }
           }

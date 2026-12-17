@@ -101,10 +101,10 @@ public fun MarqueeTextMediaDisplay(
                   textStyle.fontSize,
                   textStyle.fontSize,
                   PlaceholderVerticalAlign.TextCenter,
-                )
+                ),
               ) {
                 MediaTitleIcon(titleIcon)
-              }
+              },
           )
         } else {
           emptyMap()

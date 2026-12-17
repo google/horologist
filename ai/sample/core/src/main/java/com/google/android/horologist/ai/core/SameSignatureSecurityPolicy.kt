@@ -42,7 +42,7 @@ class SameSignatureSecurityPolicy(
 
     if (requiredPackageName != null && requiredPackageName !in peerPackages) {
       return Status.PERMISSION_DENIED.withDescription(
-        "Peer uid $uid is not package $requiredPackageName"
+        "Peer uid $uid is not package $requiredPackageName",
       )
     }
 
@@ -59,7 +59,7 @@ class SameSignatureSecurityPolicy(
     }
 
     return Status.PERMISSION_DENIED.withDescription(
-      "Peer uid $uid is not signed with the same certificate"
+      "Peer uid $uid is not signed with the same certificate",
     )
   }
 }

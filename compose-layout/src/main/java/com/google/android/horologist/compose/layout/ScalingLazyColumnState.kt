@@ -119,7 +119,7 @@ public class ScalingLazyColumnState(
 @Deprecated("Use rememberResponsiveColumnState")
 public fun rememberColumnState(
   @Suppress("DEPRECATION")
-  factory: ScalingLazyColumnState.Factory = ScalingLazyColumnDefaults.responsive()
+  factory: ScalingLazyColumnState.Factory = ScalingLazyColumnDefaults.responsive(),
 ): ScalingLazyColumnState {
   val columnState = factory.create()
 

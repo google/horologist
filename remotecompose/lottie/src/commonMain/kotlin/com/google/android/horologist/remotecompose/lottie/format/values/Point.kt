@@ -89,7 +89,7 @@ internal object PointSerializer : KSerializer<Point> {
         ?: throw SerializationException("Point must be a JSON array of coordinates")
     if (array.size < 2) {
       throw SerializationException(
-        "Point must have at least 2 coordinates [x, y], but had ${array.size}"
+        "Point must have at least 2 coordinates [x, y], but had ${array.size}",
       )
     }
     val x =
@@ -107,7 +107,7 @@ internal object PointSerializer : KSerializer<Point> {
       buildJsonArray {
         add(JsonPrimitive(value.x.constantValue))
         add(JsonPrimitive(value.y.constantValue))
-      }
+      },
     )
   }
 }

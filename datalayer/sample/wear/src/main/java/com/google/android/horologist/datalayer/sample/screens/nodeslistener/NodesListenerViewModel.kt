@@ -58,7 +58,7 @@ constructor(private val wearDataLayerAppHelper: WearDataLayerAppHelper) : ViewMo
     wearDataLayerAppHelper.connectedAndInstalledNodes.collect { nodes ->
       _uiState.value =
         NodesListenerScreenState.Loaded(
-          nodeList = nodes.mapTo(mutableSetOf()) { it.toNodesUIMapper() }
+          nodeList = nodes.mapTo(mutableSetOf()) { it.toNodesUIMapper() },
         )
     }
   }

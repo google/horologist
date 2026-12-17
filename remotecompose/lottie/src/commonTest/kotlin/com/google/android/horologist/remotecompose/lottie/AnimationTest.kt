@@ -53,7 +53,7 @@ class AnimationTest {
               frame = 0f.rf,
               value = listOf(1f.rf, 2f.rf, 3f.rf),
               hold = false.rb,
-            )
+            ),
           ),
       )
 

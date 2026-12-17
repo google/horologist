@@ -70,7 +70,7 @@ class PlaylistRepositorySyncable(
           playlistLocalDataSource.upsert(remotePlaylists.filter { ids.contains(it.id) })
         } else {
           mediaLocalDataSource.upsert(
-            remotePlaylists.flatMap(Playlist::mediaList).filter { ids.contains(it.id) }.distinct()
+            remotePlaylists.flatMap(Playlist::mediaList).filter { ids.contains(it.id) }.distinct(),
           )
         }
       },

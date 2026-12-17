@@ -48,7 +48,7 @@ public fun SeekToNextButton(
     onClick = onClick,
     icon =
       ImageVector.vectorResource(
-        com.google.android.horologist.media.ui.material3.R.drawable.rounded_skip_next_24
+        com.google.android.horologist.media.ui.material3.R.drawable.rounded_skip_next_24,
       ),
     contentDescription = contentDescription,
     modifier = modifier,

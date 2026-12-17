@@ -165,7 +165,7 @@ class NetworkAwareDownloadListenerTest {
     override val pinned: Flow<Set<NetworkType>> = MutableStateFlow(emptySet())
 
     override fun requestHighBandwidthNetwork(
-      request: HighBandwidthRequest
+      request: HighBandwidthRequest,
     ): HighBandwidthConnectionLease {
       activeLeaseCount++
       return object : HighBandwidthConnectionLease {

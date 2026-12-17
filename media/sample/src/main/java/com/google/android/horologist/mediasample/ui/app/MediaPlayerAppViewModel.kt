@@ -81,7 +81,7 @@ constructor(
               UiMessage(
                 message = resourceProvider.getString(R.string.sample_network_error),
                 error = true,
-              )
+              ),
             )
           }
 
@@ -152,7 +152,10 @@ constructor(
       }
     } catch (e: IOException) {
       snackbarManager.showMessage(
-        UiMessage(message = resourceProvider.getString(R.string.sample_network_error), error = true)
+        UiMessage(
+          message = resourceProvider.getString(R.string.sample_network_error),
+          error = true,
+        ),
       )
     }
   }

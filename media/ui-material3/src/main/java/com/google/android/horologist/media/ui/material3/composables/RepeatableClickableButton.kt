@@ -100,7 +100,7 @@ public fun RepeatableClickableButton(
             Modifier.border(border, shape)
           } else {
             Modifier
-          }
+          },
         )
         .background(color = containerColor.value, shape = shape),
   ) {

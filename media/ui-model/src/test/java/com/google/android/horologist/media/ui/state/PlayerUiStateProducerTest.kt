@@ -56,7 +56,7 @@ class PlayerUiStateProducerTest {
               timestamp = 0.toDuration(DurationUnit.SECONDS),
               cause = PlaybackStateEvent.Cause.Other,
             ),
-        )
+        ),
       )
 
     // then
@@ -82,12 +82,12 @@ class PlayerUiStateProducerTest {
                 durationMs = 20000,
                 positionSpeed = 1f,
                 eventTimestamp = 0,
-              )
+              ),
             ),
           seekBackButtonIncrement = SeekButtonIncrement.Unknown,
           seekForwardButtonIncrement = SeekButtonIncrement.Unknown,
           connected = true,
-        )
+        ),
       )
   }
 }

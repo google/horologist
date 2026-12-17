@@ -83,7 +83,7 @@ public fun PlaceholderChip(
               .clip(RoundedCornerShape(12.dp))
               .fillMaxWidth()
               .height(12.dp)
-              .placeholder(placeholderState)
+              .placeholder(placeholderState),
         )
         Spacer(Modifier.size(8.dp))
       }
@@ -97,7 +97,7 @@ public fun PlaceholderChip(
                 .padding(end = 30.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .height(12.dp)
-                .placeholder(placeholderState)
+                .placeholder(placeholderState),
           )
         }
       } else {
@@ -110,7 +110,7 @@ public fun PlaceholderChip(
             modifier =
               Modifier.clip(CircleShape)
                 .size(ChipDefaults.LargeIconSize)
-                .placeholder(placeholderState)
+                .placeholder(placeholderState),
           )
         }
       } else {

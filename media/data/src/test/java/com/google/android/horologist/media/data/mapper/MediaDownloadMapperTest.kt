@@ -56,7 +56,7 @@ class MediaDownloadMapperTest {
           media = media,
           status = MediaDownload.Status.Idle,
           size = MediaDownload.Size.Unknown,
-        )
+        ),
       )
   }
 
@@ -91,7 +91,7 @@ class MediaDownloadMapperTest {
           media = media,
           status = MediaDownload.Status.Idle,
           size = MediaDownload.Size.Known(size),
-        )
+        ),
       )
   }
 
@@ -133,8 +133,8 @@ class MediaDownloadMapperTest {
             media = media,
             status = MediaDownload.Status.Idle,
             size = MediaDownload.Size.Known(size),
-          )
-        )
+          ),
+        ),
       )
   }
 }

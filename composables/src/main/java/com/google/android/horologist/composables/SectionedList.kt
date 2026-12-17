@@ -186,7 +186,7 @@ public class SectionedListScope {
           emptyContent = scope.emptyContent,
           footerContent = scope.footerContent,
           footerVisibleStates = scope.footerVisibleStates,
-        )
+        ),
       )
     }
   }

@@ -51,7 +51,7 @@ public class AudioOffloadManager(private val errorReporter: ErrorReporter) {
         errors = listOf(),
         offloadTimes = OffloadTimes(),
         audioOffloadPreferences = DEFAULT,
-      )
+      ),
     )
   public val offloadStatus: StateFlow<AudioOffloadStatus> = _offloadStatus.asStateFlow()
 

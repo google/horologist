@@ -65,7 +65,7 @@ object FakeNetworkModule {
       override val pinned: Flow<Set<NetworkType>> = flowOf()
 
       override fun requestHighBandwidthNetwork(
-        request: HighBandwidthRequest
+        request: HighBandwidthRequest,
       ): HighBandwidthConnectionLease {
         return object : HighBandwidthConnectionLease {
           override suspend fun awaitGranted(timeout: Duration): Boolean {

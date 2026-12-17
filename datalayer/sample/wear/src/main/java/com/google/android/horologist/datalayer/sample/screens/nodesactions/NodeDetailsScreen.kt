@@ -156,7 +156,7 @@ fun NodeDetailsScreen(
       onTimeout = {
         showSuccessDialog = false
         onDialogDismiss()
-      }
+      },
     ) {
       Icon(
         paintable = ImageVectorPaintable(imageVector = Icons.Default.Done),
@@ -182,7 +182,7 @@ fun NodeDetailsScreen(
       onTimeout = {
         showFailureDialog = false
         onDialogDismiss()
-      }
+      },
     ) {
       Icon(
         paintable = ImageVectorPaintable(imageVector = Icons.Default.Close),

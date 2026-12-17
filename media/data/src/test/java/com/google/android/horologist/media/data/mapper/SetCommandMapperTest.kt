@@ -69,7 +69,7 @@ class SetCommandMapperTest {
           Command.SkipToPreviousMedia,
           Command.SkipToNextMedia,
           Command.SetShuffle,
-        )
+        ),
       )
   }
 
@@ -92,7 +92,7 @@ class SetCommandMapperTest {
           Command.SkipToPreviousMedia,
           Command.SkipToNextMedia,
           Command.SetShuffle,
-        )
+        ),
       )
   }
 }

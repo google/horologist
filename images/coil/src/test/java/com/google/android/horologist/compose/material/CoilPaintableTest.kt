@@ -134,7 +134,7 @@ class CoilPaintableTest : WearLegacyComponentTest() {
           ImageRequest.Builder(LocalContext.current)
             .data(sample_image)
             .transformations(CircleCropTransformation())
-            .build()
+            .build(),
         )
 
       Image(

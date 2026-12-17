@@ -127,7 +127,7 @@ object NetworkModule {
   @Singleton
   @Provides
   fun highBandwidthRequester(
-    highBandwidthNetworkMediator: StandardHighBandwidthNetworkMediator
+    highBandwidthNetworkMediator: StandardHighBandwidthNetworkMediator,
   ): HighBandwidthNetworkMediator = highBandwidthNetworkMediator
 
   @Singleton
@@ -155,7 +155,7 @@ object NetworkModule {
             networkingRulesEngine = rulesEngine,
             highBandwidthNetworkMediator = highBandwidthNetworkMediator.get(),
             networkRepository = networkRepository,
-          )
+          ),
         )
         // Optional: network-level guardrail and logging/byte-accounting event listener
         .addNetworkInterceptor(RequestVerifyingInterceptor(networkingRulesEngine = rulesEngine))
@@ -165,7 +165,7 @@ object NetworkModule {
             networkRepository = networkRepository,
             delegateEventListenerFactory = okhttpClient.eventListenerFactory,
             dataRequestRepository = dataRequestRepository,
-          )
+          ),
         )
         .build()
     } else {
@@ -177,7 +177,7 @@ object NetworkModule {
             networkRepository,
             okhttpClient.eventListenerFactory,
             dataRequestRepository,
-          )
+          ),
         )
         .build()
     }

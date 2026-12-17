@@ -45,7 +45,7 @@ class MediaEntityMapperTest {
           artworkUrl = artworkUri,
           title = title,
           artist = artist,
-        )
+        ),
       )
   }
 
@@ -65,7 +65,7 @@ class MediaEntityMapperTest {
     // then
     assertThat(result)
       .isEqualTo(
-        MediaEntity(mediaId = id, mediaUrl = uri, artworkUrl = "", title = title, artist = artist)
+        MediaEntity(mediaId = id, mediaUrl = uri, artworkUrl = "", title = title, artist = artist),
       )
   }
 }

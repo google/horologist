@@ -199,7 +199,7 @@ internal class A11ySnapshotTransformer : SnapshotTransformer {
           progress?.let {
             AccessibilityState.Progress(it.current, it.range, it.steps, hasProgressAction)
           },
-        )
+        ),
       )
     }
 

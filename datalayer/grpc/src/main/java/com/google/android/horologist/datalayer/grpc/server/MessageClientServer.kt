@@ -50,7 +50,7 @@ public class MessageClientServer(service: BindableService, coroutineScope: Corou
 
     val realRequest =
       method.methodDescriptor.parseRequest(
-        ByteArrayInputStream(request.request.value.toByteArray())
+        ByteArrayInputStream(request.request.value.toByteArray()),
       )
 
     listener.onReady()
@@ -62,7 +62,7 @@ public class MessageClientServer(service: BindableService, coroutineScope: Corou
 }
 
 internal class MessageServerCall<ReqT, ResT>(
-  private val _methodDescriptor: MethodDescriptor<ReqT, ResT>
+  private val _methodDescriptor: MethodDescriptor<ReqT, ResT>,
 ) : ServerCall<ReqT, ResT>() {
   internal val channel: Channel<ResT> = Channel(capacity = 1)
 

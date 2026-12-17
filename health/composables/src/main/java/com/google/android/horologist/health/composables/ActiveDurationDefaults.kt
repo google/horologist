@@ -15,6 +15,7 @@
  */
 
 package com.google.android.horologist.health.composables
+
 public class ActiveDurationDefaults {
   public companion object {
     public const val HH_MM_SS: String = "%1\$02d:%2\$02d:%3\$02d"

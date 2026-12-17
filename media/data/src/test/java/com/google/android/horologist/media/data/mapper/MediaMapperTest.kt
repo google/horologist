@@ -58,7 +58,7 @@ class MediaMapperTest {
             .setArtist(artist)
             .setAlbumArtist(albumArtist)
             .setArtworkUri(Uri.parse(artworkUri))
-            .build()
+            .build(),
         )
         .build()
 
@@ -111,7 +111,7 @@ class MediaMapperTest {
         .setMediaId(id)
         .setUri(Uri.parse(uri))
         .setMediaMetadata(
-          MediaMetadata.Builder().setTitle(title).setAlbumArtist(albumArtist).build()
+          MediaMetadata.Builder().setTitle(title).setAlbumArtist(albumArtist).build(),
         )
         .build()
 
@@ -186,7 +186,7 @@ class MediaMapperTest {
               put(uri, mediaItem.localConfiguration!!.uri)
               put(artist, mediaItem.mediaMetadata.artist!!)
             }
-        }
+        },
       )
 
     // when

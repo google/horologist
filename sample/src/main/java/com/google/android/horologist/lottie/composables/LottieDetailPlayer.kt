@@ -90,7 +90,7 @@ fun LottieDetailPlayer(
         padding(
           first = ScalingLazyColumnDefaults.ItemType.Text,
           last = ScalingLazyColumnDefaults.ItemType.Chip,
-        )
+        ),
     )
 
   ScreenScaffold(

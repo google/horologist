@@ -42,7 +42,7 @@ fun DatePickerPreview() {
 )
 fun DatePickerPreviewSmallDeviceWithLargeFontBold() {
   MaterialTheme(
-    typography = MaterialTheme.typography.copy { this.copy(fontWeight = FontWeight.Bold) }
+    typography = MaterialTheme.typography.copy { this.copy(fontWeight = FontWeight.Bold) },
   ) {
     DatePicker(onDateConfirm = {}, date = LocalDate.of(2022, 1, 25))
   }

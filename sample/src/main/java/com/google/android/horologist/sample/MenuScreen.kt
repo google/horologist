@@ -44,7 +44,7 @@ fun MenuScreen(modifier: Modifier = Modifier, navigateToRoute: (String) -> Unit)
         padding(
           first = ScalingLazyColumnDefaults.ItemType.Text,
           last = ScalingLazyColumnDefaults.ItemType.Chip,
-        )
+        ),
     )
 
   ScreenScaffold(scrollState = columnState) {

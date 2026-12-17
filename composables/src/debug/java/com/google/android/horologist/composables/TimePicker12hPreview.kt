@@ -42,7 +42,7 @@ fun TimePicker12hPreview() {
 )
 fun TimePicker12hPreviewSmallDeviceWithLargeFontBold() {
   MaterialTheme(
-    typography = MaterialTheme.typography.copy { this.copy(fontWeight = FontWeight.Bold) }
+    typography = MaterialTheme.typography.copy { this.copy(fontWeight = FontWeight.Bold) },
   ) {
     TimePickerWith12HourClock(time = LocalTime.of(10, 0, 0), onTimeConfirm = {})
   }

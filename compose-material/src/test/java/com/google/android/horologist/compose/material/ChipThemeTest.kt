@@ -53,7 +53,7 @@ class ChipThemeTest : WearLegacyComponentTest() {
     private val CustomShapes =
       Shapes(
         large =
-          CutCornerShape(topStart = 10.dp, topEnd = 20.dp, bottomStart = 10.dp, bottomEnd = 20.dp)
+          CutCornerShape(topStart = 10.dp, topEnd = 20.dp, bottomStart = 10.dp, bottomEnd = 20.dp),
       )
   }
 }

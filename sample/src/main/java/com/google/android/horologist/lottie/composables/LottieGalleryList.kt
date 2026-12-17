@@ -59,7 +59,7 @@ fun LottieGalleryList(
         padding(
           first = ScalingLazyColumnDefaults.ItemType.Text,
           last = ScalingLazyColumnDefaults.ItemType.Chip,
-        )
+        ),
     )
 
   val groupedByCategory = remember(catalog) { catalog.groupBy { it.category } }

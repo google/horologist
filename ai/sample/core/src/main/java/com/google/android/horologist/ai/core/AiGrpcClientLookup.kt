@@ -32,12 +32,12 @@ object AiGrpcClientLookup {
             Intent().apply {
               setAction("InferenceService")
               setPackage(packageName)
-            }
+            },
           ),
           context,
         )
         .securityPolicy(
-          SameSignatureSecurityPolicy(context.packageManager, context.packageName, packageName)
+          SameSignatureSecurityPolicy(context.packageManager, context.packageName, packageName),
         )
         .build()
 

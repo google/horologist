@@ -219,7 +219,7 @@ class RotaryVolumeControlsTest {
                 ),
               focusRequester = focusRequester,
             )
-            .testTag(ROTARY_TEST_TAG)
+            .testTag(ROTARY_TEST_TAG),
       ) {
         Box(modifier = Modifier.fillMaxSize()) {}
       }

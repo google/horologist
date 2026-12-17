@@ -68,7 +68,7 @@ fun PositionIndicatorAudit(route: AuditNavigation.PositionIndicator.Audit) {
         padding(
           first = ScalingLazyColumnDefaults.ItemType.Chip,
           last = ScalingLazyColumnDefaults.ItemType.Chip,
-        )
+        ),
     )
 
   ScreenScaffold(scrollState = columnState) {
@@ -79,7 +79,7 @@ fun PositionIndicatorAudit(route: AuditNavigation.PositionIndicator.Audit) {
             Modifier.height(20.dp)
               .fillMaxWidth()
               .clip(MaterialTheme.shapes.small)
-              .background(Color.DarkGray.copy(alpha = 0.5f))
+              .background(Color.DarkGray.copy(alpha = 0.5f)),
         )
       }
     }

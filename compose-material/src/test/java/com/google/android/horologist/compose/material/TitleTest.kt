@@ -38,7 +38,7 @@ class TitleTest : WearLegacyComponentTest() {
         text =
           "Title with a very very very very very very very very very very very very " +
             "very very very very very very very very very very very very very very very " +
-            "very very very very very very long text"
+            "very very very very very very long text",
       )
     }
   }
@@ -55,7 +55,7 @@ class TitleTest : WearLegacyComponentTest() {
         text =
           "Title with a very very very very very very very very very very very very " +
             "very very very very very very very very very very very very very very very " +
-            "very very very very very very long text"
+            "very very very very very very long text",
       )
     }
   }

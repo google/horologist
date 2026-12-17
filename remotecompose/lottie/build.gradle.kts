@@ -30,7 +30,7 @@ kotlin {
   compilerOptions {
     languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2)
     freeCompilerArgs.addAll(
-      listOf("-opt-in=androidx.compose.remote.player.compose.ExperimentalRemotePlayerApi")
+      listOf("-opt-in=androidx.compose.remote.player.compose.ExperimentalRemotePlayerApi"),
     )
   }
 

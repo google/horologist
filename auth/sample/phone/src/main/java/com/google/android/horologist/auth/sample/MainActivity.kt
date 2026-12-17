@@ -109,7 +109,7 @@ class MainActivity : ComponentActivity() {
   private fun onUpdateTokenDefault() {
     lifecycleScope.launch {
       tokenBundleRepositoryDefaultKey.update(
-        tokenBundle { accessToken = "${System.currentTimeMillis()}" }
+        tokenBundle { accessToken = "${System.currentTimeMillis()}" },
       )
     }
   }
@@ -117,7 +117,7 @@ class MainActivity : ComponentActivity() {
   private fun onUpdateTokenCustom() {
     lifecycleScope.launch {
       tokenBundleRepositoryCustomKey.update(
-        tokenBundle { accessToken = "${System.currentTimeMillis()}" }
+        tokenBundle { accessToken = "${System.currentTimeMillis()}" },
       )
     }
   }

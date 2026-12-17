@@ -343,7 +343,7 @@ private fun ButtonsContent(
               imageVector = Icons.Default.Shuffle,
               contentDescription =
                 stringResource(
-                  id = R.string.horologist_playlist_download_button_shuffle_content_description
+                  id = R.string.horologist_playlist_download_button_shuffle_content_description,
                 ),
             )
           }
@@ -356,7 +356,7 @@ private fun ButtonsContent(
               imageVector = Icons.Filled.PlayArrow,
               contentDescription =
                 stringResource(
-                  id = R.string.horologist_playlist_download_button_play_content_description
+                  id = R.string.horologist_playlist_download_button_play_content_description,
                 ),
             )
           }
@@ -403,7 +403,7 @@ private fun <Collection> FirstButton(
         imageVector = Icons.Default.Close,
         contentDescription =
           stringResource(
-            id = R.string.horologist_playlist_download_progress_button_cancel_content_description
+            id = R.string.horologist_playlist_download_progress_button_cancel_content_description,
           ),
         modifier = Modifier.size(IconButtonDefaults.DefaultIconSize).align(Alignment.Center),
       )
@@ -419,7 +419,7 @@ private fun <Collection> FirstButton(
         imageVector = Icons.Default.Download,
         contentDescription =
           stringResource(
-            id = R.string.horologist_playlist_download_button_download_content_description
+            id = R.string.horologist_playlist_download_button_download_content_description,
           ),
       )
     }
@@ -436,7 +436,7 @@ private fun <Collection> FirstButton(
         imageVector = Icons.Default.DownloadDone,
         contentDescription =
           stringResource(
-            id = R.string.horologist_playlist_download_button_download_done_content_description
+            id = R.string.horologist_playlist_download_button_download_done_content_description,
           ),
       )
     }

@@ -111,7 +111,7 @@ fun ReEngageCustomPromptDemoScreen(
           dragHandle = null,
         ) {
           Column(
-            modifier = modifier.padding(16.dp).fillMaxWidth().verticalScroll(rememberScrollState())
+            modifier = modifier.padding(16.dp).fillMaxWidth().verticalScroll(rememberScrollState()),
           ) {
             Box(modifier = Modifier.padding(top = 24.dp).align(Alignment.CenterHorizontally)) {
               Icon(imageVector = Icons.Default.Watch, contentDescription = null)
@@ -146,8 +146,8 @@ fun ReEngageCustomPromptDemoScreen(
                 Text(
                   text =
                     stringResource(
-                      id = R.string.reengage_custom_prompt_demo_prompt_dismiss_button_label
-                    )
+                      id = R.string.reengage_custom_prompt_demo_prompt_dismiss_button_label,
+                    ),
                 )
               }
 
@@ -155,8 +155,8 @@ fun ReEngageCustomPromptDemoScreen(
                 Text(
                   text =
                     stringResource(
-                      id = R.string.reengage_custom_prompt_demo_prompt_confirm_button_label
-                    )
+                      id = R.string.reengage_custom_prompt_demo_prompt_confirm_button_label,
+                    ),
                 )
               }
             }
@@ -169,7 +169,7 @@ fun ReEngageCustomPromptDemoScreen(
           stringResource(
             id = R.string.reengage_custom_prompt_demo_result_label,
             stringResource(id = R.string.reengage_custom_prompt_demo_no_watches_found_label),
-          )
+          ),
         )
       }
 
@@ -178,7 +178,7 @@ fun ReEngageCustomPromptDemoScreen(
           stringResource(
             id = R.string.reengage_custom_prompt_demo_result_label,
             stringResource(id = R.string.reengage_custom_prompt_demo_prompt_positive_result_label),
-          )
+          ),
         )
       }
 
@@ -187,7 +187,7 @@ fun ReEngageCustomPromptDemoScreen(
           stringResource(
             id = R.string.reengage_custom_prompt_demo_result_label,
             stringResource(id = R.string.reengage_custom_prompt_demo_prompt_dismiss_result_label),
-          )
+          ),
         )
       }
 

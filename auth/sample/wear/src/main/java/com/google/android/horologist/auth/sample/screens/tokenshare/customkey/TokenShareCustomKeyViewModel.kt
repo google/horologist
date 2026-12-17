@@ -53,7 +53,7 @@ class TokenShareCustomKeyViewModel(tokenBundleRepository: TokenBundleRepository<
             registry = (application as SampleApplication).registry,
             serializer = TokenBundleSerializer,
             key = TOKEN_BUNDLE_CUSTOM_KEY,
-          )
+          ),
         )
       }
     }

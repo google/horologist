@@ -82,7 +82,7 @@ public class BinderConnection<T : IBinder>(
     //        }
 
     public inline fun <reified T : IBinder, reified S : Service> Lifecycle.bindService(
-      context: Context
+      context: Context,
     ): BinderConnection<T> {
       val connection = BinderConnection(context, T::class)
       addObserver(
@@ -94,13 +94,13 @@ public class BinderConnection<T : IBinder>(
           override fun onStop(owner: LifecycleOwner) {
             connection.unbind()
           }
-        }
+        },
       )
       return connection
     }
 
     public inline fun <reified T : IBinder, reified S : Service> CoroutineScope.bindService(
-      context: Context
+      context: Context,
     ): BinderConnection<T> {
       val connection = BinderConnection(context, T::class)
       launch {

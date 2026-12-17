@@ -84,7 +84,7 @@ fun MediaPlayerTestCase(
           volumeUiState = { VolumeUiStateMapper.map(volumeState = VolumeState(6, 10)) },
           displayIndicatorEvents = flowOf(),
         )
-      }
+      },
     ) {
       Box(modifier = Modifier.fillMaxSize()) {
         PagerScreen(state = rememberPagerState { 2 }) {

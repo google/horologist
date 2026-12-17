@@ -40,7 +40,7 @@ internal class Color(val argb: Int) {
     (((alpha * 255f).roundToInt().coerceIn(0, 255)) shl 24) or
       (((red * 255f).roundToInt().coerceIn(0, 255)) shl 16) or
       (((green * 255f).roundToInt().coerceIn(0, 255)) shl 8) or
-      ((blue * 255f).roundToInt().coerceIn(0, 255))
+      ((blue * 255f).roundToInt().coerceIn(0, 255)),
   )
 
   val alpha: Float

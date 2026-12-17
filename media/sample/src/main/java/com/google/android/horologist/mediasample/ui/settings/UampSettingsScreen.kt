@@ -143,7 +143,7 @@ fun UampSettingsScreen(
               Intent().apply {
                 setPackage(activity.packageName)
                 setAction("com.google.wear.ACTION_SHOW_LICENSE")
-              }
+              },
             )
           },
           enabled = true,

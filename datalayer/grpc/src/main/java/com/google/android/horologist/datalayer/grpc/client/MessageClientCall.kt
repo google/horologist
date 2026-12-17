@@ -101,7 +101,7 @@ public class MessageClientCall<ReqT, RespT>(
     val wrappedResponse = MessageResponse.parseFrom(responseBytes)
 
     return methodDescriptor.parseResponse(
-      ByteArrayInputStream(wrappedResponse.response.value.toByteArray())
+      ByteArrayInputStream(wrappedResponse.response.value.toByteArray()),
     )
   }
 

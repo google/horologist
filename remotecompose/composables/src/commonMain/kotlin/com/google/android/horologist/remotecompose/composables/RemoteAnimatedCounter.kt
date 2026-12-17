@@ -28,6 +28,7 @@ import androidx.compose.remote.creation.compose.layout.RemoteBox
 import androidx.compose.remote.creation.compose.layout.RemoteCanvas
 import androidx.compose.remote.creation.compose.layout.RemoteColumn
 import androidx.compose.remote.creation.compose.layout.RemoteComposable
+import androidx.compose.remote.creation.compose.layout.RemoteCornerRadius
 import androidx.compose.remote.creation.compose.layout.RemoteOffset
 import androidx.compose.remote.creation.compose.layout.RemoteRow
 import androidx.compose.remote.creation.compose.layout.RemoteSize
@@ -628,7 +629,7 @@ public fun RemoteStepsPillCard(
             paint = RemotePaint { color = ringActiveGreen },
             topLeft = RemoteOffset(w * 0.30f.rf, h * 0.46f.rf),
             size = RemoteSize(w * 0.40f.rf, h * 0.18f.rf),
-            cornerRadius = RemoteOffset(6f.rf, 6f.rf),
+            cornerRadius = RemoteCornerRadius(6f.rf, 6f.rf),
           )
           drawCircle(
             paint = RemotePaint { color = ringActiveGreen },

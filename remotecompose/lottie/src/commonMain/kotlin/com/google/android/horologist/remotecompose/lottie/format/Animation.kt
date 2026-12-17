@@ -72,5 +72,5 @@ internal data class FontShapeData(
   @SerialName("shapes")
   val shapes:
     List<com.google.android.horologist.remotecompose.lottie.format.graphicelement.GraphicElement> =
-    emptyList()
+    emptyList(),
 )

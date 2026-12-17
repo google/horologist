@@ -63,7 +63,7 @@ public fun LoadingMediaDisplay(
           .placeholderShimmer(placeholderState)
           .placeholder(placeholderState)
           .width(120.dp)
-          .height(12.dp)
+          .height(12.dp),
     )
     Spacer(modifier = Modifier.height(if (isLargeScreen) 9.dp else 8.dp))
     Box(
@@ -73,7 +73,7 @@ public fun LoadingMediaDisplay(
           .placeholderShimmer(placeholderState)
           .placeholder(placeholderState)
           .width(80.dp)
-          .height(12.dp)
+          .height(12.dp),
     )
   }
 }

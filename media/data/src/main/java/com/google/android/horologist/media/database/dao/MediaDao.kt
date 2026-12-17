@@ -36,7 +36,7 @@ public interface MediaDao {
       """
         DELETE FROM MediaEntity
         WHERE mediaId in (:mediaIds)
-    """
+    """,
   )
   public suspend fun delete(mediaIds: List<String>)
 }

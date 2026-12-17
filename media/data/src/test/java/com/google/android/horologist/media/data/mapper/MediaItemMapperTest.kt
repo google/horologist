@@ -124,7 +124,7 @@ class MediaItemMapperTest {
             mediaMetadataBuilder.setArtist(media.extras[customArtist].toString())
             requestMetadataBuilder.setMediaUri(Uri.parse(media.extras[customUri].toString()))
           }
-        }
+        },
       )
 
     // when

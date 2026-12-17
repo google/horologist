@@ -102,7 +102,7 @@ internal data class GradientKeyframe(
 internal object BaseGradientPropertySerializer :
   JsonContentPolymorphicSerializer<BaseGradientProperty>(BaseGradientProperty::class) {
   override fun selectDeserializer(
-    element: JsonElement
+    element: JsonElement,
   ): DeserializationStrategy<BaseGradientProperty> {
     val property = if (element is JsonObject) element["k"] as? JsonObject ?: element else element
     val animated = property is JsonObject && property["a"]?.jsonPrimitive?.intOrNull == 1
@@ -200,7 +200,7 @@ internal object StaticGradientPropertySerializer : KSerializer<StaticGradientPro
             value.value,
           ),
         )
-      }
+      },
     )
   }
 }
@@ -271,7 +271,7 @@ internal object AnimatedGradientPropertySerializer : KSerializer<AnimatedGradien
             value.keyframes,
           ),
         )
-      }
+      },
     )
   }
 }
@@ -377,7 +377,7 @@ internal object GradientKeyframeSerializer : KSerializer<GradientKeyframe> {
             ),
           )
         }
-      }
+      },
     )
   }
 }

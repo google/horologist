@@ -46,7 +46,7 @@ fun PromptScreenSuccessPreview() {
               listOf(
                 TextPromptUiModel("Summarize my daily meetings"),
                 TextResponseUiModel(
-                  "You have 3 meetings today:\n1. 10:00 AM - Sprint Planning\n2. 2:00 PM - Design Review\n3. 4:30 PM - 1:1 with Manager"
+                  "You have 3 meetings today:\n1. 10:00 AM - Sprint Planning\n2. 2:00 PM - Design Review\n3. 4:30 PM - 1:1 with Manager",
                 ),
               ),
           ),
@@ -93,7 +93,7 @@ fun PromptScreenErrorPreview() {
               listOf(
                 TextPromptUiModel("Summarize my daily meetings"),
                 FailedResponseUiModel(
-                  message = "Network connection lost. Please check Bluetooth or Wi-Fi."
+                  message = "Network connection lost. Please check Bluetooth or Wi-Fi.",
                 ),
               ),
           ),
@@ -119,7 +119,7 @@ fun PromptScreenMultiTurnPreview() {
               listOf(
                 TextPromptUiModel("Summarize my daily meetings"),
                 TextResponseUiModel(
-                  "You have 3 meetings today:\n1. 10:00 AM - Sprint Planning\n2. 2:00 PM - Design Review\n3. 4:30 PM - 1:1 with Manager"
+                  "You have 3 meetings today:\n1. 10:00 AM - Sprint Planning\n2. 2:00 PM - Design Review\n3. 4:30 PM - 1:1 with Manager",
                 ),
                 TextPromptUiModel("When is the design review?"),
                 TextResponseUiModel("The Design Review is at 2:00 PM."),

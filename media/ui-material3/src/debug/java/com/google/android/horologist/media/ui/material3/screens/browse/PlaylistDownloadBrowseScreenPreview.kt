@@ -34,13 +34,13 @@ fun PlaylistDownloadBrowseScreenPreview() {
             downloadList =
               listOf(
                 PlaylistDownloadUiModel.Completed(
-                  PlaylistUiModel(id = "id", title = "Downloaded Playlist")
+                  PlaylistUiModel(id = "id", title = "Downloaded Playlist"),
                 ),
                 PlaylistDownloadUiModel.InProgress(
                   PlaylistUiModel(id = "id", title = "Downloading Playlist"),
                   percentage = 65,
                 ),
-              )
+              ),
           ),
         onDownloadItemClick = {},
         onDownloadItemInProgressClick = {},

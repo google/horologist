@@ -99,13 +99,13 @@ fun InstallTileCustomPromptDemoScreen(
           title = {
             Text(
               text =
-                stringResource(id = R.string.install_tile_custom_prompt_demo_prompt_top_message)
+                stringResource(id = R.string.install_tile_custom_prompt_demo_prompt_top_message),
             )
           },
           text = {
             Text(
               text =
-                stringResource(id = R.string.install_tile_custom_prompt_demo_prompt_bottom_message)
+                stringResource(id = R.string.install_tile_custom_prompt_demo_prompt_bottom_message),
             )
           },
           onDismissRequest = onInstallPromptCancel,
@@ -114,8 +114,8 @@ fun InstallTileCustomPromptDemoScreen(
               Text(
                 text =
                   stringResource(
-                    id = R.string.install_tile_custom_prompt_demo_prompt_confirm_button_label
-                  )
+                    id = R.string.install_tile_custom_prompt_demo_prompt_confirm_button_label,
+                  ),
               )
             }
           },
@@ -124,8 +124,8 @@ fun InstallTileCustomPromptDemoScreen(
               Text(
                 text =
                   stringResource(
-                    id = R.string.install_app_custom_prompt_demo_prompt_dismiss_button_label
-                  )
+                    id = R.string.install_app_custom_prompt_demo_prompt_dismiss_button_label,
+                  ),
               )
             }
           },
@@ -137,7 +137,7 @@ fun InstallTileCustomPromptDemoScreen(
           stringResource(
             id = R.string.install_tile_custom_prompt_demo_result_label,
             stringResource(id = R.string.install_tile_custom_prompt_demo_no_watches_found_label),
-          )
+          ),
         )
       }
 
@@ -146,9 +146,9 @@ fun InstallTileCustomPromptDemoScreen(
           stringResource(
             id = R.string.install_tile_custom_prompt_demo_result_label,
             stringResource(
-              id = R.string.install_tile_custom_prompt_demo_prompt_install_result_label
+              id = R.string.install_tile_custom_prompt_demo_prompt_install_result_label,
             ),
-          )
+          ),
         )
       }
 
@@ -156,8 +156,10 @@ fun InstallTileCustomPromptDemoScreen(
         Text(
           stringResource(
             id = R.string.install_tile_custom_prompt_demo_result_label,
-            stringResource(id = R.string.install_tile_custom_prompt_demo_prompt_cancel_result_label),
-          )
+            stringResource(
+              id = R.string.install_tile_custom_prompt_demo_prompt_cancel_result_label,
+            ),
+          ),
         )
       }
 

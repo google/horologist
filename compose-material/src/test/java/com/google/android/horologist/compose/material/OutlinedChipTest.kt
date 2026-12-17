@@ -340,7 +340,7 @@ class OutlinedChipTest : WearLegacyComponentTest() {
         icon = Icons.Default.Image.asPaintable(),
         colors =
           ChipDefaults.imageBackgroundChipColors(
-            backgroundImagePainter = painterResource(id = R.drawable.ic_dialog_alert)
+            backgroundImagePainter = painterResource(id = R.drawable.ic_dialog_alert),
           ),
       )
     }

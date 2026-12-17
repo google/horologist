@@ -141,7 +141,7 @@ fun ChipPreviewWithImageBackgroundChipColors() {
     icon = ImageVectorPaintable(Icons.Default.Image),
     colors =
       ChipDefaults.imageBackgroundChipColors(
-        backgroundImagePainter = painterResource(id = android.R.drawable.ic_dialog_alert)
+        backgroundImagePainter = painterResource(id = android.R.drawable.ic_dialog_alert),
       ),
   )
 }

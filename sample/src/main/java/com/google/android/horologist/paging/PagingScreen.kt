@@ -69,7 +69,7 @@ fun PagingScreen(
 
   val pager: Pager<Int, PagingItem> = remember {
     Pager(
-      PagingConfig(pageSize = myBackend.dataBatchSize, enablePlaceholders = true, maxSize = 200)
+      PagingConfig(pageSize = myBackend.dataBatchSize, enablePlaceholders = true, maxSize = 200),
     ) {
       myBackend.getAllData()
     }

@@ -123,7 +123,7 @@ fun SignInPromptDemoScreen(
           stringResource(
             id = R.string.signin_prompt_demo_result_label,
             stringResource(id = R.string.signin_prompt_demo_no_watches_found_label),
-          )
+          ),
         )
       }
 
@@ -132,7 +132,7 @@ fun SignInPromptDemoScreen(
           stringResource(
             id = R.string.signin_prompt_demo_result_label,
             stringResource(id = R.string.signin_prompt_demo_prompt_positive_result_label),
-          )
+          ),
         )
       }
 
@@ -141,7 +141,7 @@ fun SignInPromptDemoScreen(
           stringResource(
             id = R.string.signin_prompt_demo_result_label,
             stringResource(id = R.string.signin_prompt_demo_prompt_dismiss_result_label),
-          )
+          ),
         )
       }
 

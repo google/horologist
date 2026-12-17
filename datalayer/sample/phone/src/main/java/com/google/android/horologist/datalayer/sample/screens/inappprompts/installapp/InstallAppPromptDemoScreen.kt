@@ -135,7 +135,7 @@ fun InstallAppPromptDemoScreen(
           stringResource(
             id = R.string.install_app_prompt_demo_result_label,
             stringResource(id = R.string.install_app_prompt_demo_no_watches_found_label),
-          )
+          ),
         )
       }
 
@@ -144,7 +144,7 @@ fun InstallAppPromptDemoScreen(
           stringResource(
             id = R.string.install_app_prompt_demo_result_label,
             stringResource(id = R.string.install_app_prompt_demo_prompt_install_result_label),
-          )
+          ),
         )
       }
 
@@ -153,7 +153,7 @@ fun InstallAppPromptDemoScreen(
           stringResource(
             id = R.string.install_app_prompt_demo_result_label,
             stringResource(id = R.string.install_app_prompt_demo_prompt_cancel_result_label),
-          )
+          ),
         )
       }
 

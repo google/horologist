@@ -45,7 +45,7 @@ public suspend fun Call.await(): Response {
             cont.resume(response, onCancellation = { cause, _, _ -> response.close() })
           }
         }
-      }
+      },
     )
   }
 }

@@ -343,7 +343,7 @@ interface AuditNavigation {
   data object Cards : AuditSection<Cards.Config, Cards.Audit>() {
     @Serializable
     enum class Config : SingleAuditConfig {
-      BackgroundImage
+      BackgroundImage,
     }
 
     @Serializable

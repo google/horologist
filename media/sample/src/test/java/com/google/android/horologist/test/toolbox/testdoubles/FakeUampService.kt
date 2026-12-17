@@ -41,8 +41,8 @@ class FakeUampService(public var failing: IOException? = null) : UampService {
             title = "title1",
             totalTrackCount = 1,
             trackNumber = 1,
-          )
-        )
+          ),
+        ),
     )
   }
 }

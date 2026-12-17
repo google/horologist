@@ -54,7 +54,7 @@ class TimePickerTest : WearLegacyScreenTest() {
   fun smallDeviceLargeFontBold() {
     runTest(applyDeviceConfig = false) {
       MaterialTheme(
-        typography = MaterialTheme.typography.copy { this.copy(fontWeight = FontWeight.Bold) }
+        typography = MaterialTheme.typography.copy { this.copy(fontWeight = FontWeight.Bold) },
       ) {
         TimePicker(time = LocalTime.of(10, 10, 0), onTimeConfirm = {})
       }

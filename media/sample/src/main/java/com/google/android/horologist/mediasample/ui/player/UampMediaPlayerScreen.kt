@@ -51,6 +51,7 @@ import com.google.android.horologist.media.ui.material3.components.ButtonGroupLa
 import com.google.android.horologist.media.ui.material3.components.PlayPauseButtonContent
 import com.google.android.horologist.media.ui.material3.components.PlayPauseProgressButton
 import com.google.android.horologist.media.ui.material3.components.PodcastControlButtons
+import com.google.android.horologist.media.ui.material3.components.animated.AnimatedMediaControlButtons
 import com.google.android.horologist.media.ui.material3.components.animated.AnimatedMediaInfoDisplay
 import com.google.android.horologist.media.ui.material3.components.animated.AnimatedPlayPauseButtonContent
 import com.google.android.horologist.media.ui.material3.components.animated.AnimatedPlayPauseProgressButton
@@ -61,6 +62,7 @@ import com.google.android.horologist.media.ui.material3.components.background.Co
 import com.google.android.horologist.media.ui.material3.components.controls.SeekToNextButton
 import com.google.android.horologist.media.ui.material3.components.controls.SeekToPreviousButton
 import com.google.android.horologist.media.ui.material3.screens.player.DefaultMediaInfoDisplay
+import com.google.android.horologist.media.ui.material3.screens.player.DefaultPlayerScreenControlButtons
 import com.google.android.horologist.media.ui.material3.screens.player.PlayerScreen
 import com.google.android.horologist.media.ui.model.R
 import com.google.android.horologist.media.ui.state.PlayerUiController
@@ -119,23 +121,7 @@ fun UampMediaPlayerScreen(
       if (settingsState.podcastControls) {
         PlayerScreenPodcastControlButtons(playerUiController, playerUiState)
       } else {
-        if (settingsState.animated) {
-          AnimatedMediaControlButtons(
-            onPlayButtonClick = { playerUiController.play() },
-            onPauseButtonClick = { playerUiController.pause() },
-            playPauseButtonEnabled = playerUiState.playPauseEnabled,
-            playing = playerUiState.playing,
-            onSeekToPreviousButtonClick = { playerUiController.skipToPreviousMedia() },
-            onSeekToPreviousRepeatableClick = { playerUiController.seekBack() },
-            seekToPreviousButtonEnabled = playerUiState.seekToPreviousEnabled,
-            onSeekToNextButtonClick = { playerUiController.skipToNextMedia() },
-            onSeekToNextRepeatableClick = { playerUiController.seekForward() },
-            seekToNextButtonEnabled = playerUiState.seekToNextEnabled,
-            trackPositionUiModel = playerUiState.trackPositionUiModel,
-          )
-        } else {
-          DefaultPlayerScreenControlButtons(playerUiController, playerUiState)
-        }
+        UampMediaControlButtons(playerUiController, playerUiState, settingsState.animated)
       }
     },
   )

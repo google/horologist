@@ -196,12 +196,15 @@ private fun createStarBezier(
       var cp2x = cp2Radius * cp2Roundedness * 0.47829f.rf * cp2Dx
       var cp2y = cp2Radius * cp2Roundedness * 0.47829f.rf * cp2Dy
       if (partialPointAmount != 0f) {
-        if (i == 0) {
-          cp1x *= partialPointAmount.rf
-          cp1y *= partialPointAmount.rf
-        } else if (i == numPoints - 1) {
-          cp2x *= partialPointAmount.rf
-          cp2y *= partialPointAmount.rf
+        when {
+          i == 0 -> {
+            cp1x *= partialPointAmount.rf
+            cp1y *= partialPointAmount.rf
+          }
+          i == numPoints - 1 -> {
+            cp2x *= partialPointAmount.rf
+            cp2y *= partialPointAmount.rf
+          }
         }
       }
 

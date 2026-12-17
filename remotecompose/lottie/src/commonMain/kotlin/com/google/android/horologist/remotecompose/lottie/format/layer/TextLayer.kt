@@ -194,32 +194,37 @@ internal object TextDocumentPropertySerializer : KSerializer<TextDocumentPropert
     return try {
       if (element is JsonObject) {
         val kElement = element["k"]
-        if (kElement is JsonArray) {
-          val keyframes = kElement.mapNotNull { item ->
-            try {
-              if (item is JsonObject && item.containsKey("s")) {
-                json.decodeFromJsonElement(TextDocumentKeyframe.serializer(), item)
-              } else if (item is JsonObject && item.containsKey("t")) {
-                val doc = json.decodeFromJsonElement(TextDocument.serializer(), item)
-                TextDocumentKeyframe(start = doc, time = 0f)
-              } else {
+        when {
+          kElement is JsonArray -> {
+            val keyframes = kElement.mapNotNull { item ->
+              try {
+                when {
+                  item is JsonObject && "s" in item ->
+                    json.decodeFromJsonElement(TextDocumentKeyframe.serializer(), item)
+                  item is JsonObject && "t" in item -> {
+                    val doc = json.decodeFromJsonElement(TextDocument.serializer(), item)
+                    TextDocumentKeyframe(start = doc, time = 0f)
+                  }
+                  else -> null
+                }
+              } catch (_: Exception) {
                 null
               }
-            } catch (_: Exception) {
-              null
+            }
+            TextDocumentProperty(keyframes)
+          }
+          kElement is JsonObject -> {
+            if ("s" in kElement) {
+              val kf = json.decodeFromJsonElement(TextDocumentKeyframe.serializer(), kElement)
+              TextDocumentProperty(listOf(kf))
+            } else {
+              val doc = json.decodeFromJsonElement(TextDocument.serializer(), kElement)
+              TextDocumentProperty(listOf(TextDocumentKeyframe(start = doc, time = 0f)))
             }
           }
-          TextDocumentProperty(keyframes)
-        } else if (kElement is JsonObject) {
-          if (kElement.containsKey("s")) {
-            val kf = json.decodeFromJsonElement(TextDocumentKeyframe.serializer(), kElement)
-            TextDocumentProperty(listOf(kf))
-          } else {
-            val doc = json.decodeFromJsonElement(TextDocument.serializer(), kElement)
-            TextDocumentProperty(listOf(TextDocumentKeyframe(start = doc, time = 0f)))
+          else -> {
+            TextDocumentProperty()
           }
-        } else {
-          TextDocumentProperty()
         }
       } else {
         TextDocumentProperty()

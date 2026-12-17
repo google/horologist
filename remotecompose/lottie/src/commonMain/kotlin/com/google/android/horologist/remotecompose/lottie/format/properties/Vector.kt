@@ -22,7 +22,6 @@ import com.google.android.horologist.remotecompose.lottie.format.values.Serializ
 import com.google.android.horologist.remotecompose.lottie.format.values.SerializableRemoteFloat
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.EncodeDefault
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
@@ -66,10 +65,7 @@ internal sealed class BaseVectorProperty {
 @Serializable
 internal data class StaticVectorProperty(
   @SerialName("sid") override val slotId: String? = null,
-  @OptIn(ExperimentalSerializationApi::class)
-  @EncodeDefault
-  @SerialName("a")
-  override val animated: SerializableRemoteBoolean = false.rb,
+  @EncodeDefault @SerialName("a") override val animated: SerializableRemoteBoolean = false.rb,
   @SerialName("k") val value: List<SerializableRemoteFloat>,
 ) : BaseVectorProperty()
 
@@ -87,10 +83,7 @@ internal data class StaticVectorProperty(
 @Serializable
 internal data class AnimatedVectorProperty(
   @SerialName("sid") override val slotId: String? = null,
-  @OptIn(ExperimentalSerializationApi::class)
-  @EncodeDefault
-  @SerialName("a")
-  override val animated: SerializableRemoteBoolean = true.rb,
+  @EncodeDefault @SerialName("a") override val animated: SerializableRemoteBoolean = true.rb,
   @SerialName("k")
   @Serializable(with = VectorKeyframeListSerializer::class)
   val keyframes: List<VectorPropertyKeyframe>,

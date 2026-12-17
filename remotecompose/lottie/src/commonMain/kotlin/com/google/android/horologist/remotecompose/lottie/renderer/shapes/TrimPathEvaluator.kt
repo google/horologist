@@ -339,27 +339,31 @@ internal fun trimBezierValue(
       val segEnd = accumulated + segLen
       accumulated = segEnd
 
-      if (segEnd <= dStart) {
-        if (keepStructureIfDegenerate) {
-          trimmedSegments.add(CubicSegment(startPt, startPt, startPt, startPt))
+      when {
+        segEnd <= dStart -> {
+          if (keepStructureIfDegenerate) {
+            trimmedSegments.add(CubicSegment(startPt, startPt, startPt, startPt))
+          }
         }
-      } else if (segStart >= dEnd) {
-        if (keepStructureIfDegenerate) {
-          trimmedSegments.add(CubicSegment(endPt, endPt, endPt, endPt))
+        segStart >= dEnd -> {
+          if (keepStructureIfDegenerate) {
+            trimmedSegments.add(CubicSegment(endPt, endPt, endPt, endPt))
+          }
         }
-      } else {
-        val overlapStart = maxOf(dStart, segStart)
-        val overlapEnd = minOf(dEnd, segEnd)
-        if (overlapStart < overlapEnd && segLen > 0.0001f) {
-          val distStartInSeg = (overlapStart - segStart).coerceIn(0f, segLen)
-          val distEndInSeg = (overlapEnd - segStart).coerceIn(0f, segLen)
+        else -> {
+          val overlapStart = maxOf(dStart, segStart)
+          val overlapEnd = minOf(dEnd, segEnd)
+          if (overlapStart < overlapEnd && segLen > 0.0001f) {
+            val distStartInSeg = (overlapStart - segStart).coerceIn(0f, segLen)
+            val distEndInSeg = (overlapEnd - segStart).coerceIn(0f, segLen)
 
-          val t0 = seg.tAtDistance(distStartInSeg, lengthTables[idx])
-          val t1 = seg.tAtDistance(distEndInSeg, lengthTables[idx])
+            val t0 = seg.tAtDistance(distStartInSeg, lengthTables[idx])
+            val t1 = seg.tAtDistance(distEndInSeg, lengthTables[idx])
 
-          trimmedSegments.add(seg.subsegment(t0, t1))
-        } else if (keepStructureIfDegenerate) {
-          trimmedSegments.add(CubicSegment(startPt, startPt, startPt, startPt))
+            trimmedSegments.add(seg.subsegment(t0, t1))
+          } else if (keepStructureIfDegenerate) {
+            trimmedSegments.add(CubicSegment(startPt, startPt, startPt, startPt))
+          }
         }
       }
     }

@@ -27,7 +27,7 @@ public object LottieProfiles {
   /**
    * AndroidX recording with runtime shaders disabled at generation time.
    *
-   * The operation whitelist rejects shader data instead of silently dropping an effect. Ordinary
+   * The operation allowlist rejects shader data instead of silently dropping an effect. Ordinary
    * linear/radial gradients remain supported. In particular, alpha19 cannot execute luminance
    * runtime shaders on its software offscreen canvases. This profile does not bake a screenshot or
    * freeze animated content. Hosts should also deny shaders in their player policy.

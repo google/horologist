@@ -553,18 +553,22 @@ internal fun offsetCurves(
   // A closed one-segment loop joins its own endpoints, but is not an adjacent pair.
   // Comparing a curve with itself finds coincident interior points and destroys the loop.
   val pruned =
-    if (degrade) {
-      List(groups.size) { 0f.rf }
-    } else if (path.topology != null) {
-      val (updated, hits) = pruneLogicalGroups(groups, present)
-      groups = updated.mapIndexed { i, group ->
-        OffsetPieces(groups[i].original, group.active, group.pieces)
+    when {
+      degrade -> {
+        List(groups.size) { 0f.rf }
       }
-      hits
-    } else
-      groups.indices.map {
-        if (groups.size > 1) pruneAdjacent(groups[it], groups[(it + 1) % groups.size]) else 0f.rf
+      path.topology != null -> {
+        val (updated, hits) = pruneLogicalGroups(groups, present)
+        groups = updated.mapIndexed { i, group ->
+          OffsetPieces(groups[i].original, group.active, group.pieces)
+        }
+        hits
       }
+      else ->
+        groups.indices.map {
+          if (groups.size > 1) pruneAdjacent(groups[it], groups[(it + 1) % groups.size]) else 0f.rf
+        }
+    }
   val vertices = mutableListOf<List<RemoteFloat>>()
   val incoming = mutableListOf<List<RemoteFloat>>()
   val outgoing = mutableListOf<List<RemoteFloat>>()

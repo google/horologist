@@ -92,6 +92,28 @@ class ImageLayerTest {
   }
 
   @Test
+  fun decodeImageAsset_absolutePath_returnsNull() {
+    val asset =
+      ImageAsset(id = "image_abs", width = 200f, height = 200f, path = "/data/local/tmp/test.png")
+    val bitmap = decodeImageAsset(asset, ApplicationProvider.getApplicationContext())
+    assertThat(bitmap).isNull()
+  }
+
+  @Test
+  fun decodeImageAsset_pathTraversal_returnsNull() {
+    val asset =
+      ImageAsset(
+        id = "image_traversal",
+        width = 200f,
+        height = 200f,
+        directory = "images/",
+        path = "../secret.png",
+      )
+    val bitmap = decodeImageAsset(asset, ApplicationProvider.getApplicationContext())
+    assertThat(bitmap).isNull()
+  }
+
+  @Test
   fun decodeImageAsset_invalidBase64_returnsNull() {
     val asset =
       ImageAsset(id = "invalid_image", width = 50f, height = 50f, path = "data:image/png;base64,")

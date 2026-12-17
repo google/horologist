@@ -55,7 +55,7 @@ internal fun ImageLayer(
   matteContext: MatteContext? = null,
   layerVisibility: RemoteFloat = 1f.rf,
 ) {
-  if (layer.hidden?.constantValue == true) {
+  if (layer.hidden.constantValue == true) {
     return
   }
 
@@ -87,7 +87,7 @@ internal fun ImageLayer(
   val effectSurface = LocalEffectSurface.current
 
   RemoteCanvas(modifier = RemoteModifier.fillMaxSize()) {
-    remoteCanvas.withContainingSurface(effectSurface) {
+    remoteCanvas.withContainingSurface(effectSurface, animationSettings) {
       if (needsSave) {
         remoteCanvas.save()
       }

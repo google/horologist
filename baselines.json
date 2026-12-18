@@ -500,7 +500,7 @@
     "functionName": "MainPreview",
     "module": "auth:sample:phone",
     "renderBasename": "MainPreview-9f6ba52d.png",
-    "sha256": "22136dd81fddec571e5b7ad80a503f42fdeb045a527a33f41794f7ea2366a9d6",
+    "sha256": "9810d56af5f4444712d0f656779233fd7b27bf3a9da2e7f933793790729779b4",
     "sourceFile": "src/main/java/com/google/android/horologist/auth/sample/MainActivity.kt"
   },
   "auth:sample:wear/com.google.android.horologist.auth.sample.WearAppKt.DefaultPreview_Devices - Small Round": {
@@ -532,7 +532,7 @@
     "functionName": "GoogleSignInPromptSampleScreenPreview",
     "module": "auth:sample:wear",
     "renderBasename": "GoogleSignInPromptSampleScreenPreview_Devices_Large_Round-15cfe58f.png",
-    "sha256": "69b9cfc99dd9faf345d6643374dfb58439e034a018df582426715323803036ed",
+    "sha256": "6328df5b1397d26997aa6e5fe9190e1e0fa48f459fb887aa12e4ee43d3f579bc",
     "sourceFile": "src/main/java/com/google/android/horologist/auth/sample/screens/googlesignin/prompt/GoogleSignInPromptSampleScreen.kt"
   },
   "auth:sample:wear/com.google.android.horologist.auth.sample.screens.googlesignin.prompt.GoogleSignInPromptSampleScreenKt.GoogleSignInPromptSampleScreenPreview_Devices - Small Round": {
@@ -1652,7 +1652,7 @@
     "functionName": "InstallAppBottomSheetContentPreview",
     "module": "datalayer:phone-ui",
     "renderBasename": "InstallAppBottomSheetContentPreview-867e4b75.png",
-    "sha256": "af0420c5051c280eda9831511b5094fa88fdf0f9648b1348c93a75a0497e3fc4",
+    "sha256": "8108a50f2328620b9db22aa226ec9baedaba2863d957c340c6b8d4f7973d0145",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/installapp/InstallAppBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.installapp.InstallAppBottomSheetKt.InstallAppBottomSheetContentPreviewNoIcon": {
@@ -1660,7 +1660,7 @@
     "functionName": "InstallAppBottomSheetContentPreviewNoIcon",
     "module": "datalayer:phone-ui",
     "renderBasename": "InstallAppBottomSheetContentPreviewNoIcon-24593ed4.png",
-    "sha256": "5bf47dcb2b87445110379ef277d04087b0c506a5072f08caea73574d2b8e942a",
+    "sha256": "258e7884f3297804df9ecef9e225131934f38be1b5415ee64a8ad2b7fd17eed3",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/installapp/InstallAppBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.installapp.InstallAppBottomSheetKt.InstallAppBottomSheetLandscapeContentPreviewNoIcon_Install App Bottom Sheet - Landscape - No Icon": {
@@ -1668,7 +1668,7 @@
     "functionName": "InstallAppBottomSheetLandscapeContentPreviewNoIcon",
     "module": "datalayer:phone-ui",
     "renderBasename": "InstallAppBottomSheetLandscapeContentPreviewNoIcon_Install_App_Bottom_Sheet_Land-6cfc47ed.png",
-    "sha256": "6befd7ec89024f8d4ececfaea1d058b0ec4de0962863e4808a59969a666749a6",
+    "sha256": "e5ea0bb7b01ea50a8dc3c2652e9028ed14348d26246f4ac8675c7635701c8e74",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/installapp/InstallAppBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.installapp.InstallAppBottomSheetKt.InstallAppBottomSheetLandscapeContentPreview_Install App Bottom Sheet - Landscape": {
@@ -1676,7 +1676,7 @@
     "functionName": "InstallAppBottomSheetLandscapeContentPreview",
     "module": "datalayer:phone-ui",
     "renderBasename": "InstallAppBottomSheetLandscapeContentPreview_Install_App_Bottom_Sheet_Landscape-c03446dd.png",
-    "sha256": "6befd7ec89024f8d4ececfaea1d058b0ec4de0962863e4808a59969a666749a6",
+    "sha256": "1d4719d3ea472947bcf6265ea81ad16dc2a34803fb264da5c47d4964e5f94012",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/installapp/InstallAppBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.installtile.InstallTileBottomSheetKt.InstallTileBottomSheetContentPreview": {
@@ -1684,7 +1684,7 @@
     "functionName": "InstallTileBottomSheetContentPreview",
     "module": "datalayer:phone-ui",
     "renderBasename": "InstallTileBottomSheetContentPreview-e4195c46.png",
-    "sha256": "8a3554884cc9247c03e895b521fedc7594fbb3f964fe634c4e55e45eae6585a4",
+    "sha256": "23b6cd1c6d1177d94f1bf2c37aad8fbd598f98af4d7d6dfe86a141e317e9a46c",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/installtile/InstallTileBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.installtile.InstallTileBottomSheetKt.InstallTileBottomSheetContentPreviewNoIcon": {
@@ -1692,7 +1692,7 @@
     "functionName": "InstallTileBottomSheetContentPreviewNoIcon",
     "module": "datalayer:phone-ui",
     "renderBasename": "InstallTileBottomSheetContentPreviewNoIcon-c410c901.png",
-    "sha256": "5bf47dcb2b87445110379ef277d04087b0c506a5072f08caea73574d2b8e942a",
+    "sha256": "c8fe4437b62ec547ac2f689fcfb9934f5a40b7d9cda0d66fdfe634af959a743f",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/installtile/InstallTileBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.installtile.InstallTileBottomSheetKt.InstallTileBottomSheetLandscapeContentPreviewNoIcon_Install Tile Bottom Sheet - Landscape - No Icon": {
@@ -1700,7 +1700,7 @@
     "functionName": "InstallTileBottomSheetLandscapeContentPreviewNoIcon",
     "module": "datalayer:phone-ui",
     "renderBasename": "InstallTileBottomSheetLandscapeContentPreviewNoIcon_Install_Tile_Bottom_Sheet_La-f5e76f66.png",
-    "sha256": "6befd7ec89024f8d4ececfaea1d058b0ec4de0962863e4808a59969a666749a6",
+    "sha256": "ed5f24e7e84528ee77b63f05ca23b77d8b07e8a9b460ba5d0e463d944d24d585",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/installtile/InstallTileBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.installtile.InstallTileBottomSheetKt.InstallTileBottomSheetLandscapeContentPreview_Install Tile Bottom Sheet - Landscape": {
@@ -1708,7 +1708,7 @@
     "functionName": "InstallTileBottomSheetLandscapeContentPreview",
     "module": "datalayer:phone-ui",
     "renderBasename": "InstallTileBottomSheetLandscapeContentPreview_Install_Tile_Bottom_Sheet_Landscap-7bf41525.png",
-    "sha256": "6befd7ec89024f8d4ececfaea1d058b0ec4de0962863e4808a59969a666749a6",
+    "sha256": "645f40197ba2dcecb15dc03f04e6e7ff04503277cbed737a8ac52ed5e6b3defd",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/installtile/InstallTileBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.reengage.ReEngageBottomSheetKt.ReEngageBottomSheetContentPreview": {
@@ -1716,7 +1716,7 @@
     "functionName": "ReEngageBottomSheetContentPreview",
     "module": "datalayer:phone-ui",
     "renderBasename": "ReEngageBottomSheetContentPreview-d2a1c7f7.png",
-    "sha256": "8a3554884cc9247c03e895b521fedc7594fbb3f964fe634c4e55e45eae6585a4",
+    "sha256": "c82e7855debb72513eb9e39a5e1862862fcbc86f3b070b842879db2099bc822b",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/reengage/ReEngageBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.reengage.ReEngageBottomSheetKt.ReEngageBottomSheetContentPreviewNoIcon": {
@@ -1724,7 +1724,7 @@
     "functionName": "ReEngageBottomSheetContentPreviewNoIcon",
     "module": "datalayer:phone-ui",
     "renderBasename": "ReEngageBottomSheetContentPreviewNoIcon-88624fab.png",
-    "sha256": "5bf47dcb2b87445110379ef277d04087b0c506a5072f08caea73574d2b8e942a",
+    "sha256": "04fe581248b63839e8f669c6ff76d3fa723f2beed8ead92aa120a5c7b4bcfc77",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/reengage/ReEngageBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.reengage.ReEngageBottomSheetKt.ReEngageBottomSheetLandscapeContentPreviewNoIcon_Re-engage Bottom Sheet - Landscape - No Icon": {
@@ -1732,7 +1732,7 @@
     "functionName": "ReEngageBottomSheetLandscapeContentPreviewNoIcon",
     "module": "datalayer:phone-ui",
     "renderBasename": "ReEngageBottomSheetLandscapeContentPreviewNoIcon_Re_engage_Bottom_Sheet_Landscap-866e72a6.png",
-    "sha256": "6befd7ec89024f8d4ececfaea1d058b0ec4de0962863e4808a59969a666749a6",
+    "sha256": "66cd3dd11ce09043d19b76fe3f222420fbc2bc676a7e22ea6b9c7cfa677d2365",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/reengage/ReEngageBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.reengage.ReEngageBottomSheetKt.ReEngageBottomSheetLandscapeContentPreview_Re-engage Bottom Sheet - Landscape": {
@@ -1740,7 +1740,7 @@
     "functionName": "ReEngageBottomSheetLandscapeContentPreview",
     "module": "datalayer:phone-ui",
     "renderBasename": "ReEngageBottomSheetLandscapeContentPreview_Re_engage_Bottom_Sheet_Landscape-7c698a67.png",
-    "sha256": "6befd7ec89024f8d4ececfaea1d058b0ec4de0962863e4808a59969a666749a6",
+    "sha256": "9e6690e92ddf12d39fa6e25cf5c22a108b94991ad880c3cb6e487115ef6027c7",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/reengage/ReEngageBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.signin.SignInBottomSheetKt.SignInBottomSheetContentPreview": {
@@ -1748,7 +1748,7 @@
     "functionName": "SignInBottomSheetContentPreview",
     "module": "datalayer:phone-ui",
     "renderBasename": "SignInBottomSheetContentPreview-75c533f4.png",
-    "sha256": "8a3554884cc9247c03e895b521fedc7594fbb3f964fe634c4e55e45eae6585a4",
+    "sha256": "c82e7855debb72513eb9e39a5e1862862fcbc86f3b070b842879db2099bc822b",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/signin/SignInBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.signin.SignInBottomSheetKt.SignInBottomSheetContentPreviewNoIcon": {
@@ -1756,7 +1756,7 @@
     "functionName": "SignInBottomSheetContentPreviewNoIcon",
     "module": "datalayer:phone-ui",
     "renderBasename": "SignInBottomSheetContentPreviewNoIcon-349054ef.png",
-    "sha256": "5bf47dcb2b87445110379ef277d04087b0c506a5072f08caea73574d2b8e942a",
+    "sha256": "04fe581248b63839e8f669c6ff76d3fa723f2beed8ead92aa120a5c7b4bcfc77",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/signin/SignInBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.signin.SignInBottomSheetKt.SignInBottomSheetLandscapeContentPreviewNoIcon_Sign In Bottom Sheet - Landscape - No Icon": {
@@ -1764,7 +1764,7 @@
     "functionName": "SignInBottomSheetLandscapeContentPreviewNoIcon",
     "module": "datalayer:phone-ui",
     "renderBasename": "SignInBottomSheetLandscapeContentPreviewNoIcon_Sign_In_Bottom_Sheet_Landscape_No-7a47ace4.png",
-    "sha256": "6befd7ec89024f8d4ececfaea1d058b0ec4de0962863e4808a59969a666749a6",
+    "sha256": "66cd3dd11ce09043d19b76fe3f222420fbc2bc676a7e22ea6b9c7cfa677d2365",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/signin/SignInBottomSheet.kt"
   },
   "datalayer:phone-ui/com.google.android.horologist.datalayer.phone.ui.prompt.signin.SignInBottomSheetKt.SignInBottomSheetLandscapeContentPreview_Sign In Bottom Sheet - Landscape": {
@@ -1772,7 +1772,7 @@
     "functionName": "SignInBottomSheetLandscapeContentPreview",
     "module": "datalayer:phone-ui",
     "renderBasename": "SignInBottomSheetLandscapeContentPreview_Sign_In_Bottom_Sheet_Landscape-254a5452.png",
-    "sha256": "6befd7ec89024f8d4ececfaea1d058b0ec4de0962863e4808a59969a666749a6",
+    "sha256": "9e6690e92ddf12d39fa6e25cf5c22a108b94991ad880c3cb6e487115ef6027c7",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/phone/ui/prompt/signin/SignInBottomSheet.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.inappprompts.custom.installapp.InstallAppCustomPromptDemoScreenKt.InstallAppCustomPromptDemoScreenPreview": {
@@ -1780,7 +1780,7 @@
     "functionName": "InstallAppCustomPromptDemoScreenPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "InstallAppCustomPromptDemoScreenPreview-cf6c6c38.png",
-    "sha256": "891ad9b8e64bae02c91e0a81d269d7ed451ee43fa56021d70bbcc2ca7c381065",
+    "sha256": "986f13606d458f84fca23221e4d0ce1d063ae77359814fc380887cf324ce334c",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/inappprompts/custom/installapp/InstallAppCustomPromptDemoScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.inappprompts.custom.installapp.InstallAppCustomPromptDemoScreenKt.InstallAppCustomPromptDemoScreenPreviewWithPrompt": {
@@ -1788,7 +1788,7 @@
     "functionName": "InstallAppCustomPromptDemoScreenPreviewWithPrompt",
     "module": "datalayer:sample:phone",
     "renderBasename": "InstallAppCustomPromptDemoScreenPreviewWithPrompt-d6762c9d.png",
-    "sha256": "f1aff904998054ff139bc4573c6eb13913df37794fac575ac421ad557e848b65",
+    "sha256": "c6bcbc6b981295bfe1fea143fe7c01b50fa44cea1b82c54ac8ab5049ad7952d6",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/inappprompts/custom/installapp/InstallAppCustomPromptDemoScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.inappprompts.custom.installtile.InstallTileCustomPromptDemoScreenKt.InstallTileCustomPromptDemoScreenPreview": {
@@ -1796,7 +1796,7 @@
     "functionName": "InstallTileCustomPromptDemoScreenPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "InstallTileCustomPromptDemoScreenPreview-16a43761.png",
-    "sha256": "59127518aeab42f48cd92820d5b2602d5384f064dc6d1a7ea60f8496eba15770",
+    "sha256": "f7f6839809f9e1f93a9c7cb20fcdb850dc32e3daa956ded20eb160fc9a4894c9",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/inappprompts/custom/installtile/InstallTileCustomPromptDemoScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.inappprompts.custom.installtile.InstallTileCustomPromptDemoScreenKt.InstallTileCustomPromptDemoScreenPreviewWithPrompt": {
@@ -1804,7 +1804,7 @@
     "functionName": "InstallTileCustomPromptDemoScreenPreviewWithPrompt",
     "module": "datalayer:sample:phone",
     "renderBasename": "InstallTileCustomPromptDemoScreenPreviewWithPrompt-93660143.png",
-    "sha256": "c186250c7f10fa5e18ab97a5f32062dd9fe4b6acad5e889998af6ee6edf0fc28",
+    "sha256": "c8d90e779ee01fc3daa3c95207d8b1419e0db27f243d5a07da6fc9f517e3d4da",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/inappprompts/custom/installtile/InstallTileCustomPromptDemoScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.inappprompts.custom.reengage.ReEngageCustomPromptDemoScreenKt.ReEngageCustomPromptDemoScreenPreview": {
@@ -1812,7 +1812,7 @@
     "functionName": "ReEngageCustomPromptDemoScreenPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "ReEngageCustomPromptDemoScreenPreview-c4f66370.png",
-    "sha256": "233ba392a1aae1ef7c14a844e5ba1c854d98d19162480e6e435c126fd393d146",
+    "sha256": "72adbe2e71a7429614ed1bb0929e38872993b48df0da9136a5df2b11bfc23af0",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/inappprompts/custom/reengage/ReEngageCustomPromptDemoScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.inappprompts.custom.signin.SignInCustomPromptDemoScreenKt.SignInCustomPromptDemoScreenPreview": {
@@ -1820,7 +1820,7 @@
     "functionName": "SignInCustomPromptDemoScreenPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "SignInCustomPromptDemoScreenPreview-312ccd80.png",
-    "sha256": "a112f93e9cc29dcd19ed8af1ac9a008abcf62e65465ce3c332e012bfba95b12f",
+    "sha256": "cfe5a1bb8f05eb4587cd73340f19604dfb911f88e7ac22789a377afe41321717",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/inappprompts/custom/signin/SignInCustomPromptDemoScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.inappprompts.custom.signin.SignInCustomPromptDemoScreenKt.SignInCustomPromptDemoScreenPreviewWithPrompt": {
@@ -1828,7 +1828,7 @@
     "functionName": "SignInCustomPromptDemoScreenPreviewWithPrompt",
     "module": "datalayer:sample:phone",
     "renderBasename": "SignInCustomPromptDemoScreenPreviewWithPrompt-d9bac1dc.png",
-    "sha256": "67a135bc299116c62bd5369a3b676209e5e075cc1a5687816c8edd2eb953d170",
+    "sha256": "ec21718efa3e5859452f4483033866782f5ea8f4a5b8e8f86371b3559783e0b2",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/inappprompts/custom/signin/SignInCustomPromptDemoScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.inappprompts.installapp.InstallAppPromptDemoScreenKt.InstallAppPromptDemoScreenPreview": {
@@ -1836,7 +1836,7 @@
     "functionName": "InstallAppPromptDemoScreenPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "InstallAppPromptDemoScreenPreview-13b5fcb9.png",
-    "sha256": "6135ec9c9817b9a2ac2aae915790ddaafe27dd2e8fd5ff1c57b361b0c9a50b22",
+    "sha256": "80c2d5c2ca56f844a9a894395bf4c9aadceb67359cd4431d03783dd936c53f32",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/inappprompts/installapp/InstallAppPromptDemoScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.inappprompts.installtile.InstallTilePromptDemoScreenKt.InstallTilePromptDemoScreenPreview": {
@@ -1844,7 +1844,7 @@
     "functionName": "InstallTilePromptDemoScreenPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "InstallTilePromptDemoScreenPreview-0d983870.png",
-    "sha256": "59127518aeab42f48cd92820d5b2602d5384f064dc6d1a7ea60f8496eba15770",
+    "sha256": "f7f6839809f9e1f93a9c7cb20fcdb850dc32e3daa956ded20eb160fc9a4894c9",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/inappprompts/installtile/InstallTilePromptDemoScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.inappprompts.reengage.ReEngagePromptDemoScreenKt.ReEngagePromptDemoScreenPreview": {
@@ -1852,7 +1852,7 @@
     "functionName": "ReEngagePromptDemoScreenPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "ReEngagePromptDemoScreenPreview-2d454309.png",
-    "sha256": "59127518aeab42f48cd92820d5b2602d5384f064dc6d1a7ea60f8496eba15770",
+    "sha256": "0c19de3c4878d96bed3ab2f15d4468f47b5d305517deaa5e5e7f3cc78baddbe4",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/inappprompts/reengage/ReEngagePromptDemoScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.inappprompts.signin.SignInPromptDemoScreenKt.SignInPromptDemoScreenPreview": {
@@ -1860,7 +1860,7 @@
     "functionName": "SignInPromptDemoScreenPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "SignInPromptDemoScreenPreview-f733e377.png",
-    "sha256": "59127518aeab42f48cd92820d5b2602d5384f064dc6d1a7ea60f8496eba15770",
+    "sha256": "7a44ae6b48a6659d3d00bb36f851d684e0b26c7269661c359a7699a58aacd719",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/inappprompts/signin/SignInPromptDemoScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.nodes.AppHelperNodeStatusCardKt.NodeCardPreview": {
@@ -1868,7 +1868,7 @@
     "functionName": "NodeCardPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "NodeCardPreview-748faaf8.png",
-    "sha256": "71c7395573aa5a4d4bb6edba8dd85379d2822143853f6cfc651cc46a6839210c",
+    "sha256": "d6f1468af55f578137e9c5b3040d8bf45bf829e767ce3f1fc3100087578451eb",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/nodes/AppHelperNodeStatusCard.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.nodes.NodeActionDialogsKt.NodesActionDialogPreview": {
@@ -1876,7 +1876,7 @@
     "functionName": "NodesActionDialogPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "NodesActionDialogPreview-986e9936.png",
-    "sha256": "5c4c45d3bfab9d177481943ede8d821c80f292b277fadde9d0d3d94d781c7573",
+    "sha256": "840023fc009d33e374cba557f17779c0e2a4e04f8288a7e24fd60dfd91b58e25",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/nodes/NodeActionDialogs.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.nodes.NodeActionDialogsKt.NodesActionFailureDialogPreview": {
@@ -1884,7 +1884,7 @@
     "functionName": "NodesActionFailureDialogPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "NodesActionFailureDialogPreview-dc2892b6.png",
-    "sha256": "8abd2b6b495e29798f13ebecbefbc8023218be278ea22087bf7352eaf5affc13",
+    "sha256": "9e5ee7e64dc0de7697c943e3a90e1f17eed384d09f1c23f8704355b6570353d4",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/nodes/NodeActionDialogs.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.nodes.NodeActionDialogsKt.NodesActionSucceededDialogPreview": {
@@ -1892,7 +1892,7 @@
     "functionName": "NodesActionSucceededDialogPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "NodesActionSucceededDialogPreview-a95f4c20.png",
-    "sha256": "c11c1d84082a2ef682deab12860410031be6cca87e4473888d0dcdc6bc4554bb",
+    "sha256": "3e4f215bb40395db1b763c2825617f8e00ac1ea051c68356c41e5811af08138a",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/nodes/NodeActionDialogs.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.nodes.NodesScreenKt.NodesScreenPreview": {
@@ -1900,7 +1900,7 @@
     "functionName": "NodesScreenPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "NodesScreenPreview-a3006171.png",
-    "sha256": "62a8956b76b28fa22d21e70247b222e8614429e4b486ce9b74c199462080cc9f",
+    "sha256": "426792c8a70cce3250c4a18a4db1d385a0d0b5f2a74548d063e4998c0e45add2",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/nodes/NodesScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.nodes.NodesScreenKt.NodesScreenPreviewApiNotAvailable": {
@@ -1908,7 +1908,7 @@
     "functionName": "NodesScreenPreviewApiNotAvailable",
     "module": "datalayer:sample:phone",
     "renderBasename": "NodesScreenPreviewApiNotAvailable-53d17167.png",
-    "sha256": "62a8956b76b28fa22d21e70247b222e8614429e4b486ce9b74c199462080cc9f",
+    "sha256": "28897638aee76b1f1f2f0d09eb83dc92a25e82d4672d18ef02d8693ff682ed68",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/nodes/NodesScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.nodes.NodesScreenKt.NodesScreenPreviewEmptyNodes": {
@@ -1916,7 +1916,7 @@
     "functionName": "NodesScreenPreviewEmptyNodes",
     "module": "datalayer:sample:phone",
     "renderBasename": "NodesScreenPreviewEmptyNodes-d3932bed.png",
-    "sha256": "62a8956b76b28fa22d21e70247b222e8614429e4b486ce9b74c199462080cc9f",
+    "sha256": "559342f801a918f9470ed4cadf071427cea3fc913b3c6d902f97029c0581e614",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/nodes/NodesScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.nodeslistener.NodesListenerScreenKt.NodesListenerScreenPreview": {
@@ -1924,7 +1924,7 @@
     "functionName": "NodesListenerScreenPreview",
     "module": "datalayer:sample:phone",
     "renderBasename": "NodesListenerScreenPreview-76225090.png",
-    "sha256": "62a8956b76b28fa22d21e70247b222e8614429e4b486ce9b74c199462080cc9f",
+    "sha256": "ae0245e8da82ad3de3cb3f0384c2a1bd47e6f28f6eaa0884fb95afce6b05f0a1",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/nodeslistener/NodesListenerScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.nodeslistener.NodesListenerScreenKt.NodesListenerScreenPreviewApiNotAvailable": {
@@ -1932,7 +1932,7 @@
     "functionName": "NodesListenerScreenPreviewApiNotAvailable",
     "module": "datalayer:sample:phone",
     "renderBasename": "NodesListenerScreenPreviewApiNotAvailable-94603d32.png",
-    "sha256": "62a8956b76b28fa22d21e70247b222e8614429e4b486ce9b74c199462080cc9f",
+    "sha256": "605b981ae1c8f6a664d1924ad9d65105fb2986b113b50a0036330daff62cab78",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/nodeslistener/NodesListenerScreen.kt"
   },
   "datalayer:sample:phone/com.google.android.horologist.datalayer.sample.screens.nodeslistener.NodesListenerScreenKt.NodesListenerScreenPreviewEmptyNodes": {
@@ -1940,7 +1940,7 @@
     "functionName": "NodesListenerScreenPreviewEmptyNodes",
     "module": "datalayer:sample:phone",
     "renderBasename": "NodesListenerScreenPreviewEmptyNodes-5439e217.png",
-    "sha256": "62a8956b76b28fa22d21e70247b222e8614429e4b486ce9b74c199462080cc9f",
+    "sha256": "1c3e01c512a6a15aa03cfc8e54f49f2748ba264985c7b52bf57c8e6b3dc06f94",
     "sourceFile": "src/main/java/com/google/android/horologist/datalayer/sample/screens/nodeslistener/NodesListenerScreen.kt"
   },
   "datalayer:sample:wear/com.google.android.horologist.datalayer.sample.SampleTilePreviewKt.SampleTilePreview_wearos_large_round": {
@@ -2252,7 +2252,7 @@
     "functionName": "VolumeScreenLocalePreview",
     "module": "media:audio-ui",
     "renderBasename": "VolumeScreenLocalePreview_Locales-49476816.png",
-    "sha256": "8c482945a3071edb2622174ee05f3dd99606be7a721649006cab5e180f189a9d",
+    "sha256": "d91d161514a05b9369b6b7e52ce406d33c0a34076988010822950f10b3b6d2a1",
     "sourceFile": "src/debug/java/com/google/android/horologist/audio/ui/VolumeScreenLocalePreview.kt"
   },
   "media:audio-ui/com.google.android.horologist.audio.ui.VolumeScreenPreviewKt.VolumeScreenLongLabelPreview_Fonts - Large": {
@@ -2524,7 +2524,7 @@
     "functionName": "EmptyMediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_0.png",
-    "sha256": "79dda6b9a3b3fe272bb67e3571d107745c584cce63fa4e07c01be67491bfa912",
+    "sha256": "66010b84f196855d52b4af8e2c373e614a7ebe8e01467c102530ff5f14b984af",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetRoundPreview_Empty Round Preview#1": {
@@ -2532,7 +2532,7 @@
     "functionName": "EmptyMediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_1.png",
-    "sha256": "642b1ef4468a593932aa3a5445188cfc770a6ec650aa5c16d02fd617f2194ec5",
+    "sha256": "49e75ee9d767939328857420d560150b584bbdf18b17b05ed6a6fc59ed44f693",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetRoundPreview_Empty Round Preview#2": {
@@ -2540,7 +2540,7 @@
     "functionName": "EmptyMediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_2.png",
-    "sha256": "dffe078b5d5b26db946db90b452d6386495644fd8739c9b1c731de565a4416f5",
+    "sha256": "9ca09aedf60dcb4d761e45181bad9e05e349f79fb905a78628a7e7e1b03da0c0",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetRoundPreview_Empty Round Preview#3": {
@@ -2548,7 +2548,7 @@
     "functionName": "EmptyMediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetRoundPreview_Empty_Round_Preview-ca3edbcc_PARAM_3.png",
-    "sha256": "523436d53f22a7816a936f23c8c3f8237a4854566634088e570d1f3ac71a82fd",
+    "sha256": "849e4aae0c8f2b62cbce5052c14a3d81aa2cafe2f1ad9eb7ce3980ebbaf6afda",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetSquirclePreview_Empty Squircle Preview": {
@@ -2556,7 +2556,7 @@
     "functionName": "EmptyMediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_0.png",
-    "sha256": "c4a67cdd9457211154c26112db72b0eb2b8168c5f3b95fda4cb0f8133dbe33d6",
+    "sha256": "c812148bf702dd855a8316a26270895c6a48ca73123cdafd685546633ea7f6cb",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetSquirclePreview_Empty Squircle Preview#1": {
@@ -2564,7 +2564,7 @@
     "functionName": "EmptyMediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_1.png",
-    "sha256": "a5ffd2ae4d1c7fa95ba668389e6d70adae732d16c6a01ec1b98751e9f928ee5a",
+    "sha256": "0748e73c2847e88827b69558d5e2bc35600f50e5bd859a54bbe3153931c38b9b",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetSquirclePreview_Empty Squircle Preview#2": {
@@ -2572,7 +2572,7 @@
     "functionName": "EmptyMediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_2.png",
-    "sha256": "c522d9bef23a7d64632924f70c360a8978d5a33b474e5fe03d62c9907662b93e",
+    "sha256": "25d3c97ae7a123c236763d6fbc7df3b10ec2f0d23c761a6dfeb92c3f2933d6fd",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.EmptyMediaCollectionWidgetSquirclePreview_Empty Squircle Preview#3": {
@@ -2580,7 +2580,7 @@
     "functionName": "EmptyMediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "EmptyMediaCollectionWidgetSquirclePreview_Empty_Squircle_Preview-12eedb78_PARAM_3.png",
-    "sha256": "79dbecfb6cbbffdcdb190399250b3345da46e7d92bbcf3a563153a545bbaeb35",
+    "sha256": "8887b7df4ad2507a4c315f3ea856a74ce97dba87b6c3d1d5f830e556d4a90b9b",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.MediaCollectionWidgetRectangularPreview_Widget Picker Preview": {
@@ -2596,7 +2596,7 @@
     "functionName": "MediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "MediaCollectionWidgetRoundPreview_Round_Preview-2ad68523_PARAM_0.png",
-    "sha256": "3ef128cb122c631f004626bdcbb2f6bcb64503764c3680ea86e3844fdc7f354e",
+    "sha256": "28b7b3d288e62d6438a79b629cf0c0a9392bf6e166cf62edc6cc01d3993e89b3",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.MediaCollectionWidgetRoundPreview_Round Preview#1": {
@@ -2604,7 +2604,7 @@
     "functionName": "MediaCollectionWidgetRoundPreview",
     "module": "media:sample",
     "renderBasename": "MediaCollectionWidgetRoundPreview_Round_Preview-2ad68523_PARAM_1.png",
-    "sha256": "d8e304be42e55dac12cd432a70fbd18eed252faad4616db8a87bfc2367db3d83",
+    "sha256": "58c3574fde88b9914bd5a00565b905403393250c5d77269e4e4784bdb94b791e",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.MediaCollectionWidgetSquirclePreview_Squircle Preview": {
@@ -2612,7 +2612,7 @@
     "functionName": "MediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "MediaCollectionWidgetSquirclePreview_Squircle_Preview-b7462eb4_PARAM_0.png",
-    "sha256": "ae3cf86aa28869f56680ac521795e29375615d1422a5f428ad8085bf1a56f0e8",
+    "sha256": "0c288fb37c84952273d701bfb9ed9c3558aa866e4144d8a04f43a6f7bdb3a50f",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.MediaCollectionsWidgetPreviewsKt.MediaCollectionWidgetSquirclePreview_Squircle Preview#1": {
@@ -2620,7 +2620,7 @@
     "functionName": "MediaCollectionWidgetSquirclePreview",
     "module": "media:sample",
     "renderBasename": "MediaCollectionWidgetSquirclePreview_Squircle_Preview-b7462eb4_PARAM_1.png",
-    "sha256": "64cfe6ef04b0345db7ec748a40bd376e4baaea8acd1da5edbf4c5fde161e57a4",
+    "sha256": "6527245c8a4714ab21687a7b0b944cdfb8a81c85b1bc2211f6a783a31a8483ef",
     "sourceFile": "src/debug/java/com/google/android/horologist/mediasample/data/service/tile/MediaCollectionsWidgetPreviews.kt"
   },
   "media:sample/com.google.android.horologist.mediasample.data.service.tile.SampleTilePreviewKt.SampleTilePreview_wearos_large_round": {
@@ -4652,7 +4652,7 @@
     "functionName": "LottieMuteToUnmuteAnimatedPreview",
     "module": "sample",
     "renderBasename": "LottieMuteToUnmuteAnimatedPreview-590072ac.gif",
-    "sha256": "4f6c57be8f08980f042ee6cac0793cf0708f8bd34b98b68591e96a438c1d34d9",
+    "sha256": "67976608db7ec6f2f456a3448b4757fbd25ce209f7b6573569bdb146c4ad8928",
     "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
   },
   "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieMuteToUnmutePreview": {
@@ -4836,7 +4836,7 @@
     "functionName": "LottieVolumeUpAnimatedPreview",
     "module": "sample",
     "renderBasename": "LottieVolumeUpAnimatedPreview-d04f5573.gif",
-    "sha256": "862113f76f037025b3c741d7973dd001bf617278484a3febbf569c313ef06e2f",
+    "sha256": "745883e2dfdf2302e39f48cf0c9282235440cae80c5e9f27bf3c27045ed8f3df",
     "sourceFile": "src/debug/java/com/google/android/horologist/remotecompose/lottie/LottiePreviews.kt"
   },
   "sample/com.google.android.horologist.remotecompose.lottie.LottiePreviewsKt.LottieVolumeUpPreview": {

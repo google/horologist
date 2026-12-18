@@ -46,7 +46,7 @@ class DBDataRequestRepositoryTest {
           NetworkType.BT to 0L,
           NetworkType.Cell to 0L,
           NetworkType.Unknown to 0L,
-        )
+        ),
       )
 
     val wifiInfo = NetworkInfo.Wifi("wlan1", "Pretty Fly For a Wifi")
@@ -64,7 +64,7 @@ class DBDataRequestRepositoryTest {
           NetworkType.BT to 10L,
           NetworkType.Cell to 0L,
           NetworkType.Unknown to 0L,
-        )
+        ),
       )
   }
 }

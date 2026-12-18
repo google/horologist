@@ -128,7 +128,7 @@ public fun FormattedDurationText(
 }
 
 public fun patternFormatter(
-  format: String = ActiveDurationDefaults.HH_MM_SS
+  format: String = ActiveDurationDefaults.HH_MM_SS,
 ): (Duration) -> String {
   return {
     val activeSeconds = it.toMillis() / 1000

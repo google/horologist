@@ -75,7 +75,7 @@ internal val downloadList = buildList {
         artworkUri = "https://www.example.com/album1.png",
       ),
       percentage = 15,
-    )
+    ),
   )
 
   add(
@@ -84,7 +84,7 @@ internal val downloadList = buildList {
         id = "id",
         title = "Pop Punk",
         artworkUri = "https://www.example.com/album2.png",
-      )
-    )
+      ),
+    ),
   )
 }

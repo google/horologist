@@ -34,7 +34,7 @@ import com.google.android.horologist.compose.layout.rememberResponsiveColumnStat
 
 @Composable
 fun NetworkScreen(
-  viewModel: NetworkScreenViewModel = viewModel(factory = NetworkScreenViewModel.Factory)
+  viewModel: NetworkScreenViewModel = viewModel(factory = NetworkScreenViewModel.Factory),
 ) {
   val uiState by viewModel.state.collectAsStateWithLifecycle()
 
@@ -44,7 +44,7 @@ fun NetworkScreen(
         padding(
           first = ScalingLazyColumnDefaults.ItemType.Chip,
           last = ScalingLazyColumnDefaults.ItemType.Text,
-        )
+        ),
     )
 
   ScreenScaffold(scrollState = columnState) {

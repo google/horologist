@@ -73,10 +73,10 @@ public fun TextMediaDisplay(
                 textStyle.fontSize,
                 textStyle.fontSize,
                 PlaceholderVerticalAlign.TextCenter,
-              )
+              ),
             ) {
               MediaTitleIcon(titleIcon)
-            }
+            },
         )
       } else {
         emptyMap()

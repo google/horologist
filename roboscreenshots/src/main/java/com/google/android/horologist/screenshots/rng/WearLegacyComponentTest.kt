@@ -91,7 +91,7 @@ public abstract class WearLegacyComponentTest {
               } else {
                 this
               }
-            }
+            },
         ) {
           ComponentScaffold { content() }
         }

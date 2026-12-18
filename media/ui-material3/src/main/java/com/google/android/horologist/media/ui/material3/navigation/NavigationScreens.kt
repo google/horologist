@@ -53,7 +53,7 @@ public open class NavigationScreens(public val navRoute: String) {
           navArgument(page) {
             type = NavType.IntType
             defaultValue = 0
-          }
+          },
         )
   }
 
@@ -75,7 +75,9 @@ public open class NavigationScreens(public val navRoute: String) {
 
     override fun deepLinks(deepLinkPrefix: String): List<NavDeepLink> =
       listOf(
-        navDeepLink { uriPattern = "$deepLinkPrefix/mediaItem?id={id}&collectionId={collectionId}" }
+        navDeepLink {
+          uriPattern = "$deepLinkPrefix/mediaItem?id={id}&collectionId={collectionId}"
+        },
       )
 
     override val arguments: List<NamedNavArgument>

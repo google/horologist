@@ -35,7 +35,7 @@ class SectionedListStatefulScreenViewModel : ViewModel() {
       UiState(
         recommendationSectionState = RecommendationSectionState.Loading,
         trendingSectionState = TrendingSectionState.Loading,
-      )
+      ),
     )
   val uiState: StateFlow<UiState> = _uiState
 
@@ -88,9 +88,9 @@ class SectionedListStatefulScreenViewModel : ViewModel() {
                   listOf(
                     Recommendation("Running playlist", Icons.AutoMirrored.Default.DirectionsRun),
                     Recommendation("Focus", Icons.Default.SelfImprovement),
-                  )
+                  ),
               )
-            }
+            },
         )
     }
   }
@@ -113,9 +113,9 @@ class SectionedListStatefulScreenViewModel : ViewModel() {
                   listOf(
                     Trending("There'd Better Be A Mirrorball", "Arctic Monkeys"),
                     Trending("180 Hours", "Dudu Kanegae"),
-                  )
+                  ),
               )
-            }
+            },
         )
     }
   }

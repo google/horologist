@@ -71,7 +71,7 @@ class PlaylistMapperTest {
             title = "title$suffix",
             totalTrackCount = genreIdx,
             trackNumber = musicIdx,
-          )
+          ),
         )
       }
     }

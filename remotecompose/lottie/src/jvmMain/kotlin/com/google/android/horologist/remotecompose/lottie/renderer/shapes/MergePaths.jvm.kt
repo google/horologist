@@ -124,7 +124,7 @@ private fun awtPathToBezierValues(iterator: PathIterator): List<RemoteBezierValu
               vertices = currentVertices,
               inTangents = currentInTangents,
               outTangents = currentOutTangents,
-            )
+            ),
           )
           currentVertices = mutableListOf()
           currentInTangents = mutableListOf()
@@ -194,7 +194,7 @@ private fun awtPathToBezierValues(iterator: PathIterator): List<RemoteBezierValu
               vertices = currentVertices,
               inTangents = currentInTangents,
               outTangents = currentOutTangents,
-            )
+            ),
           )
           currentVertices = mutableListOf()
           currentInTangents = mutableListOf()
@@ -211,7 +211,7 @@ private fun awtPathToBezierValues(iterator: PathIterator): List<RemoteBezierValu
         vertices = currentVertices,
         inTangents = currentInTangents,
         outTangents = currentOutTangents,
-      )
+      ),
     )
   }
   return subpaths

@@ -94,7 +94,7 @@ public object MediaButtonDefaults {
    */
   @Composable
   public fun mediaButtonDefaultColors(
-    colorScheme: ColorScheme = MaterialTheme.colorScheme
+    colorScheme: ColorScheme = MaterialTheme.colorScheme,
   ): IconButtonColors =
     IconButtonDefaults.filledIconButtonColors(
       containerColor = colorScheme.primaryDim,
@@ -111,7 +111,7 @@ public object MediaButtonDefaults {
    */
   @Composable
   public fun mediaButtonAmbientColors(
-    colorScheme: ColorScheme = MaterialTheme.colorScheme
+    colorScheme: ColorScheme = MaterialTheme.colorScheme,
   ): IconButtonColors =
     IconButtonDefaults.outlinedIconButtonColors(
       contentColor = colorScheme.primaryDim,
@@ -125,7 +125,7 @@ public object MediaButtonDefaults {
    */
   @Composable
   public fun playPauseButtonDefaultColors(
-    colorScheme: ColorScheme = MaterialTheme.colorScheme
+    colorScheme: ColorScheme = MaterialTheme.colorScheme,
   ): IconButtonColors =
     IconButtonDefaults.filledIconButtonColors(
       containerColor = colorScheme.primary,

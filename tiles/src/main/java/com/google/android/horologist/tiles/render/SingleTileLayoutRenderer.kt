@@ -57,7 +57,7 @@ public abstract class SingleTileLayoutRenderer<T, R>(
           UUID.randomUUID().toString()
         } else {
           getResourcesVersionForTileState(state)
-        }
+        },
       )
       .setState(createState())
       .setTileTimeline(singleTileTimeline)

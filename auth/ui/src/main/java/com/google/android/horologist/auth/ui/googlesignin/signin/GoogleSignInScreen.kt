@@ -79,7 +79,7 @@ public fun GoogleSignInScreen(
         ?: run {
           val signInRequestLauncher =
             rememberLauncherForActivityResult(
-              contract = GoogleSignInContract(viewModel.googleSignInClient)
+              contract = GoogleSignInContract(viewModel.googleSignInClient),
             ) { result ->
               when (result) {
                 GoogleSignInContract.Result.Cancelled -> {

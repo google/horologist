@@ -144,7 +144,7 @@ public fun MediaPlayerScaffold(
               }
             }
           }
-        }
+        },
       ) {
         entry(CollectionsRoute) { playlistsScreen() }
         entry(SettingsRoute) { settingsScreen() }

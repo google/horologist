@@ -106,7 +106,7 @@ internal fun InstallAppBottomSheetPortraitContent(
   modifier: Modifier = Modifier,
 ) {
   Column(
-    modifier = modifier.padding(PADDING_PINK).fillMaxWidth().verticalScroll(rememberScrollState())
+    modifier = modifier.padding(PADDING_PINK).fillMaxWidth().verticalScroll(rememberScrollState()),
   ) {
     image?.let {
       Box(modifier = Modifier.padding(top = PADDING_PURPLE).align(Alignment.CenterHorizontally)) {
@@ -167,7 +167,7 @@ internal fun InstallAppBottomSheetLandscapeContent(
       modifier
         .padding(horizontal = PADDING_PURPLE)
         .padding(top = PADDING_BLUE)
-        .verticalScroll(rememberScrollState())
+        .verticalScroll(rememberScrollState()),
   ) {
     Row {
       image?.let { Box(modifier = Modifier.padding(end = PADDING_PURPLE)) { image() } }

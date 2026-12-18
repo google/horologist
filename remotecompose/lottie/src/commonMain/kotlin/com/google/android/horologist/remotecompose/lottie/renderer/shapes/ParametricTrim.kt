@@ -47,7 +47,7 @@ internal fun individualTrimModifier(
           val path = shape.materializeTrim()
           sources[shape.identity] =
             path.withPath(
-              path.path.map { it.copy(visibility = it.visibility * path.geometryVisibility) }
+              path.path.map { it.copy(visibility = it.visibility * path.geometryVisibility) },
             )
         }
       }
@@ -196,7 +196,7 @@ internal fun trimEvaluatedPaths(
             keepStructureIfDegenerate = false,
           )
           .map { it.toRemote().copy(visibility = path.visibility) }
-      }
+      },
     )
   }
   return RemoteLottiePath(paths, trim = RemotePathTrim(start, end, offset))

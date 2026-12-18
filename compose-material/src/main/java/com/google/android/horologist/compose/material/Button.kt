@@ -139,13 +139,13 @@ internal fun Button(
             action = {
               onClick()
               true
-            }
+            },
           )
           this.onLongClick(
             action = {
               onLongClick()
               true
-            }
+            },
           )
         },
       enabled = enabled,
@@ -163,7 +163,7 @@ internal fun Button(
               onClick = onClick,
               onLongClick = onLongClick,
               role = Role.Button,
-            )
+            ),
       ) {
         val iconModifier = Modifier.size(buttonSize.iconSize).align(Alignment.Center)
 

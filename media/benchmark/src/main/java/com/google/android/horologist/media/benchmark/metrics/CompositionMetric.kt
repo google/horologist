@@ -42,7 +42,7 @@ public class CompositionMetric(private val composable: String) : TraceMetric() {
                 WHERE process.name LIKE "${captureInfo.targetPackageName}"
                     AND slice.name LIKE "$composable (%)"
             """
-            .trimIndent()
+            .trimIndent(),
         )
         .map { it.long("dur") }
 

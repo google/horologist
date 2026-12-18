@@ -246,7 +246,7 @@ private class OffsetPieces(
   fun snapshotted(): OffsetPieces {
     val values =
       snapshotRemoteFloats(
-        active + pieces.flatMap { listOf(it.p0, it.p1, it.p2, it.p3).flatMap { p -> p.values() } }
+        active + pieces.flatMap { listOf(it.p0, it.p1, it.p2, it.p3).flatMap { p -> p.values() } },
       )
     val activeCount = active.size
     return OffsetPieces(

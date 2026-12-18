@@ -97,7 +97,7 @@ public fun Bitmap.toImageResource(): ImageResource {
         .setWidthPx(pixelReadableBitmap.width)
         .setHeightPx(pixelReadableBitmap.height)
         .setFormat(format)
-        .build()
+        .build(),
     )
     .build()
 }

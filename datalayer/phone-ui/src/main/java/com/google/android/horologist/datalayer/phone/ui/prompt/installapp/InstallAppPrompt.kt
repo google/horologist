@@ -36,7 +36,7 @@ public class InstallAppPrompt(private val phoneDataLayerAppHelper: PhoneDataLaye
    * @param predicate augments the criteria applying a [filter][List.filter] with this predicate.
    */
   public suspend fun shouldDisplayPrompt(
-    predicate: ((AppHelperNodeStatus) -> Boolean)? = null
+    predicate: ((AppHelperNodeStatus) -> Boolean)? = null,
   ): AppHelperNodeStatus? =
     phoneDataLayerAppHelper
       .connectedNodes()

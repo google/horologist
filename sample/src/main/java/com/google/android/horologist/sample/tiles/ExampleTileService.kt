@@ -47,15 +47,15 @@ class ExampleTileService : SuspendingTileService() {
           .addTimelineEntry(
             TimelineEntry.Builder()
               .setLayout(Layout.Builder().setRoot(mainLayout()).build())
-              .build()
+              .build(),
           )
-          .build()
+          .build(),
       )
       .build()
   }
 
   override suspend fun resourcesRequest(
-    requestParams: RequestBuilders.ResourcesRequest
+    requestParams: RequestBuilders.ResourcesRequest,
   ): ResourceBuilders.Resources = ResourceBuilders.Resources.Builder().setVersion("1").build()
 
   fun mainLayout(): LayoutElement {

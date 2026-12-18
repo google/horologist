@@ -38,7 +38,7 @@ import com.google.android.horologist.remotecompose.lottie.LottieAnimation
 import com.google.android.horologist.remotecompose.lottie.SlotMap
 
 @SuppressLint(
-  "RestrictedApi"
+  "RestrictedApi",
 ) // remote-core, remote-player-compose, remote-player-view, rememberRemoteDocument
 @Suppress("COMPOSE_APPLIER_CALL_MISMATCH")
 @UiComposable

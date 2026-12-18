@@ -176,7 +176,7 @@ class MediaCollectionsWidget(
     val appLogo = loadAppLogoBitmap(context)
 
     return WearWidgetDocument(
-      background = WearWidgetBrush.color(remoteColorScheme.surfaceContainerLow)
+      background = WearWidgetBrush.color(remoteColorScheme.surfaceContainerLow),
     ) {
       val appAction = rememberPendingIntentAction { ctx -> createAppPendingIntent(ctx) }
       RemoteColumn(

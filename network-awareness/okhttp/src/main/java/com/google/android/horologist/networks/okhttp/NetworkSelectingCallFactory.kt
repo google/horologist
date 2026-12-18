@@ -36,7 +36,7 @@ import okhttp3.Request
 @Deprecated(
   message =
     "Configure OkHttpClient.Builder directly with NetworkSelectingInterceptor " +
-      "(RequestVerifyingInterceptor and NetworkLoggingEventListenerFactory are optional)."
+      "(RequestVerifyingInterceptor and NetworkLoggingEventListenerFactory are optional).",
 )
 @ExperimentalHorologistApi
 public class NetworkSelectingCallFactory(
@@ -58,10 +58,10 @@ public class NetworkSelectingCallFactory(
           highBandwidthNetworkMediator = highBandwidthNetworkMediator,
           networkRepository = networkRepository,
           timeout = timeout,
-        )
+        ),
       )
       .addNetworkInterceptor(
-        RequestVerifyingInterceptor(networkingRulesEngine = networkingRulesEngine)
+        RequestVerifyingInterceptor(networkingRulesEngine = networkingRulesEngine),
       )
       .eventListenerFactory(
         NetworkAwareEventListenerFactory(
@@ -69,7 +69,7 @@ public class NetworkSelectingCallFactory(
           delegateEventListenerFactory = rootClient.eventListenerFactory,
           networkRepository = networkRepository,
           logger = logger,
-        )
+        ),
       )
       .build()
 

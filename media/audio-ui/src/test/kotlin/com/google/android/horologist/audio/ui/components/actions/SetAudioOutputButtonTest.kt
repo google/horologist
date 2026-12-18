@@ -42,7 +42,11 @@ class SetAudioOutputButtonTest : WearLegacyComponentTest() {
         onVolumeClick = {},
         volumeUiState = VolumeUiState(current = currentVolume, max = 10),
         audioOutputUi =
-          AudioOutputUi(displayName = "", imageVector = Icons.Filled.Headphones, isConnected = true),
+          AudioOutputUi(
+            displayName = "",
+            imageVector = Icons.Filled.Headphones,
+            isConnected = true,
+          ),
       )
     }
   }
@@ -56,7 +60,11 @@ class SetAudioOutputButtonTest : WearLegacyComponentTest() {
         onVolumeClick = {},
         volumeUiState = VolumeUiState(current = currentVolume, max = 10),
         audioOutputUi =
-          AudioOutputUi(displayName = "", imageVector = Icons.Filled.Headphones, isConnected = true),
+          AudioOutputUi(
+            displayName = "",
+            imageVector = Icons.Filled.Headphones,
+            isConnected = true,
+          ),
       )
     }
   }
@@ -70,7 +78,11 @@ class SetAudioOutputButtonTest : WearLegacyComponentTest() {
         onVolumeClick = {},
         volumeUiState = VolumeUiState(current = currentVolume, max = 10),
         audioOutputUi =
-          AudioOutputUi(displayName = "", imageVector = Icons.Filled.Headphones, isConnected = true),
+          AudioOutputUi(
+            displayName = "",
+            imageVector = Icons.Filled.Headphones,
+            isConnected = true,
+          ),
       )
     }
   }
@@ -81,7 +93,11 @@ class SetAudioOutputButtonTest : WearLegacyComponentTest() {
       SetAudioOutputButton(
         onVolumeClick = {},
         audioOutputUi =
-          AudioOutputUi(displayName = "", imageVector = Icons.Filled.Headphones, isConnected = true),
+          AudioOutputUi(
+            displayName = "",
+            imageVector = Icons.Filled.Headphones,
+            isConnected = true,
+          ),
       )
     }
   }
@@ -97,7 +113,7 @@ class SetAudioOutputButtonTest : WearLegacyComponentTest() {
       modifier =
         Modifier.wrapContentSize()
           .background(Color.Black.copy(alpha = 0.5f))
-          .border(1.dp, Color.White)
+          .border(1.dp, Color.White),
     ) {
       content()
     }

@@ -70,7 +70,7 @@ public inline fun <reified T : Any> NavGraphBuilder.composable(
         typeMap = typeMap,
         content = content,
       )
-      .apply { deepLinks.forEach { deepLink -> deepLink(deepLink) } }
+      .apply { deepLinks.forEach { deepLink -> deepLink(deepLink) } },
   )
 }
 

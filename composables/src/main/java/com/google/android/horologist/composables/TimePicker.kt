@@ -269,7 +269,7 @@ public fun TimePicker(
               },
               contentDescription = secondContentDescription,
               option = pickerOption,
-            )
+            ),
           )
         }
         PickerGroup(

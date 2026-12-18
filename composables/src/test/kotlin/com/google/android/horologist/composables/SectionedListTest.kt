@@ -15,7 +15,7 @@
  */
 
 @file:Suppress(
-  "TestFunctionName" // incorrectly flagging composable functions
+  "TestFunctionName", // incorrectly flagging composable functions
 )
 @file:OptIn(ExperimentalWearMaterialApi::class)
 
@@ -53,7 +53,7 @@ class SectionedListTest : WearLegacyScreenTest() {
     runTest {
       val columnState =
         rememberResponsiveColumnState(
-          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
         )
 
       ScreenScaffold(scrollState = columnState) {
@@ -71,7 +71,7 @@ class SectionedListTest : WearLegacyScreenTest() {
     runTest {
       val columnState =
         rememberResponsiveColumnState(
-          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
         )
 
       ScreenScaffold(scrollState = columnState) {
@@ -89,7 +89,7 @@ class SectionedListTest : WearLegacyScreenTest() {
     runTest(captureScreenshot = false) {
       val columnState =
         rememberResponsiveColumnState(
-          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
         )
 
       ScreenScaffold(scrollState = columnState) {
@@ -113,7 +113,7 @@ class SectionedListTest : WearLegacyScreenTest() {
     runTest {
       val columnState =
         rememberResponsiveColumnState(
-          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
         )
 
       ScreenScaffold(scrollState = columnState) {
@@ -131,7 +131,7 @@ class SectionedListTest : WearLegacyScreenTest() {
     runTest(captureScreenshot = false) {
       val columnState =
         rememberResponsiveColumnState(
-          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
         )
 
       ScreenScaffold(scrollState = columnState) {
@@ -155,7 +155,7 @@ class SectionedListTest : WearLegacyScreenTest() {
     runTest {
       val columnState =
         rememberResponsiveColumnState(
-          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
         )
 
       ScreenScaffold(scrollState = columnState) {
@@ -173,7 +173,7 @@ class SectionedListTest : WearLegacyScreenTest() {
     runTest {
       val columnState =
         rememberResponsiveColumnState(
-          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+          contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
         )
 
       ScreenScaffold(scrollState = columnState) {

@@ -73,7 +73,7 @@ internal fun animateGradient(
       val animationSegments = mutableListOf<GradientAnimationSegment>()
       if (firstKeyframe.frame != 0f) {
         animationSegments.add(
-          GradientAnimationSegment(startFrame = 0f, value = firstVal.values.map { it.rf })
+          GradientAnimationSegment(startFrame = 0f, value = firstVal.values.map { it.rf }),
         )
       }
 

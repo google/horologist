@@ -47,9 +47,9 @@ fun SampleMenu(
             object : TimeSource {
               override val currentTime: String
                 @Composable get() = "9:30"
-            }
+            },
         )
-      }
+      },
     ) {
       ScreenScaffold(scrollState = columnState) {
         ScalingLazyColumn(columnState = columnState) { items() }
@@ -92,7 +92,7 @@ fun ScalingLazyListScope.chipMenu(
 @Composable
 private fun SampleTheme(content: @Composable () -> Unit) {
   MaterialTheme(
-    colors = MaterialTheme.colors.copy(primary = Color.DarkGray, onPrimary = Color.White)
+    colors = MaterialTheme.colors.copy(primary = Color.DarkGray, onPrimary = Color.White),
   ) {
     content()
   }

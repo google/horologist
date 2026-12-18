@@ -233,12 +233,12 @@ internal class GradientValueSerializer(val colorStopCount: Int) : KSerializer<Gr
     }
     if (values.size < colorStopCount * 4) {
       throw SerializationException(
-        "Gradient values array length (${values.size}) must be at least 4 * colorStopCount (${colorStopCount * 4})"
+        "Gradient values array length (${values.size}) must be at least 4 * colorStopCount (${colorStopCount * 4})",
       )
     }
     if ((values.size - colorStopCount * 4) % 2 != 0) {
       throw SerializationException(
-        "Gradient opacity stops length (${values.size - colorStopCount * 4}) must be a multiple of 2"
+        "Gradient opacity stops length (${values.size - colorStopCount * 4}) must be a multiple of 2",
       )
     }
   }
@@ -272,7 +272,7 @@ internal class GradientValueSerializer(val colorStopCount: Int) : KSerializer<Gr
             }
           },
         )
-      }
+      },
     )
   }
 }

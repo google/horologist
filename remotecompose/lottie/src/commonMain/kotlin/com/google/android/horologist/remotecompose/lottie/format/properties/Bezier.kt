@@ -136,7 +136,7 @@ internal data class BezierKeyframe(
   init {
     if (value.isEmpty()) {
       throw SerializationException(
-        "Keyframe 's' array must not be empty per Lottie schema (minItems: 1)"
+        "Keyframe 's' array must not be empty per Lottie schema (minItems: 1)",
       )
     }
   }
@@ -151,7 +151,7 @@ internal typealias BezierPropertyKeyframe = BezierKeyframe
 internal object BaseBezierPropertySerializer :
   JsonContentPolymorphicSerializer<BaseBezierProperty>(BaseBezierProperty::class) {
   override fun selectDeserializer(
-    element: JsonElement
+    element: JsonElement,
   ): DeserializationStrategy<BaseBezierProperty> {
     val obj = element as? JsonObject ?: throw SerializationException("Expected JSON object")
     val animated = obj["a"]?.jsonPrimitive?.intOrNull

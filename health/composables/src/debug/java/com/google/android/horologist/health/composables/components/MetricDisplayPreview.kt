@@ -34,7 +34,7 @@ fun MetricDisplayPreview() {
         topRightText = "Vigorous",
         bottomRightText = "bpm",
         color = HR_HARD,
-      )
+      ),
   )
 }
 

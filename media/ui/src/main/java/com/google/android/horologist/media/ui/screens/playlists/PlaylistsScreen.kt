@@ -64,7 +64,7 @@ public fun <T> PlaylistsScreen(
 ) {
   val columnState =
     rememberResponsiveColumnState(
-      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
     )
 
   // TODO This should be folded into SectionedList

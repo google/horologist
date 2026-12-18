@@ -43,7 +43,7 @@ public class MediaDownloadLocalDataSource(private val mediaDownloadDao: MediaDow
         status = MediaDownloadEntityStatus.NotDownloaded,
         progress = DOWNLOAD_PROGRESS_START,
         size = SIZE_UNKNOWN,
-      )
+      ),
     )
   }
 
@@ -65,7 +65,7 @@ public class MediaDownloadLocalDataSource(private val mediaDownloadDao: MediaDow
         mediaId = mediaId,
         status = MediaDownloadEntityStatus.Downloaded,
         progress = DOWNLOAD_PROGRESS_END,
-      )
+      ),
     )
   }
 }

@@ -42,8 +42,8 @@ fun Bottom2Buttons() {
         contentPadding =
           padding(
             // TODO should this be renamed?
-            last = ItemType.MultiButton
-          )
+            last = ItemType.MultiButton,
+          ),
       ),
     after = {
       Row {

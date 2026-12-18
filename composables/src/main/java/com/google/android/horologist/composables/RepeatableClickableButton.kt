@@ -78,7 +78,7 @@ public fun RepeatableClickableButton(
             Modifier.border(border = borderStroke, shape = shape)
           } else {
             Modifier
-          }
+          },
         )
         .repeatableClickable(
           enabled = enabled,

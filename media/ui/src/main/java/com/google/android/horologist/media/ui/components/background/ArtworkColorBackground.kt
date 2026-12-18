@@ -74,7 +74,7 @@ public fun rememberArtworkColorBrush(
         listOf(
           animatedBackgroundColor.value.copy(alpha = 0.3f).compositeOver(background),
           background,
-        )
+        ),
       )
     }
   }
@@ -114,6 +114,6 @@ public fun ColorBackground(
           }
         canvas.drawRect(0f, 0f, size.width, size.height, paint = paint)
         onDrawBehind { drawImage(bitmap) }
-      }
+      },
   )
 }

@@ -247,7 +247,7 @@ class NetworkSelectingCallFactoryTest {
           override fun onResponse(call: Call, response: Response) {
             error("Unexpected response")
           }
-        }
+        },
       )
 
     assertThat(failure).hasMessageThat().isEqualTo("No suitable network")
@@ -298,7 +298,7 @@ class NetworkSelectingCallFactoryTest {
             highBandwidthNetworkMediator = highBandwidthRequester,
             networkRepository = networkRepository,
             timeout = 1.seconds,
-          )
+          ),
         )
         .addInterceptor { chain ->
           observedSocketFactories.add(chain.socketFactory)
@@ -364,7 +364,7 @@ class NetworkSelectingCallFactoryTest {
             highBandwidthNetworkMediator = highBandwidthRequester,
             networkRepository = networkRepository,
             timeout = 1.seconds,
-          )
+          ),
         )
         .addInterceptor { chain ->
           observedDnsList.add(chain.dns)
@@ -401,7 +401,7 @@ class NetworkSelectingCallFactoryTest {
             highBandwidthNetworkMediator = highBandwidthRequester,
             networkRepository = networkRepository,
             timeout = 1.seconds,
-          )
+          ),
         )
         .build()
 
@@ -432,7 +432,7 @@ class NetworkSelectingCallFactoryTest {
             highBandwidthNetworkMediator = highBandwidthRequester,
             networkRepository = networkRepository,
             timeout = 1.seconds,
-          )
+          ),
         )
         .eventListenerFactory(
           NetworkLoggingEventListenerFactory(
@@ -440,7 +440,7 @@ class NetworkSelectingCallFactoryTest {
             networkRepository = networkRepository,
             delegateEventListenerFactory = rootClient.eventListenerFactory,
             dataRequestRepository = dataRequestRepository,
-          )
+          ),
         )
         .build()
 
@@ -464,7 +464,7 @@ class NetworkSelectingCallFactoryTest {
             highBandwidthNetworkMediator = highBandwidthRequester,
             networkRepository = networkRepository,
             timeout = 1.seconds,
-          )
+          ),
         )
         .build()
 
@@ -496,7 +496,7 @@ class NetworkSelectingCallFactoryTest {
             highBandwidthNetworkMediator = highBandwidthRequester,
             networkRepository = networkRepository,
             timeout = 1.seconds,
-          )
+          ),
         )
         .build()
 
@@ -521,7 +521,7 @@ class NetworkSelectingCallFactoryTest {
         override val pinned: Flow<Set<NetworkType>> = highBandwidthRequester.pinned
 
         override fun requestHighBandwidthNetwork(
-          request: HighBandwidthRequest
+          request: HighBandwidthRequest,
         ): HighBandwidthConnectionLease {
           requestCount++
           return highBandwidthRequester.requestHighBandwidthNetwork(request)
@@ -536,7 +536,7 @@ class NetworkSelectingCallFactoryTest {
             highBandwidthNetworkMediator = trackingMediator,
             networkRepository = networkRepository,
             timeout = 1.seconds,
-          )
+          ),
         )
         .build()
 
@@ -564,7 +564,7 @@ class NetworkSelectingCallFactoryTest {
         override val pinned: Flow<Set<NetworkType>> = highBandwidthRequester.pinned
 
         override fun requestHighBandwidthNetwork(
-          request: HighBandwidthRequest
+          request: HighBandwidthRequest,
         ): HighBandwidthConnectionLease {
           val delegate = highBandwidthRequester.requestHighBandwidthNetwork(request)
           return object : HighBandwidthConnectionLease {
@@ -586,7 +586,7 @@ class NetworkSelectingCallFactoryTest {
             highBandwidthNetworkMediator = signalingMediator,
             networkRepository = networkRepository,
             timeout = 15.seconds,
-          )
+          ),
         )
         .build()
 
@@ -606,7 +606,7 @@ class NetworkSelectingCallFactoryTest {
         override fun onResponse(call: Call, response: Response) {
           error("Unexpected response")
         }
-      }
+      },
     )
 
     assertThat(awaitingGrantLatch.await(2, TimeUnit.SECONDS)).isTrue()

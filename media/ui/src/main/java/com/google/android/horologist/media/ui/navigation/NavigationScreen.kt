@@ -46,7 +46,7 @@ public interface NavigationScreen {
         listOf(
           navDeepLink {
             uriPattern = "$deepLinkPrefix/mediaItem?id={id}&collectionId={collectionId}"
-          }
+          },
         )
     }
   }

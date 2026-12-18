@@ -69,7 +69,7 @@ public fun AmbientSeekToPreviousButton(
     contentDescription =
       stringResource(
         com.google.android.horologist.media.ui.model.R.string
-          .horologist_seek_to_previous_button_content_description
+          .horologist_seek_to_previous_button_content_description,
       ),
     modifier = modifier,
     buttonPadding = buttonPadding,

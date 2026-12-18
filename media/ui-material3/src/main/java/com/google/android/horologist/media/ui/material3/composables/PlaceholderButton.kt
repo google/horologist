@@ -64,7 +64,7 @@ public fun PlaceholderButton(
       if (icon) {
         {
           Box(
-            Modifier.size(ButtonDefaults.IconSize).clip(CircleShape).placeholder(placeholderState)
+            Modifier.size(ButtonDefaults.IconSize).clip(CircleShape).placeholder(placeholderState),
           )
         }
       } else {

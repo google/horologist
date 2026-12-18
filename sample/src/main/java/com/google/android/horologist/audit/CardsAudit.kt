@@ -44,7 +44,7 @@ import com.google.android.horologist.sample.R
 fun CardsAudit(route: AuditNavigation.Cards.Audit) {
   val columnState =
     rememberResponsiveColumnState(
-      contentPadding = padding(first = ItemType.Card, last = ItemType.Chip)
+      contentPadding = padding(first = ItemType.Card, last = ItemType.Chip),
     )
 
   ScreenScaffold(scrollState = columnState) {
@@ -63,7 +63,7 @@ fun BackgroundImageCard() {
     title = { Text("TitleCard With an ImageBackground", maxLines = 2) },
     backgroundPainter =
       CardDefaults.imageWithScrimBackgroundPainter(
-        backgroundImagePainter = painterResource(id = R.drawable.backgroundimage)
+        backgroundImagePainter = painterResource(id = R.drawable.backgroundimage),
       ),
     contentColor = MaterialTheme.colors.onSurface,
     titleColor = MaterialTheme.colors.onSurface,

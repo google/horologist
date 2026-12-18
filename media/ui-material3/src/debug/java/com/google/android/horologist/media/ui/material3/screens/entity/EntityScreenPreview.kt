@@ -35,7 +35,7 @@ fun EntityScreenPreviewLoaded() {
       EntityScreen(
         entityScreenState =
           EntityScreenState.Loaded(
-            mediaList = listOf("Track 1 - Intro", "Track 2 - Main Theme", "Track 3 - Outro")
+            mediaList = listOf("Track 1 - Intro", "Track 2 - Main Theme", "Track 3 - Outro"),
           ),
         headerContent = { DefaultEntityScreenHeader(title = "Album Title") },
         loadingContent = {},

@@ -90,7 +90,7 @@ public fun AnimatedMediaControlButtons(
         trackPositionUiModel = trackPositionUiModel,
         modifier =
           Modifier.weight(
-              0.5f
+              0.5f,
             ) // This is used to constrain the size at minWidth for non-pressed state.
             .minWidth(ButtonGroupLayoutDefaults.middleButtonSize)
             .animateWidth(it)
@@ -151,7 +151,7 @@ public fun AnimatedMediaControlButtons(
         trackPositionUiModel = trackPositionUiModel,
         modifier =
           Modifier.weight(
-              0.5f
+              0.5f,
             ) // This is used to constrain the size at minWidth for non-pressed state.
             .minWidth(ButtonGroupLayoutDefaults.middleButtonSize)
             .animateWidth(it)

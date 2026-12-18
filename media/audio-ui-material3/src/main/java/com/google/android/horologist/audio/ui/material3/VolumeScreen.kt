@@ -230,7 +230,7 @@ public fun VolumeWithAudioOutputAsLabel(
                       overflow = TextOverflow.Ellipsis,
                       color = colorScheme.onSurface,
                     )
-                  }
+                  },
                 )
                 Spacer(modifier = Modifier.size(2.dp))
                 Row(
@@ -242,7 +242,7 @@ public fun VolumeWithAudioOutputAsLabel(
                       color = colorScheme.onSurfaceVariant,
                       style = MaterialTheme.typography.labelSmall,
                     )
-                  }
+                  },
                 )
               }
             } else {

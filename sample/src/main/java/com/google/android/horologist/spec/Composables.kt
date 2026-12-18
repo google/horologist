@@ -28,7 +28,7 @@ fun Sample1Line() {
   SampleMenu(
     columnState =
       rememberResponsiveColumnState(
-        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Text)
+        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Text),
       ),
     before = { Title(lines = 1) },
     borders = { top(ItemType.Text.topPaddingPct) },
@@ -41,7 +41,7 @@ fun Sample2Lines() {
   SampleMenu(
     columnState =
       rememberResponsiveColumnState(
-        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Text)
+        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Text),
       ),
     before = { Title(lines = 2) },
     borders = { top(ItemType.Text.topPaddingPct) },
@@ -54,7 +54,7 @@ fun Sample3Lines() {
   SampleMenu(
     columnState =
       rememberResponsiveColumnState(
-        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Text)
+        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Text),
       ),
     before = { Title(lines = 3) },
     borders = { top(ItemType.Text.topPaddingPct) },
@@ -67,7 +67,7 @@ fun Sample1Button() {
   SampleMenu(
     columnState =
       rememberResponsiveColumnState(
-        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.SingleButton)
+        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.SingleButton),
       ),
     before = { AddCircleButton() },
     borders = { top(ItemType.SingleButton.topPaddingPct) },
@@ -80,7 +80,7 @@ fun Sample2Buttons() {
   SampleMenu(
     columnState =
       rememberResponsiveColumnState(
-        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.MultiButton)
+        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.MultiButton),
       ),
     before = {
       Row {
@@ -98,7 +98,7 @@ fun SampleCompactChip() {
   SampleMenu(
     columnState =
       rememberResponsiveColumnState(
-        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.CompactChip)
+        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.CompactChip),
       ),
     before = { DoneCompactChip() },
     borders = { top(ItemType.CompactChip.topPaddingPct) },
@@ -111,7 +111,7 @@ fun SampleOtherChips() {
   SampleMenu(
     columnState =
       rememberResponsiveColumnState(
-        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Chip)
+        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Chip),
       ),
     borders = { top(ItemType.Chip.topPaddingPct) },
   )
@@ -122,8 +122,8 @@ fun SampleUnspecified() {
   SampleMenu(
     columnState =
       rememberResponsiveColumnState(
-        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Unspecified)
-      )
+        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Unspecified),
+      ),
   )
 }
 
@@ -133,7 +133,7 @@ fun SampleOtherCards() {
   SampleMenu(
     columnState =
       rememberResponsiveColumnState(
-        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Card)
+        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Card),
       ),
     borders = { top(ItemType.Card.topPaddingPct) },
   ) {
@@ -148,7 +148,7 @@ fun SampleOtherText() {
   SampleMenu(
     columnState =
       rememberResponsiveColumnState(
-        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Text)
+        contentPadding = ScalingLazyColumnDefaults.padding(first = ItemType.Text),
       ),
     borders = { top(ItemType.Text.topPaddingPct) },
   ) {

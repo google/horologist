@@ -38,7 +38,7 @@ class FakePlaylistDownloadDataSource(private val playlist: Playlist? = null) {
               )
             },
         )
-      }
+      },
     )
   val playlistDownloadFlow: StateFlow<PlaylistDownload?>
     get() = _playlistDownloadFlow

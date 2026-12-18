@@ -53,7 +53,7 @@ fun BrowseScreenPreview() {
     downloadsSectionState =
       Section.State.Loaded(
         list =
-          listOf("Puccini" to "O mio babbino caro", "J.S. Bach" to "Toccata and Fugue in D minor")
+          listOf("Puccini" to "O mio babbino caro", "J.S. Bach" to "Toccata and Fugue in D minor"),
       ),
   )
 }
@@ -91,7 +91,7 @@ private fun BrowseScreenPreviewSample(
           textId = R.string.horologist_browse_screen_preview_sign_in,
           icon = Icons.AutoMirrored.Default.Login,
           onClick = {},
-        )
+        ),
       )
 
       section(
@@ -147,7 +147,7 @@ private fun BrowseScreenPreviewSample(
               icon = Icons.Default.Podcasts,
               onClick = {},
             ),
-          )
+          ),
       )
     }
   }

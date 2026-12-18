@@ -41,7 +41,7 @@ dependencies {
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
   compilerOptions {
     freeCompilerArgs.add(
-      "-opt-in=com.google.android.horologist.annotations.ExperimentalHorologistApi"
+      "-opt-in=com.google.android.horologist.annotations.ExperimentalHorologistApi",
     )
   }
 }

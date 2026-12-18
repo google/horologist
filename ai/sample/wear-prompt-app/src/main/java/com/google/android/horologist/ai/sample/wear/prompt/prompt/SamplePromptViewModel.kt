@@ -103,7 +103,7 @@ class SamplePromptViewModel @Inject constructor(private val inferenceService: In
               response.hasFailure() -> FailedResponseUiModel(response.failure.message)
               else -> FailedResponseUiModel("Unhandled response type ${response.responseDataCase}")
             }
-          }
+          },
         )
       } catch (e: Exception) {
         emit(FailedResponseUiModel(e.toString()))

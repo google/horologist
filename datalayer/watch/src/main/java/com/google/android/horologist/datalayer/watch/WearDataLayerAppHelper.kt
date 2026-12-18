@@ -177,7 +177,7 @@ internal constructor(
           tileInfo {
             timestamp = System.currentTimeMillis().toProtoTimestamp()
             name = activeTileIdentifier.componentName.className
-          }
+          },
         )
       }
       builder.build()
@@ -194,7 +194,7 @@ internal constructor(
           usageInfo {
             usageStatus = UsageStatus.USAGE_STATUS_LAUNCHED_ONCE
             timestamp = launchTimestamp
-          }
+          },
         )
       }
 
@@ -203,7 +203,7 @@ internal constructor(
           activityLaunched {
             activityLaunchedOnce = true
             timestamp = launchTimestamp
-          }
+          },
         )
       }
       builder.build()
@@ -223,7 +223,7 @@ internal constructor(
           usageInfo {
             usageStatus = UsageStatus.USAGE_STATUS_SETUP_COMPLETE
             timestamp = System.currentTimeMillis().toProtoTimestamp()
-          }
+          },
         )
       }
       builder.build()
@@ -243,7 +243,7 @@ internal constructor(
           usageInfo {
             usageStatus = UsageStatus.USAGE_STATUS_LAUNCHED_ONCE
             timestamp = System.currentTimeMillis().toProtoTimestamp()
-          }
+          },
         )
       }
       builder.build()

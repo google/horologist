@@ -138,7 +138,7 @@ internal fun BrowseScreenScope.PlaylistDownloadBrowseScreenContent(
                 stringResource(
                   id = R.string.horologist_browse_downloads_progress,
                   download.percentage,
-                )
+                ),
               )
             },
             onClick = { onDownloadItemInProgressClick(download) },
@@ -162,6 +162,6 @@ internal fun BrowseScreenScope.PlaylistDownloadBrowseScreenContent(
           icon = Icons.Default.Settings,
           onClick = onSettingsClick,
         ),
-      )
+      ),
   )
 }

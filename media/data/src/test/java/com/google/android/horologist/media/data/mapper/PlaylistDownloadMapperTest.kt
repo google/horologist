@@ -63,7 +63,7 @@ class PlaylistDownloadMapperTest {
             artworkUrl = artworkUrl,
             title = title,
             artist = artist,
-          )
+          ),
         ),
       )
 
@@ -92,9 +92,9 @@ class PlaylistDownloadMapperTest {
                 media = expectedMedia,
                 status = MediaDownload.Status.Idle,
                 size = MediaDownload.Size.Unknown,
-              )
+              ),
             ),
-        )
+        ),
       )
   }
 }

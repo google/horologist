@@ -78,7 +78,7 @@ object ServiceModule {
             override fun dataDeleted(nodeId: String, path: String) {
               println("Data Deleted: $nodeId $path")
             }
-          }
+          },
         )
       }
 

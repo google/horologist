@@ -132,7 +132,7 @@ internal data class ColorPropertyKeyframe(
 internal object BaseColorPropertySerializer :
   JsonContentPolymorphicSerializer<BaseColorProperty>(BaseColorProperty::class) {
   override fun selectDeserializer(
-    element: JsonElement
+    element: JsonElement,
   ): DeserializationStrategy<BaseColorProperty> {
     val obj = element as? JsonObject ?: throw SerializationException("Expected JSON object")
     val animated = obj["a"]?.jsonPrimitive?.intOrNull

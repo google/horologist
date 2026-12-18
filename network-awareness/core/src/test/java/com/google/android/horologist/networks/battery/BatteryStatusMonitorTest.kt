@@ -58,7 +58,7 @@ class BatteryStatusMonitorTest {
           batteryManager.isCharging,
           powerManager.isDeviceIdleMode,
           powerManager.isPowerSaveMode,
-        )
+        ),
       )
 
     shadowOf(batteryManager).setIsCharging(false)
@@ -70,7 +70,7 @@ class BatteryStatusMonitorTest {
           false,
           powerManager.isDeviceIdleMode,
           powerManager.isPowerSaveMode,
-        )
+        ),
       )
 
     shadowOf(batteryManager).setIsCharging(true)
@@ -82,7 +82,7 @@ class BatteryStatusMonitorTest {
           true,
           powerManager.isDeviceIdleMode,
           powerManager.isPowerSaveMode,
-        )
+        ),
       )
   }
 }

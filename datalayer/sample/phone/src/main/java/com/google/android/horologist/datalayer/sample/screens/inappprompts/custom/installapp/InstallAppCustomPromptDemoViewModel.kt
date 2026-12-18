@@ -39,7 +39,7 @@ constructor(
 
   private val _uiState =
     MutableStateFlow<InstallAppCustomPromptDemoScreenState>(
-      InstallAppCustomPromptDemoScreenState.Idle
+      InstallAppCustomPromptDemoScreenState.Idle,
     )
   public val uiState: StateFlow<InstallAppCustomPromptDemoScreenState> = _uiState
 

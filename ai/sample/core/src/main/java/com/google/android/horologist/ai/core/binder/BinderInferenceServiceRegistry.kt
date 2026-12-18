@@ -39,9 +39,9 @@ class BinderInferenceServiceRegistry(val coroutineScope: CoroutineScope, val con
       emit(
         verifiedServices.map {
           BinderInferenceService(
-            AiGrpcClientLookup.lookupInferenceService(context, it.serviceInfo.packageName)
+            AiGrpcClientLookup.lookupInferenceService(context, it.serviceInfo.packageName),
           )
-        }
+        },
       )
     }
   }

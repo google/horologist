@@ -58,7 +58,7 @@ constructor(private val phoneDataLayerAppHelper: PhoneDataLayerAppHelper) : View
     phoneDataLayerAppHelper.connectedAndInstalledNodes.collect { nodes ->
       _uiState.value =
         NodesListenerScreenState.Loaded(
-          nodeList = nodes.mapTo(mutableSetOf()) { it.toNodesUIMapper() }
+          nodeList = nodes.mapTo(mutableSetOf()) { it.toNodesUIMapper() },
         )
     }
   }

@@ -193,7 +193,7 @@ private fun applyZigZag(
   val first = corner(0, direction)
   output.add(
     if (path.closed) first.copy(incoming = choose(zeroAmplitude, zigZero, first.incoming))
-    else first
+    else first,
   )
   val parity = 1f.rf - (effectiveFrequency - floor(effectiveFrequency / 2f.rf) * 2f.rf) * 2f.rf
   for (segment in 0 until segments) {
@@ -237,7 +237,7 @@ private fun applyZigZag(
           choose(active, center + n * (ridgeDirection * amplitude), end.point),
           choose(active, handle * (-1f).rf, choose(firstCollapsed, end.incoming, zigZero)),
           choose(active, handle, zigZero),
-        )
+        ),
       )
     }
     // Inactive topology slots collapse at the endpoint. Only the first owns the incoming
@@ -253,7 +253,7 @@ private fun applyZigZag(
         outgoing =
           if (path.closed && segment == segments - 1) choose(zeroAmplitude, zigZero, end.outgoing)
           else end.outgoing,
-      )
+      ),
     )
     direction = endDirection
   }

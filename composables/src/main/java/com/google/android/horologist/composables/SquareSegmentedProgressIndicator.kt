@@ -434,7 +434,7 @@ private fun calculateSegments(
           indicatorBrush = indicatorBrush,
           trackColor = localTrackColor,
           calculatedSegments = splitSegments,
-        )
+        ),
       )
 
       startWeight += trackSegment.weight

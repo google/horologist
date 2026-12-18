@@ -99,11 +99,11 @@ object SampleAppDI {
           networkingRulesEngine = networkingRulesEngine,
           highBandwidthNetworkMediator = highBandwidthRequester,
           networkRepository = networkRepository,
-        )
+        ),
       )
       // Optional: network-level guardrail and logging/byte-accounting event listener
       .addNetworkInterceptor(
-        RequestVerifyingInterceptor(networkingRulesEngine = networkingRulesEngine)
+        RequestVerifyingInterceptor(networkingRulesEngine = networkingRulesEngine),
       )
       .eventListenerFactory(
         NetworkLoggingEventListenerFactory(
@@ -111,7 +111,7 @@ object SampleAppDI {
           networkRepository = networkRepository,
           delegateEventListenerFactory = okHttpClient.eventListenerFactory,
           dataRequestRepository = dataRequestRepository,
-        )
+        ),
       )
       .build()
   }
@@ -122,7 +122,7 @@ object SampleAppDI {
         .addInterceptor(
           HttpLoggingInterceptor().also { interceptor ->
             interceptor.setLevel(HttpLoggingInterceptor.Level.BODY)
-          }
+          },
         )
         .build()
     sampleApplication.coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

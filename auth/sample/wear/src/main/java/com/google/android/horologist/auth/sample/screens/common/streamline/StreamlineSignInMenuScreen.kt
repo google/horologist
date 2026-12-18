@@ -39,7 +39,7 @@ import com.google.android.horologist.compose.material.ResponsiveListHeader
 fun StreamlineSignInMenuScreen(navController: NavHostController, modifier: Modifier = Modifier) {
   val columnState =
     rememberResponsiveColumnState(
-      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
     )
 
   ScreenScaffold(scrollState = columnState) {
@@ -61,7 +61,7 @@ fun StreamlineSignInMenuScreen(navController: NavHostController, modifier: Modif
             Screen.StreamlineSignInSampleScreen.route,
             AuthUserRepositoryStreamlineImpl.Mode.NO_ACCOUNTS_AVAILABLE,
           ),
-        )
+        ),
       ) {
         header {
           ResponsiveListHeader(contentPadding = firstItemPadding()) {

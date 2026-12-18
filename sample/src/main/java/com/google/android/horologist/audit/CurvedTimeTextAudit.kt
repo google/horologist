@@ -59,7 +59,7 @@ fun CurvedTimeTextAudit(route: AuditNavigation.CurvedTimeText.Audit) {
                         },
                       )
                       .toString()
-              }
+              },
           )
 
         Config.LongerTextString ->
@@ -68,7 +68,7 @@ fun CurvedTimeTextAudit(route: AuditNavigation.CurvedTimeText.Audit) {
             startCurvedContent = { this.curvedText("Network unavailable") },
           )
       }
-    }
+    },
   ) {
     if (route.config == Config.Tall) {
       Canvas(modifier = Modifier.fillMaxSize()) {
@@ -90,7 +90,7 @@ fun CurvedTimeTextAudit(route: AuditNavigation.CurvedTimeText.Audit) {
 fun CurvedTimeTextAuditPreview() {
   AppScaffold {
     CurvedTimeTextAudit(
-      AuditNavigation.CurvedTimeText.Audit(AuditNavigation.CurvedTimeText.Config.H24)
+      AuditNavigation.CurvedTimeText.Audit(AuditNavigation.CurvedTimeText.Config.H24),
     )
   }
 }

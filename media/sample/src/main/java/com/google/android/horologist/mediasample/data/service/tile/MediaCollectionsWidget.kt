@@ -136,7 +136,6 @@ class MediaCollectionsWidget(
         playlistName = playlist.name,
         playlistAction = playlistAction(requestCode = 1, playlistId = playlist.id),
         appLogo = appLogo,
-        tintedArtwork = tinted,
         labelColor = labelColor,
       )
     }
@@ -248,8 +247,13 @@ class MediaCollectionsWidget(
       ImageRequest.Builder(context).data(artworkUri).size(sizePx).allowHardware(false).build()
     val result = imageLoader.execute(request)
     val bitmap = (result.drawable as? BitmapDrawable)?.bitmap ?: return null
-    return if ((bitmap.width > sizePx) || (bitmap.height > sizePx)) {
-      bitmap.scale(sizePx, sizePx)
+    val maxDimension = maxOf(bitmap.width, bitmap.height)
+    return if (maxDimension > sizePx) {
+      val scale = sizePx.toFloat() / maxDimension
+      bitmap.scale(
+        (bitmap.width * scale).roundToInt().coerceAtLeast(1),
+        (bitmap.height * scale).roundToInt().coerceAtLeast(1),
+      )
     } else {
       bitmap
     }
@@ -308,8 +312,7 @@ fun SmallMediaCollectionContent(
   playlistName: String,
   playlistAction: RemoteAction,
   appLogo: ImageBitmap?,
-  tintedArtwork: Bitmap? = null,
-  labelColor: Color = tintedArtwork?.let { labelColorOn(it) } ?: UampColors.onPrimaryContainer,
+  labelColor: Color = UampColors.onPrimaryContainer,
 ) {
   RemoteRow(
     modifier =

@@ -16,11 +16,24 @@
 
 package com.google.android.horologist.mediasample.data.service.tile
 
+import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
 import androidx.glance.wear.GlanceWearWidgetService
+import androidx.glance.wear.core.ContainerInfo
+import androidx.glance.wear.core.WearWidgetParams
+import androidx.glance.wear.core.WidgetInstanceId
+import androidx.test.core.app.ApplicationProvider
+import com.google.android.horologist.images.coil.FakeImageLoader
+import com.google.android.horologist.media.model.Playlist
+import com.google.android.horologist.media.repository.PlaylistRepository
+import com.google.android.horologist.mediasample.R
 import com.google.android.horologist.mediasample.work.BaseAppTest
 import com.google.common.truth.Truth.assertThat
 import dagger.hilt.android.testing.HiltAndroidTest
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.robolectric.Robolectric
 
@@ -37,5 +50,87 @@ class MediaCollectionsWidgetServiceTest : BaseAppTest() {
       .isNotNull()
 
     controller.destroy()
+  }
+
+  @SuppressLint("RestrictedApi")
+  @Test
+  fun provideWidgetDataWithEmptyPlaylistsSerializesRemoteComposeDocument() = runTest {
+    val controller = Robolectric.buildService(MediaCollectionsWidgetService::class.java).create()
+    val service = controller.get()
+    val widget = service.widget
+
+    for (containerType in
+      listOf(ContainerInfo.CONTAINER_TYPE_SMALL, ContainerInfo.CONTAINER_TYPE_LARGE)) {
+      val params =
+        WearWidgetParams(
+          instanceId = WidgetInstanceId(namespace = "test", id = 1),
+          containerType = containerType,
+          widthDp = 220f,
+          heightDp = 120f,
+          horizontalPaddingDp = 8f,
+          verticalPaddingDp = 8f,
+          cornerRadiusDp = 16f,
+        )
+      val data = widget.provideWidgetData(service, params)
+      val rawContent = data.captureRawContent(service, params)
+      assertThat(rawContent.rcDocument).isNotNull()
+      assertThat(rawContent.rcDocument).isNotEmpty()
+    }
+
+    controller.destroy()
+  }
+
+  @SuppressLint("RestrictedApi")
+  @Test
+  fun provideWidgetDataWithPlaylistsSerializesRemoteComposeDocument() = runTest {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val fakeRepository =
+      object : PlaylistRepository {
+        override suspend fun get(playlistId: String): Playlist? = null
+
+        override fun getAll(): Flow<List<Playlist>> =
+          flowOf(
+            listOf(
+              Playlist(
+                id = "s1",
+                name = "Kyoto Songs",
+                artworkUri = "${FakeImageLoader.TestUriPrefix}${R.drawable.kyoto}",
+                mediaList = emptyList(),
+              ),
+              Playlist(
+                id = "c2",
+                name = "Jazz & Blues",
+                artworkUri = "${FakeImageLoader.TestUriPrefix}${R.drawable.art}",
+                mediaList = emptyList(),
+              ),
+            )
+          )
+
+        override fun getAllDownloaded(): Flow<List<Playlist>> = flowOf(emptyList())
+      }
+
+    val widget =
+      MediaCollectionsWidget(
+        playlistRepository = fakeRepository,
+        imageLoader = FakeImageLoader.Resources,
+      )
+
+    for (containerType in
+      listOf(ContainerInfo.CONTAINER_TYPE_SMALL, ContainerInfo.CONTAINER_TYPE_LARGE)) {
+      val params =
+        WearWidgetParams(
+          instanceId = WidgetInstanceId(namespace = "test", id = 1),
+          containerType = containerType,
+          widthDp = 220f,
+          heightDp = 120f,
+          horizontalPaddingDp = 8f,
+          verticalPaddingDp = 8f,
+          cornerRadiusDp = 16f,
+        )
+      val data = widget.provideWidgetData(context, params)
+      val rawContent = data.captureRawContent(context, params)
+      assertThat(rawContent.rcDocument).isNotNull()
+      assertThat(rawContent.rcDocument).isNotEmpty()
+    }
   }
 }

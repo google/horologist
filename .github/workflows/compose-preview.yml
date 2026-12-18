@@ -65,7 +65,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
-      - uses: yschimke/compose-ai-tools/.github/actions/apply@5ac13d17cfc44434b1a886cd68aba05cd1bbda4f # v2.112.0
+      - uses: yschimke/compose-ai-tools/.github/actions/apply@49d10418c5cd25c2cb4fe812d40e0a335cf86d0d # v2.113.0
         with:
           phase: render
           missing-renders: fail
@@ -118,7 +118,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
-      - uses: yschimke/compose-ai-tools/.github/actions/apply@5ac13d17cfc44434b1a886cd68aba05cd1bbda4f # v2.112.0
+      - uses: yschimke/compose-ai-tools/.github/actions/apply@49d10418c5cd25c2cb4fe812d40e0a335cf86d0d # v2.113.0
         with:
           # Only the compose pipeline. The resources / a11y / notifications
           # pipelines are additional renders on top of this one; turn them on

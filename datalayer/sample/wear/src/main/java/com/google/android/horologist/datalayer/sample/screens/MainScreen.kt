@@ -56,7 +56,7 @@ private fun SectionedListScope.appHelpersSection(navigateToRoute: (String) -> Un
         R.string.main_menu_apphelpers_nodes_listener_item,
         Screen.AppHelperNodesListenerScreen.route,
       ),
-    )
+    ),
   ) {
     header { Title(stringResource(id = R.string.main_menu_apphelpers_header)) }
 
@@ -75,7 +75,7 @@ private fun SectionedListScope.generalSection(navigateToRoute: (String) -> Unit)
     listOf(
       Pair(R.string.main_menu_datalayer_counter_item, Screen.CounterScreen.route),
       Pair(R.string.main_menu_datalayer_nodes_item, Screen.ListNodesScreen.route),
-    )
+    ),
   ) {
     header { Title(stringResource(id = R.string.main_menu_datalayer_header)) }
 

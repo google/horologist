@@ -83,7 +83,7 @@ constructor(private val wearDataLayerAppHelper: WearDataLayerAppHelper) : ViewMo
               appInstalled = node.appInstallationStatus is AppInstallationStatus.Installed,
               type = type,
             )
-          }
+          },
       )
   }
 }

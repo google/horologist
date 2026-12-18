@@ -231,7 +231,7 @@ public fun DatePicker(
                     yearWidth,
                     touchExplorationServicesEnabled,
                     pickerGroupState,
-                  )
+                  ),
                 ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,

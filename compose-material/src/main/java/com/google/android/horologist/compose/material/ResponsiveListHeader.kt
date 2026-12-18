@@ -51,7 +51,7 @@ public fun ResponsiveListHeader(
         .wrapContentSize()
         .background(backgroundColor)
         .padding(contentPadding)
-        .semantics(mergeDescendants = true) { heading() }
+        .semantics(mergeDescendants = true) { heading() },
   ) {
     CompositionLocalProvider(
       LocalContentColor provides contentColor,

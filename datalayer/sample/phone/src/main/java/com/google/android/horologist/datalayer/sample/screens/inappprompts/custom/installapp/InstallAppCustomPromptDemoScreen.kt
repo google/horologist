@@ -101,13 +101,14 @@ fun InstallAppCustomPromptDemoScreen(
           icon = { Icon(imageVector = Icons.Default.Watch, contentDescription = null) },
           title = {
             Text(
-              text = stringResource(id = R.string.install_app_custom_prompt_demo_prompt_top_message)
+              text =
+                stringResource(id = R.string.install_app_custom_prompt_demo_prompt_top_message),
             )
           },
           text = {
             Text(
               text =
-                stringResource(id = R.string.install_app_custom_prompt_demo_prompt_bottom_message)
+                stringResource(id = R.string.install_app_custom_prompt_demo_prompt_bottom_message),
             )
           },
           onDismissRequest = onInstallPromptCancel,
@@ -116,8 +117,8 @@ fun InstallAppCustomPromptDemoScreen(
               Text(
                 text =
                   stringResource(
-                    id = R.string.install_app_custom_prompt_demo_prompt_confirm_button_label
-                  )
+                    id = R.string.install_app_custom_prompt_demo_prompt_confirm_button_label,
+                  ),
               )
             }
           },
@@ -126,8 +127,8 @@ fun InstallAppCustomPromptDemoScreen(
               Text(
                 text =
                   stringResource(
-                    id = R.string.install_app_custom_prompt_demo_prompt_dismiss_button_label
-                  )
+                    id = R.string.install_app_custom_prompt_demo_prompt_dismiss_button_label,
+                  ),
               )
             }
           },
@@ -139,7 +140,7 @@ fun InstallAppCustomPromptDemoScreen(
           stringResource(
             id = R.string.install_app_custom_prompt_demo_result_label,
             stringResource(id = R.string.install_app_custom_prompt_demo_no_watches_found_label),
-          )
+          ),
         )
       }
 
@@ -147,8 +148,10 @@ fun InstallAppCustomPromptDemoScreen(
         Text(
           stringResource(
             id = R.string.install_app_custom_prompt_demo_result_label,
-            stringResource(id = R.string.install_app_custom_prompt_demo_prompt_install_result_label),
-          )
+            stringResource(
+              id = R.string.install_app_custom_prompt_demo_prompt_install_result_label,
+            ),
+          ),
         )
       }
 
@@ -157,7 +160,7 @@ fun InstallAppCustomPromptDemoScreen(
           stringResource(
             id = R.string.install_app_custom_prompt_demo_result_label,
             stringResource(id = R.string.install_app_custom_prompt_demo_prompt_cancel_result_label),
-          )
+          ),
         )
       }
 

@@ -39,8 +39,8 @@ class PlaylistDownloadUiModelMapperTest {
     assertThat(result)
       .isEqualTo(
         PlaylistDownloadUiModel.Completed(
-          PlaylistUiModel(id = id, title = name, artworkUri = artworkUri)
-        )
+          PlaylistUiModel(id = id, title = name, artworkUri = artworkUri),
+        ),
       )
   }
 }

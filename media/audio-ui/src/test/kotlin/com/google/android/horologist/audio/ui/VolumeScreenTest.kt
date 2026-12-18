@@ -73,7 +73,7 @@ class VolumeScreenTest {
   fun clickVolumeUp_increaseVolume() {
     composeTestRule
       .onNodeWithContentDescription(
-        context.getString(R.string.horologist_volume_screen_volume_up_content_description)
+        context.getString(R.string.horologist_volume_screen_volume_up_content_description),
       )
       .performClick()
 
@@ -84,7 +84,7 @@ class VolumeScreenTest {
   fun clickVolumeDown_decreasesVolume() {
     composeTestRule
       .onNodeWithContentDescription(
-        context.getString(R.string.horologist_volume_screen_volume_down_content_description)
+        context.getString(R.string.horologist_volume_screen_volume_down_content_description),
       )
       .performClick()
 

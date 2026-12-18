@@ -24,7 +24,7 @@ class CombinedInferenceServiceRegistry(val registries: List<InferenceServiceRegi
   InferenceServiceRegistry {
   override fun models(): Flow<List<InferenceServiceGrpcKt.InferenceServiceCoroutineImplBase>> {
     return combine(
-      registries.sortedByDescending { it.priority }.map { registry -> registry.models() }
+      registries.sortedByDescending { it.priority }.map { registry -> registry.models() },
     ) {
       it.toList().flatten()
     }

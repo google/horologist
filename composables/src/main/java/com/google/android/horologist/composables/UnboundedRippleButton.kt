@@ -78,7 +78,7 @@ public fun UnboundedRippleButton(
             Modifier.border(border = borderStroke, shape = shape)
           } else {
             Modifier
-          }
+          },
         )
         .combinedClickable(
           interactionSource = interactionSource,

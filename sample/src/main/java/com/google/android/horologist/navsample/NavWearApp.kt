@@ -65,7 +65,7 @@ fun NavWearApp(navController: NavHostController) {
         networkStatus = state.networks,
         networkUsage = state.dataUsage,
       )
-    }
+    },
   ) {
     SwipeDismissableNavHost(
       startDestination = NavScreen.Menu.route,

@@ -245,7 +245,7 @@ private fun gatherShapesUnresolved(
       is TrimPath -> {
         if (shape.mode == TrimMode.Individually) {
           modifyEarlierGeometry(
-            individualTrimModifier(pathOperands.flatten(), shape, animationSettings)
+            individualTrimModifier(pathOperands.flatten(), shape, animationSettings),
           )
         } else modifyEarlierGeometry { evaluateTrimPaths(it, shape, animationSettings) }
       }
@@ -464,7 +464,7 @@ internal fun mergeCompoundPaths(shapes: List<RemoteShape>): List<RemoteShape> {
             animationSettings = shape.animationSettings,
             transform = shape.transform,
             opacityMultiplier = shape.opacityMultiplier,
-          )
+          ),
         )
       }
       else -> {
@@ -525,7 +525,7 @@ private fun evaluateGroupGeometries(
             mutableListOf(
               evaluateRepeater(operands.flatten(), shape, animationSettings, pathOnly = true).map {
                 it.shape
-              }
+              },
             )
         }
       }
@@ -536,7 +536,7 @@ private fun evaluateGroupGeometries(
               operands.map { mergeOperand(it, animationSettings) },
               shape,
               animationSettings,
-            )
+            ),
           )
       }
       is ZigZag -> {

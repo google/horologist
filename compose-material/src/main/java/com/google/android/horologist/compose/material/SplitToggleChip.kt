@@ -90,7 +90,7 @@ public fun SplitToggleChip(
           R.string.horologist_split_toggle_chip_on_state_description
         } else {
           R.string.horologist_split_toggle_chip_off_state_description
-        }
+        },
       )
     Icon(
       paintable =

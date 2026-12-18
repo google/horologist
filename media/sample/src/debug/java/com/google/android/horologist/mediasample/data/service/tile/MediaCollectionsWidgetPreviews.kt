@@ -55,7 +55,7 @@ fun mediaCollectionsWidgetPreviewData(): MediaCollectionsWidget {
                   artworkUri = "${FakeImageLoader.TestUriPrefix}${R.drawable.art}",
                   mediaList = emptyList(),
                 ),
-              )
+              ),
             )
 
           override fun getAllDownloaded(): Flow<List<Playlist>> = flowOf(emptyList())
@@ -85,35 +85,35 @@ fun emptyMediaCollectionsWidgetPreviewData(): MediaCollectionsWidget {
 @Preview(name = "Squircle Preview", device = "spec:width=1000dp,height=1000dp,dpi=320")
 @Composable
 fun MediaCollectionWidgetSquirclePreview(
-  @PreviewParameter(SquircleAllWidgetPreviewParams::class) params: WearWidgetParams
+  @PreviewParameter(SquircleAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) = WearWidgetPreview(mediaCollectionsWidgetPreviewData(), params)
 
 @Preview(name = "Round Preview", device = "spec:width=1000dp,height=1000dp,dpi=320")
 @Composable
 fun MediaCollectionWidgetRoundPreview(
-  @PreviewParameter(RoundAllWidgetPreviewParams::class) params: WearWidgetParams
+  @PreviewParameter(RoundAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) = WearWidgetPreview(mediaCollectionsWidgetPreviewData(), params)
 
 @Preview(name = "Widget Picker Preview", device = "spec:width=1000dp,height=1000dp,dpi=320")
 @Composable
 fun MediaCollectionWidgetRectangularPreview(
-  @PreviewParameter(RectangularAllWidgetPreviewParams::class) params: WearWidgetParams
+  @PreviewParameter(RectangularAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) = WearWidgetPreview(mediaCollectionsWidgetPreviewData(), params)
 
 @Preview(name = "Empty Squircle Preview", device = "spec:width=1000dp,height=1000dp,dpi=320")
 @Composable
 fun EmptyMediaCollectionWidgetSquirclePreview(
-  @PreviewParameter(SquircleAllWidgetPreviewParams::class) params: WearWidgetParams
+  @PreviewParameter(SquircleAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) = WearWidgetPreview(emptyMediaCollectionsWidgetPreviewData(), params)
 
 @Preview(name = "Empty Round Preview", device = "spec:width=1000dp,height=1000dp,dpi=320")
 @Composable
 fun EmptyMediaCollectionWidgetRoundPreview(
-  @PreviewParameter(RoundAllWidgetPreviewParams::class) params: WearWidgetParams
+  @PreviewParameter(RoundAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) = WearWidgetPreview(emptyMediaCollectionsWidgetPreviewData(), params)
 
 @Preview(name = "Empty Widget Picker Preview", device = "spec:width=1000dp,height=1000dp,dpi=320")
 @Composable
 fun EmptyMediaCollectionWidgetRectangularPreview(
-  @PreviewParameter(RectangularAllWidgetPreviewParams::class) params: WearWidgetParams
+  @PreviewParameter(RectangularAllWidgetPreviewParams::class) params: WearWidgetParams,
 ) = WearWidgetPreview(emptyMediaCollectionsWidgetPreviewData(), params)

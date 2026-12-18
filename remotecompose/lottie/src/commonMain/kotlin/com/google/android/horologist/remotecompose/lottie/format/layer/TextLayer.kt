@@ -70,7 +70,7 @@ internal data class TextData(
 
 @Serializable(with = TextDocumentPropertySerializer::class)
 internal data class TextDocumentProperty(
-  @SerialName("k") val keyframes: List<TextDocumentKeyframe> = emptyList()
+  @SerialName("k") val keyframes: List<TextDocumentKeyframe> = emptyList(),
 )
 
 @Serializable

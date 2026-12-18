@@ -112,8 +112,8 @@ class StreamlineSignInViewModelTest {
         assertThat(awaitItem())
           .isEqualTo(
             StreamlineSignInScreenState.SingleAccountAvailable(
-              AccountUiModel(email = email, name = name)
-            )
+              AccountUiModel(email = email, name = name),
+            ),
           )
       }
     }
@@ -143,8 +143,8 @@ class StreamlineSignInViewModelTest {
               listOf(
                 AccountUiModel(email = email1, name = name1),
                 AccountUiModel(email = email2, name = name2),
-              )
-            )
+              ),
+            ),
           )
       }
     }

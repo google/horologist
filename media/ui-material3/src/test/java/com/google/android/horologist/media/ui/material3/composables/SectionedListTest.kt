@@ -15,7 +15,7 @@
  */
 
 @file:Suppress(
-  "TestFunctionName" // incorrectly flagging composable functions
+  "TestFunctionName", // incorrectly flagging composable functions
 )
 
 package com.google.android.horologist.media.ui.material3.composables

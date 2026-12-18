@@ -115,7 +115,7 @@ public fun PlaylistStreamingScreen(
             imageVector = Icons.Default.Shuffle,
             contentDescription =
               stringResource(
-                id = R.string.horologist_playlist_download_button_shuffle_content_description
+                id = R.string.horologist_playlist_download_button_shuffle_content_description,
               ),
           )
         }
@@ -128,7 +128,7 @@ public fun PlaylistStreamingScreen(
             imageVector = Icons.Filled.PlayArrow,
             contentDescription =
               stringResource(
-                id = R.string.horologist_playlist_download_button_play_content_description
+                id = R.string.horologist_playlist_download_button_play_content_description,
               ),
           )
         }

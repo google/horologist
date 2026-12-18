@@ -163,7 +163,7 @@ private fun Modifier.scrollAwayImpl(scrollFn: Density.() -> ScrollParams): Modif
           }
         }
       }
-    }
+    },
   )
 }
 

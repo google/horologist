@@ -134,7 +134,7 @@ public fun LayoutElementPreview(
       .setModifiers(
         Modifiers.Builder()
           .setBackground(Background.Builder().setColor(argb(windowBackgroundColor)).build())
-          .build()
+          .build(),
       )
       .setHorizontalAlignment(HORIZONTAL_ALIGN_CENTER)
       .setVerticalAlignment(VERTICAL_ALIGN_CENTER)
@@ -158,7 +158,7 @@ public fun LayoutRootPreview(
       .setTileTimeline(
         TimelineBuilders.Timeline.Builder()
           .addTimelineEntry(TimelineEntry.fromLayoutElement(root))
-          .build()
+          .build(),
       )
       .build()
   }
@@ -193,7 +193,7 @@ public fun buildDeviceParameters(resources: Resources): DeviceParametersBuilders
         DeviceParametersBuilders.SCREEN_SHAPE_ROUND
       } else {
         DeviceParametersBuilders.SCREEN_SHAPE_RECT
-      }
+      },
     )
     .setDevicePlatform(DeviceParametersBuilders.DEVICE_PLATFORM_WEAR_OS)
     .build()

@@ -49,7 +49,7 @@ public class NetworkScreenViewModel(
   val request =
     Request.Builder()
       .url(
-        "https://github.com/google/horologist/raw/main/media/sample/backend/images/album_art.jpg"
+        "https://github.com/google/horologist/raw/main/media/sample/backend/images/album_art.jpg",
       )
       .build()
 

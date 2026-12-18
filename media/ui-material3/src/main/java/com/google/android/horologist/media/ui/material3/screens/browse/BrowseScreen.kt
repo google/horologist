@@ -117,7 +117,7 @@ public class BrowseScreenScope {
           } else {
             ALL_STATES
           },
-      )
+      ),
     )
   }
 
@@ -150,7 +150,7 @@ public class BrowseScreenScope {
                 Modifier.padding(bottom = 8.dp).fillMaxWidth()
               } else {
                 Modifier.padding(top = 8.dp, bottom = 8.dp).fillMaxWidth()
-              }
+              },
           ) {
             Text(stringResource(R.string.horologist_browse_library_playlists))
           }
@@ -163,7 +163,7 @@ public class BrowseScreenScope {
             modifier = Modifier.fillMaxWidth(),
           )
         },
-      )
+      ),
     )
   }
 
@@ -180,7 +180,7 @@ public class BrowseScreenScope {
             modifier = Modifier.fillMaxWidth(),
           )
         },
-      )
+      ),
     )
   }
 }

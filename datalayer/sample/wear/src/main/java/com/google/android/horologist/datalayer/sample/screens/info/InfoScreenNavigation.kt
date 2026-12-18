@@ -41,7 +41,7 @@ const val infoScreenRoute = "$routePrefix/{$messageArg}"
 
 internal class InfoScreenArgs(val message: String) {
   constructor(
-    savedStateHandle: SavedStateHandle
+    savedStateHandle: SavedStateHandle,
   ) : this(URLDecoder.decode(checkNotNull(savedStateHandle[messageArg]), URL_CHARACTER_ENCODING))
 }
 

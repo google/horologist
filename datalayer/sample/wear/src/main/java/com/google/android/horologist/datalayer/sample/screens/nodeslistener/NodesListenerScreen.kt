@@ -111,7 +111,7 @@ fun NodesListenerScreenPreviewLoaded() {
           setOf(
             NodeUiModel(id = "903b8371", displayName = "Google Pixel Watch", isNearby = true),
             NodeUiModel(id = "813d1812", displayName = "Galaxy Watch4 Classic", isNearby = false),
-          )
+          ),
       ),
     columnState = rememberResponsiveColumnState(),
   )

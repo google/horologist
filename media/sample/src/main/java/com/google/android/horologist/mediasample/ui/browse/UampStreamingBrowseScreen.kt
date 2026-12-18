@@ -45,7 +45,7 @@ fun UampStreamingBrowseScreen(
             icon = Icons.Default.Settings,
             onClick = onSettingsClick,
           ),
-        )
+        ),
     )
   }
 }

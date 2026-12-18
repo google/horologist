@@ -72,7 +72,7 @@ public fun SettingsButton(
     rememberUpdatedState(buttonColors.run { if (enabled) contentColor else disabledContentColor })
   val buttonContainerColor =
     rememberUpdatedState(
-      buttonColors.run { if (enabled) containerColor else disabledContainerColor }
+      buttonColors.run { if (enabled) containerColor else disabledContainerColor },
     )
   Box(
     contentAlignment = alignment,
@@ -108,11 +108,11 @@ public fun SettingsButton(
       badgeVector?.let {
         val badgeContentColor =
           rememberUpdatedState(
-            badgeColors.run { if (enabled) contentColor else disabledContentColor }
+            badgeColors.run { if (enabled) contentColor else disabledContentColor },
           )
         val badgeContainerColor =
           rememberUpdatedState(
-            badgeColors.run { if (enabled) containerColor else disabledContainerColor }
+            badgeColors.run { if (enabled) containerColor else disabledContainerColor },
           )
         Box(
           modifier =
@@ -159,7 +159,7 @@ public object SettingsButtonDefaults {
   /** Button colors for [SettingsButton] in the ambient mode. */
   @Composable
   public fun ambientButtonColors(
-    colorScheme: ColorScheme = MaterialTheme.colorScheme
+    colorScheme: ColorScheme = MaterialTheme.colorScheme,
   ): IconButtonColors =
     IconButtonDefaults.outlinedIconButtonColors(
       contentColor = colorScheme.onSurface,

@@ -36,7 +36,7 @@ public interface MediaDownloadDao {
       """
         SELECT * FROM MediaDownloadEntity
         WHERE mediaId in (:mediaIds)
-    """
+    """,
   )
   public fun getList(mediaIds: List<String>): Flow<List<MediaDownloadEntity>>
 
@@ -45,7 +45,7 @@ public interface MediaDownloadDao {
       """
         SELECT * FROM MediaDownloadEntity
         WHERE status = :status
-    """
+    """,
   )
   public suspend fun getAllByStatus(status: MediaDownloadEntityStatus): List<MediaDownloadEntity>
 
@@ -57,7 +57,7 @@ public interface MediaDownloadDao {
         UPDATE MediaDownloadEntity
         SET status = :status
         WHERE mediaId = :mediaId
-    """
+    """,
   )
   public suspend fun updateStatus(mediaId: String, status: MediaDownloadEntityStatus)
 
@@ -67,7 +67,7 @@ public interface MediaDownloadDao {
         SET progress = :progress,
         size = :size
         WHERE mediaId = :mediaId
-    """
+    """,
   )
   public suspend fun updateProgress(mediaId: String, progress: Float, size: Long)
 
@@ -78,7 +78,7 @@ public interface MediaDownloadDao {
     """
         DELETE FROM MediaDownloadEntity
         WHERE mediaId = :mediaId
-    """
+    """,
   )
   public suspend fun delete(mediaId: String)
 
@@ -86,7 +86,7 @@ public interface MediaDownloadDao {
     """
         DELETE FROM MediaDownloadEntity
         WHERE mediaId in (:mediaIds)
-    """
+    """,
   )
   public suspend fun delete(mediaIds: List<String>)
 

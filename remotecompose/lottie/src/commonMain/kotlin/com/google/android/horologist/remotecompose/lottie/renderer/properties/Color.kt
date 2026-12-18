@@ -124,7 +124,7 @@ internal fun animateColor(
       // A final hold segment still has to switch to the last keyframe's value.
       val lastKeyframe = keyframes.last()
       animationSegments.add(
-        toRgbaFloats(lastKeyframe).map { AnimationSegment(lastKeyframe.frame.constantValue, it) }
+        toRgbaFloats(lastKeyframe).map { AnimationSegment(lastKeyframe.frame.constantValue, it) },
       )
 
       val channels =

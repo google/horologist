@@ -95,7 +95,7 @@ fun SignInCustomPromptDemoScreen(
           modifier =
             Modifier.padding(top = 30.dp)
               .border(width = 1.dp, color = MaterialTheme.colorScheme.onSurface)
-              .padding(horizontal = 20.dp, vertical = 10.dp)
+              .padding(horizontal = 20.dp, vertical = 10.dp),
         ) {
           Icon(
             imageVector = Icons.Default.Watch,
@@ -105,15 +105,15 @@ fun SignInCustomPromptDemoScreen(
           Column {
             Text(text = stringResource(id = R.string.signin_custom_prompt_demo_prompt_top_message))
             Text(
-              text = stringResource(id = R.string.signin_custom_prompt_demo_prompt_bottom_message)
+              text = stringResource(id = R.string.signin_custom_prompt_demo_prompt_bottom_message),
             )
             Row {
               TextButton(onClick = onPromptDismiss) {
                 Text(
                   text =
                     stringResource(
-                      id = R.string.signin_custom_prompt_demo_prompt_dismiss_button_label
-                    )
+                      id = R.string.signin_custom_prompt_demo_prompt_dismiss_button_label,
+                    ),
                 )
               }
 
@@ -123,8 +123,8 @@ fun SignInCustomPromptDemoScreen(
                 Text(
                   text =
                     stringResource(
-                      id = R.string.signin_custom_prompt_demo_prompt_confirm_button_label
-                    )
+                      id = R.string.signin_custom_prompt_demo_prompt_confirm_button_label,
+                    ),
                 )
               }
             }
@@ -137,7 +137,7 @@ fun SignInCustomPromptDemoScreen(
           stringResource(
             id = R.string.signin_custom_prompt_demo_result_label,
             stringResource(id = R.string.signin_custom_prompt_demo_no_watches_found_label),
-          )
+          ),
         )
       }
 
@@ -146,7 +146,7 @@ fun SignInCustomPromptDemoScreen(
           stringResource(
             id = R.string.signin_custom_prompt_demo_result_label,
             stringResource(id = R.string.signin_custom_prompt_demo_prompt_positive_result_label),
-          )
+          ),
         )
       }
 
@@ -155,7 +155,7 @@ fun SignInCustomPromptDemoScreen(
           stringResource(
             id = R.string.signin_custom_prompt_demo_result_label,
             stringResource(id = R.string.signin_custom_prompt_demo_prompt_dismiss_result_label),
-          )
+          ),
         )
       }
 

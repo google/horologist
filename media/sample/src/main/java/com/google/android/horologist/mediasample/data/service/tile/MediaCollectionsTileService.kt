@@ -109,7 +109,7 @@ class MediaCollectionsTileService : SuspendingTileService() {
           Text.Builder(this, getString(R.string.sample_no_playlists))
             .setTypography(Typography.TYPOGRAPHY_TITLE3)
             .setColor(ColorBuilders.argb(Colors.DEFAULT.onSurface))
-            .build()
+            .build(),
         )
         .setPrimaryChipContent(
           CompactChip.Builder(
@@ -119,7 +119,7 @@ class MediaCollectionsTileService : SuspendingTileService() {
               deviceParameters,
             )
             .setChipColors(ChipColors.primaryChipColors(Colors.DEFAULT))
-            .build()
+            .build(),
         )
         .build()
 
@@ -128,7 +128,7 @@ class MediaCollectionsTileService : SuspendingTileService() {
       .setTileTimeline(
         TimelineBuilders.Timeline.Builder()
           .addTimelineEntry(TimelineBuilders.TimelineEntry.fromLayoutElement(rootLayout))
-          .build()
+          .build(),
       )
       .build()
   }
@@ -148,7 +148,7 @@ class MediaCollectionsTileService : SuspendingTileService() {
           .setClassName(MediaActivity::class.java.name)
           .setPackageName(this.packageName)
           .apply { extrasBuilder() }
-          .build()
+          .build(),
       )
       .build()
 

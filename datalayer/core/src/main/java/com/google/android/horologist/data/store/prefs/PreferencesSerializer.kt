@@ -95,7 +95,7 @@ internal object PreferencesSerializer : Serializer<Preferences> {
 
       else ->
         throw IllegalStateException(
-          "PreferencesSerializer does not support type: ${value.javaClass.name}"
+          "PreferencesSerializer does not support type: ${value.javaClass.name}",
         )
     }
   }

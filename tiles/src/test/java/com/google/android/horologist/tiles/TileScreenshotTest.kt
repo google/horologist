@@ -142,7 +142,7 @@ class TileScreenshotTest : WearScreenshotTest() {
         .setModifiers(
           Modifiers.Builder()
             .setBackground(Background.Builder().setColor(argb(Color.DKGRAY)).build())
-            .build()
+            .build(),
         )
         .addContent(
           PrimaryLayout.Builder(deviceParameters)
@@ -152,7 +152,7 @@ class TileScreenshotTest : WearScreenshotTest() {
                 .setResourceId("dice")
                 .setWidth(expand())
                 .setHeight(dp(130f))
-                .build()
+                .build(),
             )
             .setPrimaryLabelTextContent(
               Text.Builder(
@@ -165,9 +165,9 @@ class TileScreenshotTest : WearScreenshotTest() {
                 )
                 .setColor(argb(Color.WHITE))
                 .setTypography(Typography.TYPOGRAPHY_BODY2)
-                .build()
+                .build(),
             )
-            .build()
+            .build(),
         )
         .build()
     }

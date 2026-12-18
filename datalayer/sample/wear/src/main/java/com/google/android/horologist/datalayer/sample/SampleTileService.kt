@@ -53,7 +53,7 @@ class SampleTileService : SuspendingTileService() {
   }
 
   override suspend fun resourcesRequest(
-    requestParams: RequestBuilders.ResourcesRequest
+    requestParams: RequestBuilders.ResourcesRequest,
   ): ResourceBuilders.Resources {
     return renderer.produceRequestedResources(Unit, requestParams)
   }
@@ -84,9 +84,9 @@ class SampleTileRenderer(context: Context) : SingleTileLayoutRenderer<Unit, Unit
               AndroidActivity.Builder()
                 .setClassName("com.google.android.horologist.datalayer.sample.MainActivity")
                 .setPackageName("com.google.android.horologist.datalayer.sample")
-                .build()
+                .build(),
             )
-            .build()
+            .build(),
         )
         .build()
 
@@ -100,14 +100,14 @@ class SampleTileRenderer(context: Context) : SingleTileLayoutRenderer<Unit, Unit
               .setTypography(Typography.TYPOGRAPHY_TITLE1)
               .setColor(argb(theme.primary))
               .setMaxLines(2)
-              .build()
+              .build(),
           )
-          .build()
+          .build(),
       )
       .setPrimaryChipContent(
         CompactChip.Builder(context, "Sample", openClickable, deviceParameters)
           .setIconContent("appIcon")
-          .build()
+          .build(),
       )
       .build()
   }
@@ -123,7 +123,7 @@ class SampleTileRenderer(context: Context) : SingleTileLayoutRenderer<Unit, Unit
         .setAndroidResourceByResId(
           AndroidImageResourceByResId.Builder()
             .setResourceId(com.google.android.horologist.tiles.R.drawable.ic_nordic)
-            .build()
+            .build(),
         )
         .build(),
     )

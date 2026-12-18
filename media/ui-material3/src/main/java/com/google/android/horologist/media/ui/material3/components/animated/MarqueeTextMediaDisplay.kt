@@ -93,7 +93,7 @@ public fun MarqueeTextMediaDisplay(
 
   CompositionLocalProvider(
     LocalDensity provides
-      Density(density = density.density, fontScale = density.fontScale.coerceAtMost(1f))
+      Density(density = density.density, fontScale = density.fontScale.coerceAtMost(1f)),
   ) {
     Column(
       modifier = modifier.height(columnHeight),

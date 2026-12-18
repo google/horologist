@@ -215,7 +215,7 @@ internal fun RotatingWavyProgressIndicator(
             drawPath(path = postPath, color = indicatorColor, style = stroke)
           }
         }
-      }
+      },
   )
 }
 

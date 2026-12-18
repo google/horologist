@@ -74,7 +74,7 @@ object DownloadModule {
     @DownloadFeature transferListener: TransferListener,
   ): DataSource.Factory =
     OkHttpDataSource.Factory(
-        NetworkAwareCallFactory(delegate = callFactory, defaultRequestType = DownloadRequest)
+        NetworkAwareCallFactory(delegate = callFactory, defaultRequestType = DownloadRequest),
       )
       .setCacheControl(CacheControl.Builder().noCache().noStore().build())
       .setTransferListener(transferListener)
@@ -92,7 +92,7 @@ object DownloadModule {
   @Singleton
   @Provides
   fun downloadNotificationHelper(
-    @ApplicationContext applicationContext: Context
+    @ApplicationContext applicationContext: Context,
   ): DownloadNotificationHelper =
     DownloadNotificationHelper(
       applicationContext,

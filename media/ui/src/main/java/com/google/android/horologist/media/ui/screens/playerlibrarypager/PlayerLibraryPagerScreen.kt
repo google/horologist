@@ -76,7 +76,7 @@ public fun PlayerLibraryPagerScreen(
               volumeUiState = volumeUiState,
               displayIndicatorEvents = displayVolumeIndicatorEvents,
             )
-          }
+          },
         ) {
           playerScreen()
         }

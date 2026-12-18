@@ -214,8 +214,8 @@ internal fun RemoteCanvas.applyStrokeDetails(
             PaintPathEffects.Dash(
               dash.phase.floatId(creationState),
               *dash.intervals.map { value -> value.floatId(creationState) }.toFloatArray(),
-            )
-          )
+            ),
+          ),
         )
       }
       clearPathEffect -> {

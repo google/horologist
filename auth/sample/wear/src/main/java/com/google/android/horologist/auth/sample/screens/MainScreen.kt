@@ -41,7 +41,7 @@ import com.google.android.horologist.compose.material.Title
 fun MainScreen(navigateToRoute: (String) -> Unit, modifier: Modifier = Modifier) {
   val columnState =
     rememberResponsiveColumnState(
-      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
     )
 
   ScreenScaffold(scrollState = columnState) {
@@ -63,7 +63,7 @@ private fun SectionedListScope.googleSignInSection(navigateToRoute: (String) -> 
         Screen.GoogleSignInPromptSampleScreen.route,
       ),
       Pair(R.string.auth_menu_google_sign_out_item, Screen.GoogleSignOutScreen.route),
-    )
+    ),
   ) {
     header {
       ResponsiveListHeader(contentPadding = firstItemPadding()) {
@@ -91,7 +91,7 @@ private fun SectionedListScope.tokenShareSection(navigateToRoute: (String) -> Un
         Screen.TokenShareDefaultKeyScreen.route,
       ),
       Pair(R.string.auth_menu_token_share_custom_key_item, Screen.TokenShareCustomKeyScreen.route),
-    )
+    ),
   ) {
     header {
       ResponsiveListHeader(contentPadding = firstItemPadding()) {
@@ -117,8 +117,8 @@ private fun SectionedListScope.commonScreensSection(navigateToRoute: (String) ->
       Pair(
         R.string.auth_menu_common_screens_streamline_sign_in_item,
         Screen.StreamlineSignInMenuScreen.route,
-      )
-    )
+      ),
+    ),
   ) {
     header { Title(stringResource(id = R.string.auth_menu_common_screens_header)) }
     loaded { (textId, route) ->

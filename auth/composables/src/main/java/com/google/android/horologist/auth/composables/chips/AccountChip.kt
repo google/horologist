@@ -82,9 +82,9 @@ public fun AccountChip(
                 strategy = LineBreak.Strategy.Balanced,
                 strictness = LineBreak.Strictness.Normal,
                 wordBreak = LineBreak.WordBreak.Default,
-              )
-          )
-      )
+              ),
+          ),
+      ),
   ) {
     Chip(
       label = email,

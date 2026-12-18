@@ -72,12 +72,12 @@ object AiModule {
             RetrievalConfig.builder()
               .latLng(LatLng.builder().latitude(51.5332609).longitude(-0.1285781).build())
               .languageCode("en_GB")
-              .build()
+              .build(),
           )
           .functionCallingConfig(
-            FunctionCallingConfig.builder().mode(FunctionCallingConfigMode.Known.AUTO).build()
+            FunctionCallingConfig.builder().mode(FunctionCallingConfigMode.Known.AUTO).build(),
           )
-          .build()
+          .build(),
       )
       .tools(
         Tool.builder()
@@ -104,7 +104,7 @@ object AiModule {
           //                        GoogleSearch.builder()
           //                            .build()
           //                    )
-          .build()
+          .build(),
       )
       .build()
 }

@@ -46,7 +46,7 @@ class DataLayerInferenceServiceRegistry(
       emit(
         capabilities.nodes.map { node ->
           DataLayerInferenceService(dataLayerRegistry, node, coroutineScope)
-        }
+        },
       )
     }
   }

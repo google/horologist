@@ -15,7 +15,7 @@
  */
 
 @file:Suppress(
-  "RestrictedApi"
+  "RestrictedApi",
 ) // remote-core, remote-creation-core, RemoteComposeCreationState.document,
 
 // RemoteFloat.arrayForCreationState, RemoteFloatKt.RemoteFloat, RemoteOperationCacheKey.Companion,
@@ -39,7 +39,7 @@ internal val RemoteDocumentWriter.writer: RemoteComposeWriter
 internal fun RemoteFloat.floatId(state: RemoteComposeCreationState): Float = state.getFloatId(this)
 
 private enum class LottieExpressionOperation {
-  RawReference
+  RawReference,
 }
 
 /**

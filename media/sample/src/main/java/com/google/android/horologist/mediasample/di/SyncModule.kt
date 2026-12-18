@@ -47,7 +47,7 @@ object SyncModule {
   @Singleton
   @Provides
   fun coroutineDispatcherProvider(
-    @Dispatcher(IO) ioDispatcher: CoroutineDispatcher
+    @Dispatcher(IO) ioDispatcher: CoroutineDispatcher,
   ): CoroutineDispatcherProvider =
     object : CoroutineDispatcherProvider {
       override fun getIODispatcher(): CoroutineDispatcher = ioDispatcher
@@ -56,7 +56,7 @@ object SyncModule {
   @Singleton
   @Provides
   fun notificationConfigurationProvider(
-    @ApplicationContext application: Context
+    @ApplicationContext application: Context,
   ): NotificationConfigurationProvider =
     object : NotificationConfigurationProvider {
 

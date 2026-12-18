@@ -68,7 +68,7 @@ public class MediaCollectionsTileRenderer(
           .addContent(collectionChip(state.collection1, deviceParameters))
           .addContent(spacer(4f))
           .addContent(collectionChip(state.collection2, deviceParameters))
-          .build()
+          .build(),
       )
       .setPrimaryChipContent(
         CompactChip.Builder(
@@ -78,7 +78,7 @@ public class MediaCollectionsTileRenderer(
             deviceParameters,
           )
           .setChipColors(ChipColors.primaryChipColors(theme))
-          .build()
+          .build(),
       )
       .build()
 

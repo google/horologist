@@ -58,12 +58,12 @@ object AuthModule {
   @Singleton
   @Provides
   fun authUserRepository(
-    googleSignInAuthUserRepository: GoogleSignInAuthUserRepository
+    googleSignInAuthUserRepository: GoogleSignInAuthUserRepository,
   ): AuthUserRepository = googleSignInAuthUserRepository
 
   @Singleton
   @Provides
   fun googleSignInEventListener(
-    statefulAuthUserRepository: GoogleSignInAuthUserRepository
+    statefulAuthUserRepository: GoogleSignInAuthUserRepository,
   ): GoogleSignInEventListener = statefulAuthUserRepository
 }

@@ -107,7 +107,7 @@ internal object ScalarKeyframeEasingSerializer : KSerializer<KeyframeEasing> {
       buildJsonObject {
         put("x", encodeComponents(value.xValues))
         put("y", encodeComponents(value.yValues))
-      }
+      },
     )
   }
 

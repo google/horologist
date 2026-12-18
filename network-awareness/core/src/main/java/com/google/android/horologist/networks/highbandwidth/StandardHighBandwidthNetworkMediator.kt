@@ -88,7 +88,7 @@ public class StandardHighBandwidthNetworkMediator(
         HighBandwidthRequest.Type.All to CountAndLease(),
         HighBandwidthRequest.Type.CellOnly to CountAndLease(),
         HighBandwidthRequest.Type.WifiOnly to CountAndLease(),
-      )
+      ),
   ) {
     fun update(type: HighBandwidthRequest.Type, fn: (CountAndLease) -> CountAndLease): Requests {
       val currentCountAndLease = types[type]!!
@@ -100,7 +100,7 @@ public class StandardHighBandwidthNetworkMediator(
   }
 
   override fun requestHighBandwidthNetwork(
-    request: HighBandwidthRequest
+    request: HighBandwidthRequest,
   ): HighBandwidthConnectionLease {
     val lease =
       synchronized(lock) {

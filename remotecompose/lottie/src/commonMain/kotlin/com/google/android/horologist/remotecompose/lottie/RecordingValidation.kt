@@ -38,7 +38,7 @@ internal fun Animation.validateForRecording() {
     startFrame.isFinite() &&
       endFrame.isFinite() &&
       endFrame > startFrame &&
-      (endFrame - startFrame).isFinite()
+      (endFrame - startFrame).isFinite(),
   ) {
     "Lottie frame interval must be finite and nonempty"
   }
@@ -74,7 +74,7 @@ internal fun Animation.validateForRecording() {
     require(
       layer.masksProperties.all {
         it.mode in listOf(MaskMode.None, MaskMode.Add, MaskMode.Subtract, MaskMode.Intersect)
-      }
+      },
     ) {
       "Only add, subtract, intersect and none mask modes are supported"
     }

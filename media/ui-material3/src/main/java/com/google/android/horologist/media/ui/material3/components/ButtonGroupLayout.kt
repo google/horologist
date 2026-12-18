@@ -104,7 +104,7 @@ public object ButtonGroupLayoutDefaults {
       left =
         if (isLeftButton) {
           configuration.getScreenSizeInDpFromPercentage(
-            BUTTON_GROUP_MIDDLE_SECTION_HORIZONTAL_MARGIN_PERCENTAGE
+            BUTTON_GROUP_MIDDLE_SECTION_HORIZONTAL_MARGIN_PERCENTAGE,
           )
         } else {
           configuration.getScreenSizeInDpFromPercentage(buttonGroupSpacing)
@@ -112,7 +112,7 @@ public object ButtonGroupLayoutDefaults {
       right =
         if (!isLeftButton) {
           configuration.getScreenSizeInDpFromPercentage(
-            BUTTON_GROUP_MIDDLE_SECTION_HORIZONTAL_MARGIN_PERCENTAGE
+            BUTTON_GROUP_MIDDLE_SECTION_HORIZONTAL_MARGIN_PERCENTAGE,
           )
         } else {
           configuration.getScreenSizeInDpFromPercentage(buttonGroupSpacing)
@@ -123,7 +123,7 @@ public object ButtonGroupLayoutDefaults {
             BUTTON_GROUP_LARGE_DEVICE_SIDE_BUTTONS_VERTICAL_MARGIN_PERCENTAGE
           } else {
             BUTTON_GROUP_SMALL_DEVICE_SIDE_BUTTONS_VERTICAL_MARGIN_PERCENTAGE
-          }
+          },
         ),
       bottom =
         configuration.getScreenSizeInDpFromPercentage(
@@ -131,7 +131,7 @@ public object ButtonGroupLayoutDefaults {
             BUTTON_GROUP_LARGE_DEVICE_SIDE_BUTTONS_VERTICAL_MARGIN_PERCENTAGE
           } else {
             BUTTON_GROUP_SMALL_DEVICE_SIDE_BUTTONS_VERTICAL_MARGIN_PERCENTAGE
-          }
+          },
         ),
     )
   }

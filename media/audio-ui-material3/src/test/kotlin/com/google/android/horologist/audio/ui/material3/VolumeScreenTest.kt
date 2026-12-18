@@ -94,7 +94,7 @@ class VolumeScreenTest {
 
     composeTestRule
       .onNodeWithContentDescription(
-        context.getString(R.string.horologist_volume_screen_volume_up_content_description)
+        context.getString(R.string.horologist_volume_screen_volume_up_content_description),
       )
       .performClick()
 
@@ -113,7 +113,7 @@ class VolumeScreenTest {
 
     composeTestRule
       .onNodeWithContentDescription(
-        context.getString(R.string.horologist_volume_screen_volume_down_content_description)
+        context.getString(R.string.horologist_volume_screen_volume_down_content_description),
       )
       .performClick()
 
@@ -148,16 +148,16 @@ class VolumeScreenTest {
 
   companion object {
     fun SemanticsNodeInteraction.assertHasStateDescription(
-      value: String
+      value: String,
     ): SemanticsNodeInteraction = assert(hasStateDescription(value))
 
     fun SemanticsNodeInteraction.assertHasClickLabel(
-      expectedValue: String
+      expectedValue: String,
     ): SemanticsNodeInteraction =
       assert(
         SemanticsMatcher("${SemanticsActions.OnClick.name} = '$expectedValue'") {
           it.config.getOrNull(SemanticsActions.OnClick)?.label == expectedValue
-        }
+        },
       )
 
     @Composable

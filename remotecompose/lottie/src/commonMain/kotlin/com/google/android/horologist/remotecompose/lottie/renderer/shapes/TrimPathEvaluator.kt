@@ -284,7 +284,7 @@ internal fun trimBezierValue(
         inTangents = inTangents,
         outTangents = outTangents,
         vertices = vertices,
-      )
+      ),
     )
   }
 

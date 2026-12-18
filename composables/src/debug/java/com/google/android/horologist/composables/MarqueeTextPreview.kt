@@ -126,7 +126,7 @@ fun MarqueeTextConstantWithIconScrollingPreview() {
               colorFilter = ColorFilter.tint(Color.White),
               contentScale = ContentScale.FillHeight,
             )
-          }
+          },
       ),
     modifier = Modifier.background(Color.DarkGray).width(100.dp),
     textAlign = TextAlign.Center,

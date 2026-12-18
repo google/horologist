@@ -69,7 +69,7 @@ internal fun animatePosition(
           listOf(
             AnimationSegment(0f, firstKeyframe.value.x),
             AnimationSegment(0f, firstKeyframe.value.y),
-          )
+          ),
         )
       }
 

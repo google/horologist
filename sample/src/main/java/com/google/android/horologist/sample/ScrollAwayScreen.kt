@@ -93,7 +93,7 @@ fun ScrollAwayScreenColumn(scrollState: ScrollState) {
             behavior = behavior(scrollableState = scrollState),
             focusRequester = remember { FocusRequester() },
           )
-          .verticalScroll(scrollState)
+          .verticalScroll(scrollState),
     ) {
       val modifier = Modifier.height(LocalConfiguration.current.screenHeightDp.dp / 2)
       repeat(3) { i -> ExampleCard(modifier, i) }

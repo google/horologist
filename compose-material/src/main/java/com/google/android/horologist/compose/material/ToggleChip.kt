@@ -128,7 +128,7 @@ public fun ToggleChip(
         R.string.horologist_toggle_chip_on_state_description
       } else {
         R.string.horologist_toggle_chip_off_state_description
-      }
+      },
     )
   ToggleChip(
     checked = checked,

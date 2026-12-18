@@ -100,7 +100,7 @@ class GeminiSDKInferenceServiceImpl(
             }
           }
         }
-      }
+      },
     )
   }
 
@@ -125,7 +125,7 @@ class GeminiSDKInferenceServiceImpl(
                 textResponse = textResponse { text = it.text().orElse("--") }
               }
             }
-          }
+          },
         )
       }
     }

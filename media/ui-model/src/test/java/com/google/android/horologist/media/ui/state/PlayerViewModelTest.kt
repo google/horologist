@@ -56,7 +56,7 @@ class PlayerViewModelTest {
           media = null,
           trackPositionUiModel = TrackPositionUiModel.Hidden,
           connected = false,
-        )
+        ),
       )
   }
 }

@@ -74,7 +74,7 @@ internal object RemoteColorSerializer : KSerializer<RemoteColor> {
         ?: throw SerializationException("Color components must be a JSON array, but was $element")
     if (array.size !in 3..4) {
       throw SerializationException(
-        "Color components array must have 3 or 4 elements, but had ${array.size}"
+        "Color components array must have 3 or 4 elements, but had ${array.size}",
       )
     }
     val components = array.map { elem ->
@@ -83,7 +83,7 @@ internal object RemoteColorSerializer : KSerializer<RemoteColor> {
           ?: throw SerializationException("Color component must be a number, but was $elem")
       if (prim.isString) {
         throw SerializationException(
-          "Color component must be a number, but was string '${prim.content}'"
+          "Color component must be a number, but was string '${prim.content}'",
         )
       }
       val f =

@@ -65,7 +65,7 @@ public fun SelectAccountScreen(
           strategy = LineBreak.Strategy.Balanced,
           strictness = LineBreak.Strictness.Normal,
           wordBreak = LineBreak.WordBreak.Default,
-        )
+        ),
     )
 
   TransformingLazyColumn(state = state, contentPadding = contentPadding, modifier = modifier) {

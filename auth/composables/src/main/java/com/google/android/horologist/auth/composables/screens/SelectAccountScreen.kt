@@ -58,7 +58,7 @@ public fun SelectAccountScreen(
 ) {
   val columnState =
     rememberResponsiveColumnState(
-      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
     )
 
   ScreenScaffold(scrollState = columnState) {
@@ -87,9 +87,9 @@ public fun SelectAccountScreen(
                       strategy = LineBreak.Strategy.Balanced,
                       strictness = LineBreak.Strictness.Normal,
                       wordBreak = LineBreak.WordBreak.Default,
-                    )
-                )
-            )
+                    ),
+                ),
+            ),
         ) {
           AccountChip(
             account = account,

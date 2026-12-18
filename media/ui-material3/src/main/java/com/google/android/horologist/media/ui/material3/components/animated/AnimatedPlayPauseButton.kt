@@ -244,7 +244,7 @@ public fun AnimatedPlayPauseButtonContent(
 ) {
   val compositionResult =
     rememberPrecachedLottieComposition(
-      spec = LottieCompositionSpec.Asset("lottie/M3PlayPause.json")
+      spec = LottieCompositionSpec.Asset("lottie/M3PlayPause.json"),
     )
   val lottieProgress =
     animateLottieProgressAsState(playing = playing, composition = compositionResult.value)

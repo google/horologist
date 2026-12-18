@@ -113,7 +113,7 @@ internal fun evaluateRepeater(
       instances.add(
         if (pathOnly) {
           RepeatedShapeInstance(withPathVisibility(transformedShape, visible))
-        } else RepeatedShapeInstance(shape = transformedShape, opacityMultiplier = alpha)
+        } else RepeatedShapeInstance(shape = transformedShape, opacityMultiplier = alpha),
       )
     }
   }
@@ -211,7 +211,7 @@ internal fun transformRepeaterShape(
           anchorPoint = StaticPositionProperty(value = anchor),
           positionTranslation =
             StaticPositionProperty(
-              value = Point(anchor.x + translation.x * k, anchor.y + translation.y * k)
+              value = Point(anchor.x + translation.x * k, anchor.y + translation.y * k),
             ),
           scale =
             StaticVectorProperty(

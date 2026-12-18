@@ -466,7 +466,7 @@ public class FirebaseUrlFactory(private val client: Call.Factory) : URLStreamHan
                   expectedContentLength +
                   " bytes but received " +
                   bytesReceived +
-                  byteCount
+                  byteCount,
               )
             }
             bytesReceived += byteCount.toLong()
@@ -486,7 +486,7 @@ public class FirebaseUrlFactory(private val client: Call.Factory) : URLStreamHan
             closed = true
             if (expectedContentLength != -1L && bytesReceived < expectedContentLength) {
               throw ProtocolException(
-                "expected " + expectedContentLength + " bytes but received " + bytesReceived
+                "expected " + expectedContentLength + " bytes but received " + bytesReceived,
               )
             }
             sink.close()

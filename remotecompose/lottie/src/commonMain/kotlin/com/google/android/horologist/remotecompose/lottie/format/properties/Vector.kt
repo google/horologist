@@ -132,7 +132,7 @@ internal data class VectorPropertyKeyframe(
 internal object BaseVectorPropertySerializer :
   JsonContentPolymorphicSerializer<BaseVectorProperty>(BaseVectorProperty::class) {
   override fun selectDeserializer(
-    element: JsonElement
+    element: JsonElement,
   ): DeserializationStrategy<BaseVectorProperty> {
     val obj = element as? JsonObject ?: throw SerializationException("Expected JSON object")
     val animated = obj["a"]?.jsonPrimitive?.intOrNull

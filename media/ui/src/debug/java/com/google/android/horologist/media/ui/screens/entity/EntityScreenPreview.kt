@@ -69,7 +69,7 @@ fun EntityScreenPreview() {
             Modifier.fillMaxWidth()
               .height(100.dp)
               .background(
-                Brush.radialGradient(listOf((Color.Green).copy(alpha = 0.3f), Color.Transparent))
+                Brush.radialGradient(listOf((Color.Green).copy(alpha = 0.3f), Color.Transparent)),
               ),
           contentAlignment = Alignment.Center,
         ) {

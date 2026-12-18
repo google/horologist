@@ -38,7 +38,7 @@ public abstract class DataLayerAppHelperService : WearableListenerService() {
   override fun onRequest(nodeId: String, path: String, byteArray: ByteArray): Task<ByteArray> {
     if (path != DataLayerAppHelper.LAUNCH_APP) {
       return Tasks.forResult(
-        byteArrayForResultCode(AppHelperResultCode.APP_HELPER_RESULT_UNKNOWN_REQUEST)
+        byteArrayForResultCode(AppHelperResultCode.APP_HELPER_RESULT_UNKNOWN_REQUEST),
       )
     }
 

@@ -118,14 +118,14 @@ internal fun roundRemoteBezier(path: RemoteBezierValue, radius: RemoteFloat): Re
         a,
         roundChoose(round, zero, incoming),
         roundChoose(round, aOffset * (-0.5519f).rf, zero),
-      )
+      ),
     )
     output.add(
       RoundVertex(
         b,
         roundChoose(round, bOffset * (-0.5519f).rf, zero),
         roundChoose(round, zero, outgoing),
-      )
+      ),
     )
   }
   // The real incoming control belongs to A, the real outgoing control to B. Intermediate
@@ -174,7 +174,7 @@ internal fun roundRemoteBezier(path: RemoteBezierValue, radius: RemoteFloat): Re
         output.map { it.point.values() },
         RemoteBezierTopology(activeVertices, activeSegments, roundedCorners = true),
         visibility = path.visibility,
-      )
+      ),
     )
     .canonical()
 }

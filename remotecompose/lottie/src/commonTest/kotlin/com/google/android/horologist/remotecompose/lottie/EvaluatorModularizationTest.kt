@@ -107,7 +107,7 @@ class EvaluatorModularizationTest {
                 outTangents = listOf(Point(0f.rf, 0f.rf)),
                 vertices = listOf(Point(0f.rf, 0f.rf)),
               ),
-          )
+          ),
       )
     val rectShape =
       Rectangle(

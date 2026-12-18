@@ -236,13 +236,13 @@ public fun Chip(
             action = {
               onClick()
               true
-            }
+            },
           )
           this.onLongClick(
             action = {
               onLongClick()
               true
-            }
+            },
           )
         },
       secondaryLabel = secondaryLabelParam,
@@ -326,7 +326,7 @@ public fun Chip(
             ) {
               label()
             }
-          }
+          },
         )
         secondaryLabel?.let {
           Row(
@@ -339,7 +339,7 @@ public fun Chip(
               ) {
                 secondaryLabel()
               }
-            }
+            },
           )
         }
       }
@@ -385,7 +385,7 @@ public fun Chip(
             onLongClick = onLongClick,
             role = role,
           )
-          .padding(contentPadding)
+          .padding(contentPadding),
     ) {
       content()
     }

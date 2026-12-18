@@ -48,7 +48,7 @@ internal fun SampleAlertDialog(modifier: Modifier = Modifier) {
         padding(
           first = ScalingLazyColumnDefaults.ItemType.Text,
           last = ScalingLazyColumnDefaults.ItemType.Chip,
-        )
+        ),
     )
 
   var showSimpleDialog by remember { mutableStateOf(false) }

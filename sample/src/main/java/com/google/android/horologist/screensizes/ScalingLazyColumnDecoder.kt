@@ -130,7 +130,7 @@ fun ScalingLazyColumnDecoder(factory: ScalingLazyColumnState.Factory) {
         it.nativeCanvas.drawText(
           "Padding ${
                         columnState.contentPadding.calculateRightPadding(
-                            layoutDirection
+                            layoutDirection,
                         )
                     }",
           size.width - 150,

@@ -140,7 +140,7 @@ class VolumeButtonTest : WearLegacyComponentTest() {
       modifier =
         Modifier.wrapContentSize()
           .background(MaterialTheme.colorScheme.background)
-          .border(1.dp, Color.White)
+          .border(1.dp, Color.White),
     ) {
       content()
     }

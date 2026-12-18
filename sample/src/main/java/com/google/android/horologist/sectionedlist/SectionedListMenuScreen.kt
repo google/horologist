@@ -59,7 +59,7 @@ fun SectionedListMenuScreen(
             R.string.sectionedlist_expandable_sections_menu,
             Screen.SectionedListExpandableScreen.route,
           ),
-        )
+        ),
       ) {
         header { Title(stringResource(R.string.sectionedlist_samples_title)) }
 

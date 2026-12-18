@@ -194,7 +194,7 @@ public fun PlayPauseButtonContent(
             R.string.horologist_pause_button_content_description
           } else {
             R.string.horologist_play_button_content_description
-          }
+          },
       ),
   )
 }

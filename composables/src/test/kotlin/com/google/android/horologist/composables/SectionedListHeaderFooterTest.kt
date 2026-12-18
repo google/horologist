@@ -50,7 +50,7 @@ class SectionedListHeaderFooterTest(
             padding(
               first = if (headerVisibleStatesParam == ALL_STATES) ItemType.Text else ItemType.Chip,
               last = ItemType.Chip,
-            )
+            ),
         )
 
       ScreenScaffold(scrollState = columnState) {

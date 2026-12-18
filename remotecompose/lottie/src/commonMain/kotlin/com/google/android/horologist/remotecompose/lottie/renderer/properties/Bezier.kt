@@ -177,7 +177,7 @@ internal fun animateBezier(
             }
 
           animationSegments.add(
-            BezierAnimationSegment(startKeyframe.frame.constantValue, segmentValue)
+            BezierAnimationSegment(startKeyframe.frame.constantValue, segmentValue),
           )
         }
 

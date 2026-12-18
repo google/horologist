@@ -93,7 +93,10 @@ fun NodesListenerScreen(state: NodesListenerScreenState, modifier: Modifier = Mo
               Card {
                 Column(modifier = Modifier.padding(16.dp).fillMaxWidth()) {
                   Text(
-                    stringResource(R.string.nodes_listener_screen_node_name_label, node.displayName)
+                    stringResource(
+                      R.string.nodes_listener_screen_node_name_label,
+                      node.displayName,
+                    ),
                   )
                   Text(
                     style = MaterialTheme.typography.labelMedium,
@@ -133,8 +136,8 @@ fun NodesListenerScreenPreview() {
           setOf(
             NodeUiModel(id = "903b8371", displayName = "Google Pixel Watch", isNearby = true),
             NodeUiModel(id = "813d1812", displayName = "Galaxy Watch4 Classic", isNearby = false),
-          )
-      )
+          ),
+      ),
   )
 }
 

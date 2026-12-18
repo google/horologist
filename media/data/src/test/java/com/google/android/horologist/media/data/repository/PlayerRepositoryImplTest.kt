@@ -147,7 +147,7 @@ class PlayerRepositoryImplTest {
     assertThat(sut.player.value).isSameInstanceAs(player)
     assertThat(sut.availableCommands.value)
       .containsExactlyElementsIn(
-        listOf(Command.PlayPause, Command.SeekBack, Command.SeekForward, Command.SetShuffle)
+        listOf(Command.PlayPause, Command.SeekBack, Command.SeekForward, Command.SetShuffle),
       )
   }
 
@@ -177,7 +177,7 @@ class PlayerRepositoryImplTest {
     assertThat(sut.player.value).isSameInstanceAs(player)
     assertThat(sut.availableCommands.value)
       .containsExactlyElementsIn(
-        listOf(Command.PlayPause, Command.SeekBack, Command.SeekForward, Command.SetShuffle)
+        listOf(Command.PlayPause, Command.SeekBack, Command.SeekForward, Command.SetShuffle),
       )
   }
 
@@ -206,7 +206,7 @@ class PlayerRepositoryImplTest {
     assertThat(sut.player.value).isSameInstanceAs(player)
     assertThat(sut.availableCommands.value)
       .containsExactlyElementsIn(
-        listOf(Command.PlayPause, Command.SeekBack, Command.SeekForward, Command.SetShuffle)
+        listOf(Command.PlayPause, Command.SeekBack, Command.SeekForward, Command.SetShuffle),
       )
   }
 
@@ -311,7 +311,7 @@ class PlayerRepositoryImplTest {
           Command.SeekBack,
           Command.SeekForward,
           Command.SetShuffle,
-        )
+        ),
       )
   }
 
@@ -343,7 +343,7 @@ class PlayerRepositoryImplTest {
     }
     assertThat(sut.availableCommands.value)
       .containsExactlyElementsIn(
-        listOf(Command.PlayPause, Command.SeekBack, Command.SeekForward, Command.SetShuffle)
+        listOf(Command.PlayPause, Command.SeekBack, Command.SeekForward, Command.SetShuffle),
       )
   }
 
@@ -517,7 +517,7 @@ class PlayerRepositoryImplTest {
     assertThat(sut.latestPlaybackState.value.playbackState.currentPosition).isNull()
     assertThat(sut.availableCommands.value)
       .containsExactlyElementsIn(
-        listOf(Command.PlayPause, Command.SkipToNextMedia, Command.SetShuffle)
+        listOf(Command.PlayPause, Command.SkipToNextMedia, Command.SetShuffle),
       )
   }
 
@@ -549,7 +549,7 @@ class PlayerRepositoryImplTest {
     assertThat(sut.latestPlaybackState.value.playbackState.currentPosition).isNull()
     assertThat(sut.availableCommands.value)
       .containsExactlyElementsIn(
-        listOf(Command.PlayPause, Command.SkipToNextMedia, Command.SetShuffle)
+        listOf(Command.PlayPause, Command.SkipToNextMedia, Command.SetShuffle),
       )
   }
 
@@ -581,7 +581,7 @@ class PlayerRepositoryImplTest {
     assertThat(sut.latestPlaybackState.value.playbackState.currentPosition).isNull()
     assertThat(sut.availableCommands.value)
       .containsExactlyElementsIn(
-        listOf(Command.PlayPause, Command.SkipToPreviousMedia, Command.SetShuffle)
+        listOf(Command.PlayPause, Command.SkipToPreviousMedia, Command.SetShuffle),
       )
   }
 
@@ -638,7 +638,7 @@ class PlayerRepositoryImplTest {
     assertThat(sut.latestPlaybackState.value.playbackState.currentPosition).isNull()
     assertThat(sut.availableCommands.value)
       .containsExactlyElementsIn(
-        listOf(Command.PlayPause, Command.SkipToNextMedia, Command.SetShuffle)
+        listOf(Command.PlayPause, Command.SkipToNextMedia, Command.SetShuffle),
       )
   }
 
@@ -695,7 +695,7 @@ class PlayerRepositoryImplTest {
     assertThat(sut.latestPlaybackState.value.playbackState.currentPosition).isNull()
     assertThat(sut.availableCommands.value)
       .containsExactlyElementsIn(
-        listOf(Command.PlayPause, Command.SkipToPreviousMedia, Command.SetShuffle)
+        listOf(Command.PlayPause, Command.SkipToPreviousMedia, Command.SetShuffle),
       )
   }
 
@@ -726,7 +726,7 @@ class PlayerRepositoryImplTest {
     assertThat(sut.latestPlaybackState.value.playbackState.currentPosition).isNull()
     assertThat(sut.availableCommands.value)
       .containsExactlyElementsIn(
-        listOf(Command.PlayPause, Command.SkipToNextMedia, Command.SetShuffle)
+        listOf(Command.PlayPause, Command.SkipToNextMedia, Command.SetShuffle),
       )
   }
 
@@ -926,7 +926,7 @@ class PlayerRepositoryImplTest {
     assertThat(sut.player.value).isSameInstanceAs(player)
     assertThat(sut.availableCommands.value)
       .containsExactlyElementsIn(
-        listOf(Command.PlayPause, Command.SeekBack, Command.SeekForward, Command.SetShuffle)
+        listOf(Command.PlayPause, Command.SeekBack, Command.SeekForward, Command.SetShuffle),
       )
   }
 

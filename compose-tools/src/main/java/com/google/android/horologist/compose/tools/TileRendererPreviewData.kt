@@ -27,7 +27,7 @@ public fun <T, R> tileRendererPreviewData(
   TilePreviewData(
     onTileResourceRequest = { resourcesRequest ->
       with(renderer) { produceRequestedResources(resourceState, resourcesRequest) }
-    }
+    },
   ) { tileRequest ->
     renderer.renderTimeline(tileState, tileRequest)
   }

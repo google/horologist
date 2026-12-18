@@ -74,7 +74,7 @@ public fun ResponsiveDialogContent(
         ScalingLazyColumnDefaults.padding(
           first = ScalingLazyColumnDefaults.ItemType.Dialog,
           last = ScalingLazyColumnDefaults.ItemType.Dialog,
-        )
+        ),
     ),
   showPositionIndicator: Boolean = true,
   content: (ScalingLazyListScope.() -> Unit)? = null,
@@ -109,8 +109,8 @@ public fun ResponsiveDialogContent(
               Box(
                 Modifier.fillMaxWidth(titleMaxWidthFraction)
                   .padding(
-                    bottom = if (message == null) 12.dp else 8.dp
-                  ) // 16.dp or 12.dp below title
+                    bottom = if (message == null) 12.dp else 8.dp,
+                  ), // 16.dp or 12.dp below title
               ) {
                 it()
               }
@@ -227,5 +227,5 @@ public fun centeredDialogColumnState(): ScalingLazyColumnState =
       initialCenterOffset = 50,
       verticalArrangement = spacedBy(4.dp, Alignment.CenterVertically),
       autoCentering = AutoCenteringParams(itemIndex = 0, itemOffset = 50),
-    )
+    ),
   )

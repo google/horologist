@@ -78,7 +78,7 @@ public fun SetAudioOutputButton(
     contentDescription =
       stringResource(
         com.google.android.horologist.audio.ui.model.R.string
-          .horologist_set_volume_content_description
+          .horologist_set_volume_content_description,
       ),
     iconAlignment = iconAlignment,
     iconPadding = iconPadding,

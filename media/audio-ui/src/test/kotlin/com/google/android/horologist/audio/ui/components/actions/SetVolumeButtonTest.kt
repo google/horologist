@@ -71,7 +71,7 @@ class SetVolumeButtonTest : WearLegacyComponentTest() {
       modifier =
         Modifier.wrapContentSize()
           .background(Color.Black.copy(alpha = 0.5f))
-          .border(1.dp, Color.White)
+          .border(1.dp, Color.White),
     ) {
       content()
     }

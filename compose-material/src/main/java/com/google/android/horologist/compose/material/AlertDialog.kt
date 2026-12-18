@@ -183,7 +183,7 @@ public fun AlertContent(
                     Constraints(
                       // Available width is reduced by responsive dialog horizontal padding.
                       maxWidth =
-                        (maxScreenWidthPx * (1f - totalPaddingPercentage * 2f / 100f)).toInt()
+                        (maxScreenWidthPx * (1f - totalPaddingPercentage * 2f / 100f)).toInt(),
                     ),
                 )
                 .lineCount

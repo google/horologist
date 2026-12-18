@@ -34,7 +34,7 @@ fun PlaylistsScreenPreviewLoaded() {
               PlaylistUiModel(id = "1", title = "Favorites"),
               PlaylistUiModel(id = "2", title = "Running Mix"),
               PlaylistUiModel(id = "3", title = "Chill Vibes"),
-            )
+            ),
           ),
         onPlaylistItemClick = {},
       )

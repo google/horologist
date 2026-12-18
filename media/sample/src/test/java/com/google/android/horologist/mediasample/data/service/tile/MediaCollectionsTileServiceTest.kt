@@ -88,7 +88,7 @@ class MediaCollectionsTileServiceTest {
         listOf(
           Playlist(id = "p1", name = "Favorites", mediaList = listOf(song)),
           Playlist(id = "p2", name = "Podcasts", mediaList = listOf(song)),
-        )
+        ),
       )
 
     val tile = service.tileRequest(tileRequest)

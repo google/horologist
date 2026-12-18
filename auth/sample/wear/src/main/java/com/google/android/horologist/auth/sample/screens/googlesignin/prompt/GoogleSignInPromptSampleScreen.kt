@@ -74,7 +74,7 @@ fun GoogleSignInPromptSampleScreen(
       onTimeout = {
         showAlreadySignedInDialog = false
         navController.popBackStack()
-      }
+      },
     ) {
       Text(
         modifier = Modifier.align(Alignment.CenterHorizontally),

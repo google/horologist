@@ -31,11 +31,11 @@ public fun RadialBackground(color: Color?, background: Color = MaterialTheme.col
   Box(
     modifier =
       Modifier.fillMaxSize()
-        .background(radialBackgroundBrush(color = color, background = background))
+        .background(radialBackgroundBrush(color = color, background = background)),
   )
 }
 
 public fun radialBackgroundBrush(color: Color?, background: Color): Brush =
   Brush.radialGradient(
-    listOf((color ?: Color.Black).copy(alpha = 0.5f).compositeOver(background), background)
+    listOf((color ?: Color.Black).copy(alpha = 0.5f).compositeOver(background), background),
   )

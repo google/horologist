@@ -32,7 +32,7 @@ object ProtoDataStoreHelper {
     )
 
   inline fun <reified T : Any> WearDataLayerRegistry.protoDataStore(
-    coroutineScope: CoroutineScope
+    coroutineScope: CoroutineScope,
   ) =
     this.protoDataStore(
       WearDataLayerRegistry.dataStorePath(T::class),
@@ -41,7 +41,7 @@ object ProtoDataStoreHelper {
     )
 
   inline fun <reified T : Any> WearDataLayerRegistry.registerProtoDataListener(
-    listener: ProtoDataListener<T>
+    listener: ProtoDataListener<T>,
   ) {
     this.registerProtoDataListener(WearDataLayerRegistry.dataStorePath(T::class), listener)
   }

@@ -159,7 +159,7 @@ fun TrackingScreen(
               modifier = Modifier.fillMaxWidth(),
               secondaryLabel =
                 stringResource(
-                  id = R.string.apphelper_tracking_complication_installation_chip_label
+                  id = R.string.apphelper_tracking_complication_installation_chip_label,
                 ),
             )
           }

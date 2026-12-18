@@ -100,7 +100,7 @@ public class NetworkSelectingInterceptor(
             override fun canceled(call: Call) {
               token.close()
             }
-          }
+          },
         )
 
         try {
@@ -181,7 +181,7 @@ public class NetworkSelectingInterceptor(
           override fun canceled(call: Call) {
             job?.cancel()
           }
-        }
+        },
       )
 
       if (call.isCanceled()) {

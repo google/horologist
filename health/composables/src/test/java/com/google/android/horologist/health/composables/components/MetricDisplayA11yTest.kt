@@ -37,7 +37,7 @@ class MetricDisplayA11yTest : WearLegacyA11yTest() {
             topRightText = stringResource(R.string.horologist_vigorous),
             bottomRightText = stringResource(R.string.horologist_bpm),
             color = HR_MODERATE,
-          )
+          ),
       )
     }
   }
@@ -53,7 +53,7 @@ class MetricDisplayA11yTest : WearLegacyA11yTest() {
             topRightText = stringResource(R.string.horologist_vigorous),
             bottomRightText = stringResource(R.string.horologist_bpm),
             color = HR_HARD,
-          )
+          ),
       )
     }
   }

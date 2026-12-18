@@ -63,7 +63,7 @@ class ComposableTileService : SuspendingTileService() {
             .setWidth(dp(100f))
             .setHeight(dp(100f))
             .setResourceId(composeId)
-            .build()
+            .build(),
         )
         .build()
 

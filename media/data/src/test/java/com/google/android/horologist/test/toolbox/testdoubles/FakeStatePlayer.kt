@@ -77,7 +77,7 @@ class FakeStatePlayer(
           /* windowOffsetInFirstPeriodUs = */ 123456789,
           ImmutableList.of(AdPlaybackState.NONE),
           currentMediaItem,
-        )
+        ),
       )
     }
   }
@@ -107,7 +107,7 @@ class FakeStatePlayer(
               EVENT_TIMELINE_CHANGED,
               EVENT_MEDIA_METADATA_CHANGED,
             )
-            .build()
+            .build(),
         ),
       )
     }
@@ -142,7 +142,7 @@ class FakeStatePlayer(
               EVENT_IS_PLAYING_CHANGED,
               EVENT_MEDIA_ITEM_TRANSITION,
             )
-            .build()
+            .build(),
         ),
       )
       it.onPlayWhenReadyChanged(_playWhenReady, reason)

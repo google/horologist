@@ -38,7 +38,7 @@ import androidx.compose.runtime.withFrameMillis
  *   being no change, 100f being double, speed and so on.
  */
 public fun <T> FiniteAnimationSpec<T>.faster(
-  @FloatRange(from = 0.0) speedupPct: Float
+  @FloatRange(from = 0.0) speedupPct: Float,
 ): FiniteAnimationSpec<T> {
   require(speedupPct >= 0f) { "speedupPct has to be positive. Was: $speedupPct" }
   return speedFactor(1 + speedupPct / 100)
@@ -51,7 +51,7 @@ public fun <T> FiniteAnimationSpec<T>.faster(
  *   being no change, 50f being half the speed.
  */
 internal fun <T> FiniteAnimationSpec<T>.slower(
-  @FloatRange(from = 0.0, to = 100.0, toInclusive = false) slowdownPct: Float
+  @FloatRange(from = 0.0, to = 100.0, toInclusive = false) slowdownPct: Float,
 ): FiniteAnimationSpec<T> {
   require(slowdownPct >= 0f && slowdownPct < 100f) {
     "slowdownPct has to be between 0 and 100. Was: $slowdownPct"
@@ -66,7 +66,7 @@ internal fun <T> FiniteAnimationSpec<T>.slower(
  *   allowed) 0.5f -> half speed 1f -> current speed 2f -> double speed
  */
 internal fun <T> FiniteAnimationSpec<T>.speedFactor(
-  @FloatRange(from = 0.0, fromInclusive = false) factor: Float
+  @FloatRange(from = 0.0, fromInclusive = false) factor: Float,
 ): FiniteAnimationSpec<T> {
   require(factor > 0f) { "factor has to be positive. Was: $factor" }
   return when (this) {
@@ -80,7 +80,7 @@ private class WrappedAnimationSpec<T>(
   val speedupFactor: Float,
 ) : FiniteAnimationSpec<T> {
   override fun <V : AnimationVector> vectorize(
-    converter: TwoWayConverter<T, V>
+    converter: TwoWayConverter<T, V>,
   ): VectorizedFiniteAnimationSpec<V> =
     WrappedVectorizedAnimationSpec(wrapped.vectorize(converter), speedupFactor)
 }

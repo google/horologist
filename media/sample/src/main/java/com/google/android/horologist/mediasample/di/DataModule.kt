@@ -80,7 +80,7 @@ class DataModule {
   @Singleton
   @Provides
   fun mediaDownloadRepository(
-    media3DownloadDataSource: Media3DownloadDataSource
+    media3DownloadDataSource: Media3DownloadDataSource,
   ): MediaDownloadRepository =
     MediaDownloadRepositoryImpl(media3DownloadDataSource = media3DownloadDataSource)
 
@@ -112,7 +112,7 @@ class DataModule {
   @Provides
   @Singleton
   fun mediaDownloadLocalDataSource(
-    mediaDownloadDao: MediaDownloadDao
+    mediaDownloadDao: MediaDownloadDao,
   ): MediaDownloadLocalDataSource = MediaDownloadLocalDataSource(mediaDownloadDao)
 
   @Singleton

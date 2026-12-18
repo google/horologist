@@ -72,7 +72,7 @@ class AlertDialogTest {
   fun suppliedState_whenShownAgain_preservesScrollPosition() {
     val state =
       ScalingLazyColumnState(
-        initialScrollPosition = ScalingLazyColumnState.ScrollPosition(index = 3, offsetPx = 0)
+        initialScrollPosition = ScalingLazyColumnState.ScrollPosition(index = 3, offsetPx = 0),
       )
     composeTestRule.setContent {
       AlertDialog(showDialog = showDialog, onCancel = {}, onOk = {}, title = title, state = state) {

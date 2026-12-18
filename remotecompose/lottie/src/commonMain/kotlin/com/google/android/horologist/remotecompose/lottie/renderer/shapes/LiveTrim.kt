@@ -177,7 +177,7 @@ private class MeasuredCubic(
             add(dl0.rawReference())
             add(dl1.rawReference())
           }
-        }
+        },
       )
   private val binRatios =
     if (straight || absent || roundedCorner) emptyList()
@@ -215,7 +215,7 @@ private class MeasuredCubic(
         val r = binRatios[k]
         val uCorr = u - r * u * (1f.rf - u) * (1f.rf + r * (1f.rf - 2f.rf * u))
         (uCorr * invSteps).rawReference()
-      }
+      },
     )
   }
 

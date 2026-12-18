@@ -65,7 +65,7 @@ private fun SectionedListScope.topMenuSection() {
     listOf(
       Pair(R.string.sectionedlist_downloads_button, Icons.Default.DownloadDone),
       Pair(R.string.sectionedlist_your_library_button, Icons.Default.LibraryMusic),
-    )
+    ),
   ) {
     loaded { (label, icon) ->
       Chip(
@@ -85,7 +85,7 @@ private fun SectionedListScope.recommendationsSection() {
       Pair("Running playlist", Icons.AutoMirrored.Default.DirectionsRun),
       Pair("Focus", Icons.Default.SelfImprovement),
       Pair("Summer hits", Icons.Default.LightMode),
-    )
+    ),
   ) {
     header {
       Title(
@@ -120,7 +120,7 @@ private fun SectionedListScope.trendingSection() {
       Pair("Bad Habits", "Ed Sheeran"),
       Pair("There'd Better Be A Mirrorball", "Arctic Monkeys"),
       Pair("180 Hours", "Dudu Kanegae"),
-    )
+    ),
   ) {
     header {
       Title(

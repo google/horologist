@@ -51,7 +51,7 @@ class RemoteLaunchPolicyTest {
         isRemoteLaunchAllowed(
           packageManager,
           ComponentName(context.packageName, "com.example.Exported"),
-        )
+        ),
       )
       .isTrue()
   }
@@ -64,7 +64,7 @@ class RemoteLaunchPolicyTest {
         isRemoteLaunchAllowed(
           packageManager,
           ComponentName(context.packageName, "com.example.Internal"),
-        )
+        ),
       )
       .isFalse()
   }
@@ -81,7 +81,7 @@ class RemoteLaunchPolicyTest {
         isRemoteLaunchAllowed(
           packageManager,
           ComponentName(context.packageName, "com.example.OptedIn"),
-        )
+        ),
       )
       .isTrue()
   }
@@ -98,7 +98,7 @@ class RemoteLaunchPolicyTest {
         isRemoteLaunchAllowed(
           packageManager,
           ComponentName(context.packageName, "com.example.OptedOut"),
-        )
+        ),
       )
       .isFalse()
   }
@@ -109,7 +109,7 @@ class RemoteLaunchPolicyTest {
         isRemoteLaunchAllowed(
           packageManager,
           ComponentName(context.packageName, "com.example.DoesNotExist"),
-        )
+        ),
       )
       .isFalse()
   }
@@ -117,7 +117,7 @@ class RemoteLaunchPolicyTest {
   @Test
   fun nonExportedActivityIsAllowedWhenAppAllowsAll() {
     setApplicationMetaData(
-      Bundle().apply { putBoolean(ALLOW_ALL_REMOTE_ACTIVITY_LAUNCHES_META_DATA, true) }
+      Bundle().apply { putBoolean(ALLOW_ALL_REMOTE_ACTIVITY_LAUNCHES_META_DATA, true) },
     )
     addActivity("com.example.Internal", exported = false)
 
@@ -125,7 +125,7 @@ class RemoteLaunchPolicyTest {
         isRemoteLaunchAllowed(
           packageManager,
           ComponentName(context.packageName, "com.example.Internal"),
-        )
+        ),
       )
       .isTrue()
   }
@@ -133,7 +133,7 @@ class RemoteLaunchPolicyTest {
   @Test
   fun nonExportedActivityIsRejectedWhenAppAllowAllIsFalse() {
     setApplicationMetaData(
-      Bundle().apply { putBoolean(ALLOW_ALL_REMOTE_ACTIVITY_LAUNCHES_META_DATA, false) }
+      Bundle().apply { putBoolean(ALLOW_ALL_REMOTE_ACTIVITY_LAUNCHES_META_DATA, false) },
     )
     addActivity("com.example.Internal", exported = false)
 
@@ -141,7 +141,7 @@ class RemoteLaunchPolicyTest {
         isRemoteLaunchAllowed(
           packageManager,
           ComponentName(context.packageName, "com.example.Internal"),
-        )
+        ),
       )
       .isFalse()
   }

@@ -45,7 +45,7 @@ internal fun polystarCapacity(star: PolyStar): Int {
       .flatMap { key -> listOfNotNull(key.inTangent, key.outTangent).flatMap { it.yValues } }
       .map { it.constantValue }
   require(
-    values.isNotEmpty() && values.all { it.isFinite() && it >= 0f } && easing.all { it.isFinite() }
+    values.isNotEmpty() && values.all { it.isFinite() && it >= 0f } && easing.all { it.isFinite() },
   ) {
     "Polystar point count must be finite and nonnegative"
   }
@@ -157,7 +157,7 @@ internal fun createLivePolystar(
     // polygons through the much larger curved-offset solver and introduces degenerate joins.
     incoming.add(if (unrounded) zero.values() else incomingHandle.values())
     outgoing.add(
-      if (unrounded) zero.values() else chooseStar(active, handle * (-1f).rf, zero).values()
+      if (unrounded) zero.values() else chooseStar(active, handle * (-1f).rf, zero).values(),
     )
   }
   val active = List(capacity) { it.toFloat().rf.isLessThan(count).select(1f.rf, 0f.rf) * enabled }

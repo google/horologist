@@ -26,7 +26,7 @@ class WearArtworkUampService(private val uampService: UampService) : UampService
   override suspend fun catalog(): CatalogApiModel {
     val originalCatalog = uampService.catalog()
     return originalCatalog.copy(
-      music = originalCatalog.music.map { it.copy(image = wearSizedArtwork(it.image)) }
+      music = originalCatalog.music.map { it.copy(image = wearSizedArtwork(it.image)) },
     )
   }
 

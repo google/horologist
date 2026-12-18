@@ -55,7 +55,7 @@ fun ListsAudit(route: AuditNavigation.Lists.Audit) {
               AuditNavigation.Lists.Config.OneBottomButton -> ItemType.SingleButton
               AuditNavigation.Lists.Config.TwoBottomRound -> ItemType.MultiButton
             },
-        )
+        ),
     )
 
   ScreenScaffold(scrollState = columnState) {

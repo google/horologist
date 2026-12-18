@@ -38,7 +38,7 @@ public fun EntityScreen(
 ) {
   val columnState =
     rememberResponsiveColumnState(
-      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
     )
 
   ScreenScaffold(scrollState = columnState) {

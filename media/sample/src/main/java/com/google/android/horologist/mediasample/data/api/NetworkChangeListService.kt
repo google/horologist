@@ -43,7 +43,7 @@ class NetworkChangeListService {
           id = playlist.id,
           changeListVersion = getChangeListVersion(),
           isDelete = true,
-        )
+        ),
       )
     }
 
@@ -53,7 +53,7 @@ class NetworkChangeListService {
           id = playlist.id,
           changeListVersion = getChangeListVersion(),
           isDelete = false,
-        )
+        ),
       )
     }
   }
@@ -71,7 +71,7 @@ class NetworkChangeListService {
           id = playlist.id,
           changeListVersion = getChangeListVersion(),
           isDelete = true,
-        )
+        ),
       )
     }
 
@@ -81,7 +81,7 @@ class NetworkChangeListService {
           id = playlist.id,
           changeListVersion = getChangeListVersion(),
           isDelete = false,
-        )
+        ),
       )
     }
   }

@@ -22,7 +22,7 @@ internal fun RemoteBezierValue.requireStaticModifierGeometry(feature: String) {
   require(
     (vertices + inTangents + outTangents).flatten().all {
       it.constantValueOrNull?.isFinite() == true
-    }
+    },
   ) {
     "$feature does not yet support animated geometry"
   }

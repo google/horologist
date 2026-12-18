@@ -35,7 +35,7 @@ import kotlinx.coroutines.launch
  * @sample com.google.android.horologist.auth.sample.screens.common.streamline.StreamlineSignInSampleScreen
  */
 public open class StreamlineSignInDefaultViewModel(
-  private val authUserRepository: AuthUserRepository
+  private val authUserRepository: AuthUserRepository,
 ) : ViewModel() {
 
   private val _uiState =
@@ -66,7 +66,7 @@ public open class StreamlineSignInDefaultViewModel(
           else -> {
             _uiState.value =
               StreamlineSignInDefaultScreenState.MultipleAccountsAvailable(
-                authUsers.map(AccountUiModelMapper::map)
+                authUsers.map(AccountUiModelMapper::map),
               )
           }
         }

@@ -35,7 +35,7 @@ class MetricDisplayTest : WearLegacyComponentTest() {
             topRightText = "Vigorous",
             bottomRightText = "bpm",
             color = HR_HARD,
-          )
+          ),
       )
     }
   }
@@ -49,7 +49,7 @@ class MetricDisplayTest : WearLegacyComponentTest() {
   fun metricDisplayTopRightText() {
     runComponentTest {
       MetricDisplay(
-        metric = MetricUiModel(text = "8'32\"", topRightText = ":15", color = HR_MODERATE)
+        metric = MetricUiModel(text = "8'32\"", topRightText = ":15", color = HR_MODERATE),
       )
     }
   }
@@ -58,7 +58,7 @@ class MetricDisplayTest : WearLegacyComponentTest() {
   fun metricDisplayBottomRightText() {
     runComponentTest {
       MetricDisplay(
-        metric = MetricUiModel(text = "2.1", bottomRightText = "/3 mi", color = HR_MAXIMUM)
+        metric = MetricUiModel(text = "2.1", bottomRightText = "/3 mi", color = HR_MAXIMUM),
       )
     }
   }
@@ -72,7 +72,7 @@ class MetricDisplayTest : WearLegacyComponentTest() {
             text = "Very very long text",
             topRightText = "Vigorous",
             bottomRightText = "bpm",
-          )
+          ),
       )
     }
   }
@@ -86,7 +86,7 @@ class MetricDisplayTest : WearLegacyComponentTest() {
             text = "139",
             topRightText = "Very very very very long text",
             bottomRightText = "Very very very very long text",
-          )
+          ),
       )
     }
   }
@@ -95,7 +95,7 @@ class MetricDisplayTest : WearLegacyComponentTest() {
   fun metricDisplayTopRightTextTruncation() {
     runComponentTest {
       MetricDisplay(
-        metric = MetricUiModel(text = "139", topRightText = "Very very very very long text")
+        metric = MetricUiModel(text = "139", topRightText = "Very very very very long text"),
       )
     }
   }
@@ -104,7 +104,7 @@ class MetricDisplayTest : WearLegacyComponentTest() {
   fun metricDisplayBottomRightTextTruncation() {
     runComponentTest {
       MetricDisplay(
-        metric = MetricUiModel(text = "139", bottomRightText = "Very very very very long text")
+        metric = MetricUiModel(text = "139", bottomRightText = "Very very very very long text"),
       )
     }
   }

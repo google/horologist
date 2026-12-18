@@ -66,7 +66,7 @@ public fun Confirmation(
       ScalingLazyColumnDefaults.responsive(
         verticalArrangement = confirmationVerticalArrangement(),
         additionalPaddingAtBottom = 0.dp,
-      )
+      ),
     ),
 ) {
   // Always refer to the latest inputs with which Confirmation was recomposed.
@@ -113,7 +113,7 @@ public fun ConfirmationContent(
       ScalingLazyColumnDefaults.responsive(
         verticalArrangement = confirmationVerticalArrangement(),
         additionalPaddingAtBottom = 0.dp,
-      )
+      ),
     ),
   showPositionIndicator: Boolean = true,
 ) {

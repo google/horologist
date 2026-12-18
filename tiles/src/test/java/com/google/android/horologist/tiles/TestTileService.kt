@@ -47,16 +47,16 @@ public class TestTileService : SuspendingTileService() {
           .addTimelineEntry(
             TimelineEntry.Builder()
               .setLayout(Layout.Builder().setRoot(mainLayout()).build())
-              .build()
+              .build(),
           )
-          .build()
+          .build(),
       )
       .build()
       .also { completed++ }
   }
 
   override suspend fun resourcesRequest(
-    requestParams: RequestBuilders.ResourcesRequest
+    requestParams: RequestBuilders.ResourcesRequest,
   ): ResourceBuilders.Resources =
     ResourceBuilders.Resources.Builder().setVersion(FAKE_VERSION).build()
 

@@ -15,7 +15,7 @@
  */
 
 @file:Suppress(
-  "RestrictedApi"
+  "RestrictedApi",
 ) // RemoteCanvas, RemoteDrawScope.remoteCanvas, RemoteImageBitmap.createOffscreenRemoteBitmap
 
 package com.google.android.horologist.remotecompose.lottie.renderer.layers
@@ -160,7 +160,7 @@ internal fun LayerEffects(
           }
           drawContent()
           canvas.restore()
-        }
+        },
     ) {
       Layer(layer, parentTransforms, extraTransform, effectsApplied = true)
     }

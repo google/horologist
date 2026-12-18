@@ -49,7 +49,7 @@ class DownloadMediaUiModelMapperTest {
           title = title,
           artist = artist,
           artworkUri = artworkUri,
-        )
+        ),
       )
   }
 
@@ -79,7 +79,7 @@ class DownloadMediaUiModelMapperTest {
           artworkUri = artworkUri,
           progress = DownloadMediaUiModel.Progress.Waiting,
           size = DownloadMediaUiModel.Size.Unknown,
-        )
+        ),
       )
   }
 
@@ -108,7 +108,7 @@ class DownloadMediaUiModelMapperTest {
           title = title,
           artist = artist,
           artworkUri = artworkUri,
-        )
+        ),
       )
   }
 }

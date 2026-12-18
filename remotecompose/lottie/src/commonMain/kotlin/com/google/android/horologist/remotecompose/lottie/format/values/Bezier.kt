@@ -117,7 +117,7 @@ internal object BezierValueSerializer : KSerializer<BezierValue> {
     val primitive =
       element as? JsonPrimitive
         ?: throw SerializationException(
-          "Property 'c' must be a boolean or an integer, but was: $element"
+          "Property 'c' must be a boolean or an integer, but was: $element",
         )
     if (!primitive.isString) {
       primitive.booleanOrNull?.let {
@@ -145,7 +145,7 @@ internal object BezierValueSerializer : KSerializer<BezierValue> {
         put("i", json.encodeToJsonElement(value.inTangents))
         put("o", json.encodeToJsonElement(value.outTangents))
         put("v", json.encodeToJsonElement(value.vertices))
-      }
+      },
     )
   }
 }

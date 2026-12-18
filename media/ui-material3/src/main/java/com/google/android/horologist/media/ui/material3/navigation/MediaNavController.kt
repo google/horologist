@@ -31,7 +31,7 @@ public object MediaNavController {
       NavigationScreens.Collection.destination(
         collectionId,
         URLEncoder.encode(collectionName, UTF_8),
-      )
+      ),
     )
   }
 

@@ -176,7 +176,7 @@ class TrackPositionUiModelMapperTest {
     // when
     val result =
       TrackPositionUiModelMapper.map(
-        PlaybackStateEvent(playbackState, PlaybackStateEvent.Cause.Initial)
+        PlaybackStateEvent(playbackState, PlaybackStateEvent.Cause.Initial),
       )
 
     // then

@@ -51,7 +51,7 @@ class TokenShareDefaultKeyViewModel(tokenBundleRepository: TokenBundleRepository
           TokenBundleRepositoryImpl.create(
             registry = (application as SampleApplication).registry,
             serializer = TokenBundleSerializer,
-          )
+          ),
         )
       }
     }

@@ -86,7 +86,7 @@ public fun MediaPlayerScaffold(
       state = navHostState,
     ) {
       composable<NavigationScreen.Player>(
-        deepLinks = NavigationScreen.Player.deepLinks(deepLinkPrefix)
+        deepLinks = NavigationScreen.Player.deepLinks(deepLinkPrefix),
       ) {
         val volumeState by volumeViewModel.volumeUiState.collectAsStateWithLifecycle()
         val pagerState = rememberPagerState(initialPage = 0, pageCount = { 2 })
@@ -102,31 +102,31 @@ public fun MediaPlayerScaffold(
       }
 
       composable<NavigationScreen.Collections>(
-        deepLinks = NavigationScreen.Collections.deepLinks(deepLinkPrefix)
+        deepLinks = NavigationScreen.Collections.deepLinks(deepLinkPrefix),
       ) {
         playlistsScreen()
       }
 
       composable<NavigationScreen.Settings>(
-        deepLinks = NavigationScreen.Settings.deepLinks(deepLinkPrefix)
+        deepLinks = NavigationScreen.Settings.deepLinks(deepLinkPrefix),
       ) {
         settingsScreen()
       }
 
       composable<NavigationScreen.Volume>(
-        deepLinks = NavigationScreen.Volume.deepLinks(deepLinkPrefix)
+        deepLinks = NavigationScreen.Volume.deepLinks(deepLinkPrefix),
       ) {
         ScreenScaffold(timeText = {}) { volumeScreen() }
       }
 
       composable<NavigationScreen.MediaItem>(
-        deepLinks = NavigationScreen.MediaItem.deepLinks(deepLinkPrefix)
+        deepLinks = NavigationScreen.MediaItem.deepLinks(deepLinkPrefix),
       ) {
         mediaEntityScreen()
       }
 
       composable<NavigationScreen.Collection>(
-        deepLinks = NavigationScreen.Collection.deepLinks(deepLinkPrefix)
+        deepLinks = NavigationScreen.Collection.deepLinks(deepLinkPrefix),
       ) {
         val arguments = it.toRoute<NavigationScreen.Collection>()
 

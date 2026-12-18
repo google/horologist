@@ -160,7 +160,7 @@ public fun PlayerScreen(
           LARGE_DEVICE_PLAYER_SCREEN_TOP_MARGIN_PERCENTAGE
         } else {
           SMALL_DEVICE_PLAYER_SCREEN_TOP_MARGIN_PERCENTAGE
-        }
+        },
       )
     }
   val topSectionBottomPadding =

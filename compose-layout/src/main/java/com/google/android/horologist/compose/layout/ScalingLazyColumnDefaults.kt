@@ -180,7 +180,7 @@ public object ScalingLazyColumnDefaults {
     val radius = viewportDiameter / 2f
     return (radius -
         sqrt(
-          (radius - childViewHeight + childViewWidth * 0.5f) * (radius - childViewWidth * 0.5f)
+          (radius - childViewHeight + childViewWidth * 0.5f) * (radius - childViewWidth * 0.5f),
         ) -
         childViewHeight * 0.5f)
       .dp

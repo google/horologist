@@ -61,7 +61,7 @@ import com.google.android.horologist.media.ui.state.model.PlaylistDownloadUiMode
 public fun BrowseScreen(modifier: Modifier = Modifier, content: BrowseScreenScope.() -> Unit) {
   val columnState =
     rememberResponsiveColumnState(
-      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip)
+      contentPadding = padding(first = ItemType.Text, last = ItemType.Chip),
     )
 
   ScreenScaffold(scrollState = columnState) {
@@ -125,7 +125,7 @@ public class BrowseScreenScope {
           } else {
             ALL_STATES
           },
-      )
+      ),
     )
   }
 
@@ -169,7 +169,7 @@ public class BrowseScreenScope {
             colors = ChipDefaults.secondaryChipColors(),
           )
         },
-      )
+      ),
     )
   }
 
@@ -186,7 +186,7 @@ public class BrowseScreenScope {
             colors = ChipDefaults.secondaryChipColors(),
           )
         },
-      )
+      ),
     )
   }
 }

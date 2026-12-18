@@ -32,7 +32,7 @@ import kotlin.time.Duration.Companion.milliseconds
 public class PlaybackStateMapper(
   private val timestampProvider: TimestampProvider = TimestampProvider {
     SystemClock.elapsedRealtime()
-  }
+  },
 ) {
   public fun createEvent(
     player: Player?,

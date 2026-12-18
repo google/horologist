@@ -100,7 +100,7 @@ class StandardHighBandwidthNetworkMediatorTest {
     val wifiLease = highBandwidthRequester.requestHighBandwidthNetwork(wifiRequest)
     val cellLease =
       highBandwidthRequester.requestHighBandwidthNetwork(
-        HighBandwidthRequest(HighBandwidthRequest.Type.CellOnly)
+        HighBandwidthRequest(HighBandwidthRequest.Type.CellOnly),
       )
 
     advanceUntilIdle()

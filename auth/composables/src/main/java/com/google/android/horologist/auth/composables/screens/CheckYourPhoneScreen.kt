@@ -92,7 +92,12 @@ public fun CheckYourPhoneScreen(modifier: Modifier = Modifier, message: String? 
       modifier =
         modifier
           .fillMaxSize()
-          .padding(top = topPadding, bottom = bottomPadding, start = sidePadding, end = sidePadding)
+          .padding(
+            top = topPadding,
+            bottom = bottomPadding,
+            start = sidePadding,
+            end = sidePadding,
+          ),
     ) {
       Column(
         modifier = Modifier.fillMaxWidth().weight(1f).padding(horizontal = textPadding),

@@ -60,7 +60,7 @@ public fun ToggleButton(
         R.string.horologist_toggle_button_on_state_description
       } else {
         R.string.horologist_toggle_button_off_state_description
-      }
+      },
     )
 
   val newModifier =
@@ -110,7 +110,7 @@ public fun ToggleButton(
         R.string.horologist_toggle_button_on_state_description
       } else {
         R.string.horologist_toggle_button_off_state_description
-      }
+      },
     )
 
   val newModifier =

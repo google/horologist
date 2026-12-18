@@ -108,7 +108,7 @@ object PlaybackServiceModule {
     transferListener: TransferListener,
   ): OkHttpDataSource.Factory =
     OkHttpDataSource.Factory(
-        NetworkAwareCallFactory(callFactory, defaultRequestType = StreamRequest)
+        NetworkAwareCallFactory(callFactory, defaultRequestType = StreamRequest),
       )
       .setCacheControl(CacheControl.Builder().noCache().noStore().build())
       .setTransferListener(transferListener)
@@ -186,7 +186,7 @@ object PlaybackServiceModule {
                 .setAudioOffloadMode(AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_ENABLED)
                 .setIsSpeedChangeSupportRequired(false)
                 .setIsGaplessSupportRequired(false)
-                .build()
+                .build(),
             )
             .build()
 
@@ -227,7 +227,7 @@ object PlaybackServiceModule {
               override fun onDestroy(owner: LifecycleOwner) {
                 it.release()
               }
-            }
+            },
           )
       }
 
@@ -246,7 +246,7 @@ object PlaybackServiceModule {
             override fun onStop(owner: LifecycleOwner) {
               audioSink.reset()
             }
-          }
+          },
         )
       }
     }

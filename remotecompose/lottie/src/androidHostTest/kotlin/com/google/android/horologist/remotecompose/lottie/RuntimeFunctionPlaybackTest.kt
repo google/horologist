@@ -76,7 +76,7 @@ class RuntimeFunctionPlaybackTest : MotionPixelHarness() {
             val canvas = remoteCanvas
             val op = canvas.recordRenderingOp {
               recordings++
-              val writer = document.writer
+              val writer = canvas.document.writer
               if (wrapped) {
                 val results = wrappedFunction(listOf(input))
                 val composed = wrappedFunction(listOf(results[0]))[0]

@@ -52,7 +52,7 @@ fun BrowseScreenPreview() {
               listOf(
                 "Puccini" to "O mio babbino caro",
                 "J.S. Bach" to "Toccata and Fugue in D minor",
-              )
+              ),
           ),
       )
     }
@@ -96,7 +96,7 @@ private fun BrowseScreenPreviewSample(
         textId = R.string.horologist_browse_library_playlists_button,
         icon = Icons.AutoMirrored.Default.Login,
         onClick = {},
-      )
+      ),
     )
 
     section(
@@ -162,7 +162,7 @@ private fun BrowseScreenPreviewSample(
             icon = Icons.Default.Podcasts,
             onClick = {},
           ),
-        )
+        ),
     )
   }
 }

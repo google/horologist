@@ -37,6 +37,6 @@ public interface HighBandwidthNetworkMediator {
    * Returns a cancellation Token, that also allows waiting for a connection.
    */
   public fun requestHighBandwidthNetwork(
-    request: HighBandwidthRequest
+    request: HighBandwidthRequest,
   ): HighBandwidthConnectionLease
 }

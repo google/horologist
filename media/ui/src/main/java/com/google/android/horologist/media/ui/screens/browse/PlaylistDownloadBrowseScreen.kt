@@ -144,6 +144,6 @@ internal fun BrowseScreenScope.PlaylistDownloadBrowseScreenContent(
           icon = Icons.Default.Settings,
           onClick = onSettingsClick,
         ),
-      )
+      ),
   )
 }

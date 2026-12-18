@@ -191,7 +191,7 @@ fun NodesScreenPreview() {
                   tileInfo {
                     name = "MyTile"
                     timestamp = System.currentTimeMillis().toProtoTimestamp()
-                  }
+                  },
                 )
                 complications.add(
                   complicationInfo {
@@ -199,11 +199,11 @@ fun NodesScreenPreview() {
                     instanceId = 101
                     type = "SHORT_TEXT"
                     timestamp = System.currentTimeMillis().toProtoTimestamp()
-                  }
+                  },
                 )
               },
-          )
-        )
+          ),
+        ),
       ),
     onRefreshClick = {},
     onInstallOnNodeClick = {},

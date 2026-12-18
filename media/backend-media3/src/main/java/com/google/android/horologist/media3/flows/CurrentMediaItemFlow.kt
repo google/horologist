@@ -28,19 +28,18 @@ import kotlinx.coroutines.flow.flowOn
 
 /** Create a Flow for the currentMediaItem of a Player using callbacks. */
 @ExperimentalHorologistApi
-public fun Player.currentMediaItemFlow(): Flow<MediaItem?> =
-  callbackFlow {
-      send(currentMediaItem)
+public fun Player.currentMediaItemFlow(): Flow<MediaItem?> = callbackFlow {
+  send(currentMediaItem)
 
-      val listener =
-        object : Player.Listener {
-          override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
-            trySendBlocking(mediaItem)
-          }
-        }
-
-      addListener(listener)
-
-      awaitClose { removeListener(listener) }
+  val listener =
+    object : Player.Listener {
+      override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+        trySendBlocking(mediaItem)
+      }
     }
-    .flowOn(Dispatchers.Main)
+
+  addListener(listener)
+
+  awaitClose { removeListener(listener) }
+}
+  .flowOn(Dispatchers.Main)

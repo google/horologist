@@ -97,7 +97,7 @@ fun UampEntityScreen(
         onClick = {
           showCancelDownloadsDialog = false
           uampEntityScreenViewModel.remove()
-        }
+        },
       )
     },
     visible = showCancelDownloadsDialog,
@@ -111,7 +111,7 @@ fun UampEntityScreen(
         onClick = {
           showRemoveDownloadsDialog = false
           uampEntityScreenViewModel.remove()
-        }
+        },
       )
     },
     visible = showRemoveDownloadsDialog,
@@ -132,7 +132,7 @@ fun UampEntityScreen(
         onClick = {
           showRemoveSingleMediaDownloadDialog = false
           mediaIdToDelete?.let { uampEntityScreenViewModel.removeMediaItem(it) }
-        }
+        },
       )
     },
   )

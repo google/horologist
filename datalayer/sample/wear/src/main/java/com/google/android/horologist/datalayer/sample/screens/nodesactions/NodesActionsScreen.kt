@@ -160,7 +160,7 @@ fun NodesActionsScreenPreviewLoaded() {
               appInstalled = false,
               type = NodeTypeUiModel.UNKNOWN,
             ),
-          )
+          ),
         ),
       onNodeClick = { _, _ -> },
       onRefreshClick = {},

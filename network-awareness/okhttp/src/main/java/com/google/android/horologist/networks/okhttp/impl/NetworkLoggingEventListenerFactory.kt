@@ -83,7 +83,7 @@ public open class NetworkLoggingEventListenerFactory(
         }
 
       logger.debugNetworkEvent(
-        "HTTPS request ${request.requestType} ${networkInfo.type} $localAddress"
+        "HTTPS request ${request.requestType} ${networkInfo.type} $localAddress",
       )
 
       callDetails =

@@ -49,7 +49,7 @@ class SampleApplication : Application() {
         .detectDiskWrites()
         .detectNetwork()
         .penaltyDeath()
-        .build()
+        .build(),
     )
     StrictMode.setVmPolicy(StrictMode.VmPolicy.Builder().detectAll().build())
   }

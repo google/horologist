@@ -51,7 +51,7 @@ fun PlaylistsScreenLongPreview() {
               repeat(10) { index ->
                 add(PlaylistUiModel(id = "$index", title = "Playlist #$index"))
               }
-            }
+            },
           ),
         onPlaylistItemClick = {},
       )
@@ -68,7 +68,7 @@ fun PlaylistsScreenPreview() {
         buildList {
           add(PlaylistUiModel(id = "id", title = "Rock Classics", artworkUri = SampleArtworkUri))
           add(PlaylistUiModel(id = "id", title = "Pop Punk", artworkUri = SampleArtworkUri))
-        }
+        },
       ),
     onPlaylistItemClick = {},
     playlistItemArtworkPlaceholder =

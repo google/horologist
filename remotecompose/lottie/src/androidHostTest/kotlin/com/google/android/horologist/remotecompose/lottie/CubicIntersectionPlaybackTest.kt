@@ -152,7 +152,7 @@ class CubicIntersectionPlaybackTest : MotionPixelHarness() {
             val canvas = remoteCanvas
             val operation = canvas.recordRenderingOp {
               recordings++
-              val writer = document.writer
+              val writer = canvas.document.writer
               for ((index, case) in cases.withIndex()) {
                 fun translated(points: List<Float>) = points.mapIndexed { coordinate, value ->
                   if (coordinate % 2 == 1) value.rf + shift else value.rf
@@ -220,7 +220,7 @@ class CubicIntersectionPlaybackTest : MotionPixelHarness() {
             val canvas = remoteCanvas
             val operation = canvas.recordRenderingOp {
               recordings++
-              val writer = document.writer
+              val writer = canvas.document.writer
               writer.buffer.addPaint(
                 PaintBundle().apply {
                   setColor(AndroidColor.RED)

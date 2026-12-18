@@ -146,7 +146,7 @@ private class FakeTileService : TileService() {
   private var onTileLeaveFired = false
 
   override fun onTileRequest(
-    requestParams: RequestBuilders.TileRequest
+    requestParams: RequestBuilders.TileRequest,
   ): ListenableFuture<TileBuilders.Tile> {
     val f = ResolvableFuture.create<TileBuilders.Tile>()
 
@@ -156,7 +156,7 @@ private class FakeTileService : TileService() {
   }
 
   override fun onTileResourcesRequest(
-    requestParams: RequestBuilders.ResourcesRequest
+    requestParams: RequestBuilders.ResourcesRequest,
   ): ListenableFuture<ResourceBuilders.Resources> {
     val f = ResolvableFuture.create<ResourceBuilders.Resources>()
 

@@ -135,7 +135,7 @@ public abstract class WearLegacyA11yTest {
               } else {
                 this
               }
-            }
+            },
         ) {
           ComponentScaffold { content() }
         }

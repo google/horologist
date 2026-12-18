@@ -286,7 +286,7 @@ private fun FadeInFadeOutWithScale(
                 key.dismiss()
                 true
               }
-            }
+            },
         ) {
           children()
         }

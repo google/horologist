@@ -78,7 +78,7 @@ public fun Card(
               onLongClick = onLongClick,
               role = role,
             )
-            .padding(contentPadding)
+            .padding(contentPadding),
       ) {
         content()
       }

@@ -127,10 +127,10 @@ class MediaCollectionsWidget(
           )
         } else {
           RemoteBox(
-            modifier = RemoteModifier.fillMaxSize().background(UampColors.primaryContainer.rc)
+            modifier = RemoteModifier.fillMaxSize().background(UampColors.primaryContainer.rc),
           )
         }
-      }
+      },
     ) {
       SmallMediaCollectionContent(
         playlistName = playlist.name,
@@ -165,9 +165,9 @@ class MediaCollectionsWidget(
     return WearWidgetDocument(
       background = {
         RemoteBox(
-          modifier = RemoteModifier.fillMaxSize().background(UampColors.surfaceContainer.rc)
+          modifier = RemoteModifier.fillMaxSize().background(UampColors.surfaceContainer.rc),
         )
-      }
+      },
     ) {
       LargeMediaCollectionContent(
         browseLabel = browseLabel,
@@ -192,9 +192,9 @@ class MediaCollectionsWidget(
     return WearWidgetDocument(
       background = {
         RemoteBox(
-          modifier = RemoteModifier.fillMaxSize().background(remoteColorScheme.surfaceContainerLow)
+          modifier = RemoteModifier.fillMaxSize().background(remoteColorScheme.surfaceContainerLow),
         )
-      }
+      },
     ) {
       val appAction = rememberPendingIntentAction { ctx -> createAppPendingIntent(ctx) }
       RemoteColumn(

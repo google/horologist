@@ -103,7 +103,7 @@ class MediaCollectionsWidgetServiceTest : BaseAppTest() {
                 artworkUri = "${FakeImageLoader.TestUriPrefix}${R.drawable.art}",
                 mediaList = emptyList(),
               ),
-            )
+            ),
           )
 
         override fun getAllDownloaded(): Flow<List<Playlist>> = flowOf(emptyList())

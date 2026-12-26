@@ -9,13 +9,13 @@ androidx-datastore = "1.2.1"
 androidx-graphics = "1.1.0"
 androidx-health-services = "1.1.0"
 androidx-hilt = "1.4.0"
-androidx-media3 = "1.11.1"
+androidx-media3 = "1.11.2"
 androidx-test-espresso = "3.7.0"
 androidx-test-ext = "1.3.0"
 androidx-test-runner = "1.7.0"
 androidx-wear-watchface = "1.3.0"
 androidx-wear-watchface-rendering = "1.2.1"
-androidxActivity = "1.13.0"
+androidxActivity = "1.13.1"
 androidxComposeBom = "2026.04.01"
 androidxCore = "1.20.0"
 androidxLifecycle = "2.11.1"
@@ -35,7 +35,7 @@ com-squareup-okhttp3 = "5.5.1"
 com-squareup-retrofit2 = "3.0.0"
 compose-animation = "1.12.1"
 compose-material3 = "1.5.0"
-composeAiTools = "2.112.0"
+composeAiTools = "2.113.4"
 composePreviewDaemon = "3.30.4"
 composesnapshot = "-"
 dependencyAnalysis = "3.21.0"
@@ -205,7 +205,7 @@ dagger-hiltandroidplugin = { module = "com.google.dagger:hilt-android-gradle-plu
 dagger-hiltandroidtesting = { module = "com.google.dagger:hilt-android-testing", version.ref = "googledagger" }
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
 dokka = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
-google-genai = "com.google.genai:google-genai:2.10.0"
+google-genai = "com.google.genai:google-genai:2.12.0"
 gradleMavenPublishPlugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "gradlePublishPlugin" }
 grpc-stub = { module = "io.grpc:grpc-stub", version.ref = "grpcStub" }
 hilt-ext-compiler = { module = "androidx.hilt:hilt-compiler", version.ref = "androidx-hilt" }

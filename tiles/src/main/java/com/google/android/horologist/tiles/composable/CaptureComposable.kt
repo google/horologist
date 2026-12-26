@@ -40,8 +40,8 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
@@ -87,21 +87,27 @@ public class ServiceComposableBitmapRenderer(
         val recomposer =
           decorView.createLifecycleAwareWindowRecomposer(lifecycle = lifecycleOwner.lifecycle)
         try {
-          val composeViewContext =
-            ComposeViewContext(
-              view = decorView,
-              compositionContext = recomposer,
-              lifecycleOwner = lifecycleOwner,
-              savedStateRegistryOwner = EmptySavedStateRegistryOwner(lifecycleOwner),
-            )
+          val savedStateRegistryOwner = EmptySavedStateRegistryOwner()
+          try {
+            savedStateRegistryOwner.resume()
+            val composeViewContext =
+              ComposeViewContext(
+                view = decorView,
+                compositionContext = recomposer,
+                lifecycleOwner = lifecycleOwner,
+                savedStateRegistryOwner = savedStateRegistryOwner,
+              )
 
-          renderComposableToBitmap(
-            context = presentation.context,
-            composeViewContext = composeViewContext,
-            canvasSize = canvasSize,
-            config = config,
-            composableContent = composableContent,
-          )
+            renderComposableToBitmap(
+              context = presentation.context,
+              composeViewContext = composeViewContext,
+              canvasSize = canvasSize,
+              config = config,
+              composableContent = composableContent,
+            )
+          } finally {
+            savedStateRegistryOwner.destroy()
+          }
         } finally {
           recomposer.cancel()
         }
@@ -143,19 +149,25 @@ public class ServiceComposableBitmapRenderer(
   private suspend fun View.awaitAttached() {
     if (isAttachedToWindow) return
     suspendCancellableCoroutine { continuation ->
+      val resumeRunnable = Runnable {
+        if (continuation.isActive) {
+          continuation.resume(Unit)
+        }
+      }
       val listener =
         object : View.OnAttachStateChangeListener {
           override fun onViewAttachedToWindow(v: View) {
             v.removeOnAttachStateChangeListener(this)
-            if (continuation.isActive) {
-              continuation.resume(Unit)
-            }
+            v.post(resumeRunnable)
           }
 
           override fun onViewDetachedFromWindow(v: View) = Unit
         }
       addOnAttachStateChangeListener(listener)
-      continuation.invokeOnCancellation { removeOnAttachStateChangeListener(listener) }
+      continuation.invokeOnCancellation {
+        removeOnAttachStateChangeListener(listener)
+        removeCallbacks(resumeRunnable)
+      }
       if (isAttachedToWindow) {
         removeOnAttachStateChangeListener(listener)
         if (continuation.isActive) {
@@ -165,27 +177,26 @@ public class ServiceComposableBitmapRenderer(
     }
   }
 
-  private class EmptySavedStateRegistryOwner(private val lifecycleOwner: LifecycleOwner) :
-    SavedStateRegistryOwner {
-    private val controller =
-      SavedStateRegistryController.create(this).apply { performRestore(null) }
+  private class EmptySavedStateRegistryOwner : SavedStateRegistryOwner {
+    private val lifecycleRegistry = LifecycleRegistry(this)
+    private val controller = SavedStateRegistryController.create(this)
 
     override val lifecycle: Lifecycle
-      get() =
-        object : Lifecycle() {
-          override fun addObserver(observer: LifecycleObserver) {
-            lifecycleOwner.lifecycle.addObserver(observer)
-          }
-
-          override fun removeObserver(observer: LifecycleObserver) {
-            lifecycleOwner.lifecycle.removeObserver(observer)
-          }
-
-          override val currentState = State.INITIALIZED
-        }
+      get() = lifecycleRegistry
 
     override val savedStateRegistry: SavedStateRegistry
       get() = controller.savedStateRegistry
+
+    fun resume() {
+      controller.performRestore(null)
+      lifecycleRegistry.currentState = Lifecycle.State.RESUMED
+    }
+
+    fun destroy() {
+      if (lifecycleRegistry.currentState.isAtLeast(Lifecycle.State.CREATED)) {
+        lifecycleRegistry.currentState = Lifecycle.State.DESTROYED
+      }
+    }
   }
 }
 

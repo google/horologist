@@ -78,7 +78,7 @@ jobs:
     # the caller pins. A tag here would freeze the pipeline (missing fixes other
     # catalog repos pick up) without freezing the driver it runs. The renderer
     # itself IS pinned, by `cli-version: catalog` below.
-    uses: yschimke/compose-ai-tools/.github/workflows/design-artifacts-reusable.yml@cc2453500bca0ddc8fe802aaa038577ad33290a6 # main
+    uses: yschimke/compose-ai-tools/.github/workflows/design-artifacts-reusable.yml@d26e9fb150428710c079a4c33361e43d7208ff10 # main
     with:
       system: horologist
       spec: catalog.spec.json

@@ -31,7 +31,7 @@ RemoteCanvas(modifier = RemoteModifier.fillMaxSize()) {
 - **Null Layers (`ty = 3`)**: Non-rendering parent transform anchors (`parent` / `ind` hierarchy).
 - **Shape Layers (`ty = 4`)**: Full group hierarchy (`gr`), paths (`sh`), rectangles (`rc`), ellipses (`el`), polystars (`sr`), fills (`fl`), strokes (`st`, dashes `d`), and linear/radial gradients (`gf`, `gs`).
 - **Text Layers (`ty = 5`)**: Keyframed text documents (`t.d.k`), justification, tracking (`tr`), line height (`lh`), baseline shift (`ls`), vector glyph shapes (`chars`), and system font fallback.
-- **Track Mattes (`tt` / `td` / `tp`)**: `Alpha` (`1`) and `InvertedAlpha` (`2`) masking.
+- **Track Mattes (`tt` / `td` / `tp`)**: `Alpha` (`1`) and `InvertedAlpha` (`2`) masking. A matte that is one opaque, unrotated rectangle is drawn as a clip; any other uses two offscreen bitmaps the size of the animation.
 - **Blend Modes (`bm`)**: Standard Porter-Duff and separable blend modes (`0..15`).
 
 ### Shape Modifiers

@@ -96,6 +96,38 @@ internal fun RemoteCanvas.withContainingSurface(
   }
 }
 
+/** Clips the content to [rect], which is in the coordinates that [transforms] lead to. */
+private fun RemoteModifier.clipToRect(
+  rect: LottieRect,
+  transforms: List<Transform>,
+  settings: LottieSettings,
+  fitToViewport: Boolean,
+): RemoteModifier = drawWithContent {
+  val canvas = remoteCanvas
+  canvas.save()
+  if (fitToViewport) {
+    val lottieWidth = settings.width.rf
+    val lottieHeight = settings.height.rf
+    val scale = min(size.width / lottieWidth, size.height / lottieHeight)
+    val invScale = computeInverseScale(scale)
+    val dx = (size.width - lottieWidth * scale) / 2.rf
+    val dy = (size.height - lottieHeight * scale) / 2.rf
+    canvas.translate(dx, dy)
+    canvas.scale(scale, scale)
+    for (t in transforms) transform(t, null, settings, canvas)
+    canvas.clipRect(rect.left.rf, rect.top.rf, rect.right.rf, rect.bottom.rf)
+    for (t in transforms.reversed()) inverseTransform(t, settings, canvas)
+    canvas.scale(invScale, invScale)
+    canvas.translate(-dx, -dy)
+  } else {
+    for (t in transforms) transform(t, null, settings, canvas)
+    canvas.clipRect(rect.left.rf, rect.top.rf, rect.right.rf, rect.bottom.rf)
+    for (t in transforms.reversed()) inverseTransform(t, settings, canvas)
+  }
+  drawContent()
+  canvas.restore()
+}
+
 private fun Layer.asVisible(): Layer =
   when (this) {
     is ShapeLayer -> copy(hidden = false.rb, matteTarget = 0)
@@ -136,37 +168,38 @@ internal fun LayerEffects(
     // Clipping alone needs no bitmap: retain vector resolution at the player's actual scale.
     RemoteBox(
       modifier =
-        RemoteModifier.fillMaxSize().drawWithContent {
-          val canvas = remoteCanvas
-          canvas.save()
-          if (containingSurface == null) {
-            val lottieWidth = settings.width.rf
-            val lottieHeight = settings.height.rf
-            val scale = min(size.width / lottieWidth, size.height / lottieHeight)
-            val invScale = computeInverseScale(scale)
-            val dx = (size.width - lottieWidth * scale) / 2.rf
-            val dy = (size.height - lottieHeight * scale) / 2.rf
-            canvas.translate(dx, dy)
-            canvas.scale(scale, scale)
-            for (t in transforms) transform(t, null, settings, canvas)
-            canvas.clipRect(0f.rf, 0f.rf, layer.width.rf, layer.height.rf)
-            for (t in transforms.reversed()) inverseTransform(t, settings, canvas)
-            canvas.scale(invScale, invScale)
-            canvas.translate(-dx, -dy)
-          } else {
-            for (t in transforms) transform(t, null, settings, canvas)
-            canvas.clipRect(0f.rf, 0f.rf, layer.width.rf, layer.height.rf)
-            for (t in transforms.reversed()) inverseTransform(t, settings, canvas)
-          }
-          drawContent()
-          canvas.restore()
-        },
+        RemoteModifier.fillMaxSize()
+          .clipToRect(
+            LottieRect(0f, 0f, layer.width, layer.height),
+            transforms,
+            settings,
+            fitToViewport = containingSurface == null,
+          ),
     ) {
       Layer(layer, parentTransforms, extraTransform, effectsApplied = true)
     }
     return
   }
   val containingSurface = LocalEffectSurface.current
+  // An opaque rectangular matte only cuts its target, so clip to it and skip the bitmaps. A target
+  // inside another effect draws into that effect's bitmap, which a clip out here can't reach.
+  if (
+    containingSurface == null &&
+      masks.isEmpty() &&
+      (layer.blendMode == null || layer.blendMode == LottieBlendMode.Normal)
+  ) {
+    val clip = matte?.asRectClip(layer)
+    if (clip != null) {
+      RemoteBox(
+        modifier =
+          RemoteModifier.fillMaxSize()
+            .clipToRect(clip.rect, clip.transforms, settings, fitToViewport = true),
+      ) {
+        Layer(layer, parentTransforms, extraTransform, effectsApplied = true)
+      }
+      return
+    }
+  }
   val width = settings.width.toInt()
   val height = settings.height.toInt()
   require(width in 1..32767 && height in 1..32767 && width.toLong() * height <= 16_777_216) {
